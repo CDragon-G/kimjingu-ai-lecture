@@ -140,6 +140,7 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;margin:2px 0 0;font-weight:
     <b>내용:</b> 일반 발달심리 지식으로 만든 틀 시연용 초안이에요. 김진구 선생님 기본서가 오면 그 내용과 용어, 기출 5년 치에 맞춰 바꿔요.
   </div>
 </div>
+
 <script>
 {
 /* ---------- 대본과 판서 ----------
@@ -355,6 +356,7 @@ const S=[
      N(640,500,'다음: 마무리 퀴즈 3문제 ✍',4.3),
      ST(610,505,4.7)]}
 ];
+
 const MID=[
  {after:2,q:'영아가 목을 먼저 가누고, 그다음 앉고, 마지막에 걷게 되는 것과 가장 관련 깊은 발달의 방향은?',o:['두미 방향(머리 → 발)','근원 방향(중심 → 말초)','말초에서 중심으로','특수에서 전체로'],a:0,e:'머리 쪽을 먼저 가누고 다리 쪽은 나중에 쓰게 되니 두미 방향이에요. 근원 방향은 몸 중심에서 손끝·발끝으로 가는 방향이고, 나머지 둘은 방향을 거꾸로 바꾼 오답이에요.'},
  {after:5,q:'발달의 원리에 관한 설명으로 옳지 않은 것은?',o:['발달은 일정한 순서와 방향이 있다','발달 속도는 전 생애에 걸쳐 일정하다','발달은 분화와 통합의 과정이다','발달은 유전과 환경의 상호작용으로 이루어진다'],a:1,e:'발달은 연속적이지만 속도는 일정하지 않아요. 영아기와 사춘기에 특히 빨라요.'}
@@ -374,6 +376,7 @@ const CARDS=[
  ['결정적 시기란?','특정 능력이 가장 잘 발달하는 시기. 놓치면 회복이 어렵다. 예: 로렌츠의 각인'],
  ['발달 영역 간 상호관련성','신체·인지·정서·사회성 발달이 서로 영향을 주고받는다']
 ];
+
 
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -463,7 +466,7 @@ function buildBoard(si){
    const el=document.createElement('div');el.className='ico';el.style.left=it.x+'px';el.style.top=it.y+'px';el.style.fontSize=it.sz+'px';el.textContent=it.ch;txtL.appendChild(el);
    ev.push({...at(0),run:(anim)=>{el.style.transitionDuration=anim?'':'0s';el.classList.add('on')}});
   }else{
-   let d,w=it.w||3.2,dur=it.dur||.7,fill=false;
+   let d,w=(it.k==='R'?it.sw:it.w)||3.2,dur=it.dur||.7,fill=false;
    if(it.k==='A'){d=rArrow(it.x1,it.y1,it.x2,it.y2,r,it.both);dur=it.dur||.6}
    else if(it.k==='S'){d=rStar(it.x,it.y,it.r,r);w=3;fill=true;dur=.55}
    else if(it.k==='X'){d=rLine(it.x-it.s,it.y-it.s,it.x+it.s,it.y+it.s,r,3)+' '+rLine(it.x+it.s,it.y-it.s,it.x-it.s,it.y+it.s,r,3);w=4.2;dur=.45}
@@ -593,6 +596,7 @@ const start=()=>{board=null;applyBoard(idx,false);drawCap();tick()};
 start();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!playing)start()});
 // 첫 화면 미리보기: 이 장면을 다 그려 둔 상태로 보여 줘요
+
 }
 </script>
 </body>
