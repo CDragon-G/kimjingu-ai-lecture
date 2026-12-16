@@ -1,15 +1,16 @@
 const members = [
-  { id: 'k***23', plan: '3급 전 과목', since: '3월 4일', prog: 72, last: '오늘', code: true },
-  { id: 'm***ok', plan: '임용 연 이용권', since: '3월 9일', prog: 41, last: '어제', code: true },
-  { id: 'j***98', plan: '무료(상담이론)', since: '3월 15일', prog: 88, last: '오늘', code: false },
-  { id: 's***na', plan: '단과 · 발달심리', since: '3월 20일', prog: 23, last: '5일 전', code: false },
-  { id: 'h***01', plan: '3급 전 과목', since: '3월 22일', prog: 56, last: '2일 전', code: true },
+  { id: 'k***23', plan: '표준 19.9만', since: '3월 4일', prog: 72, last: '오늘', code: true },
+  { id: 'm***ok', plan: '임용 암기카드', since: '3월 9일', prog: 41, last: '어제', code: true },
+  { id: 'j***98', plan: '무료(발달심리 01강)', since: '3월 15일', prog: 88, last: '오늘', code: false },
+  { id: 's***na', plan: '런칭 9.9만', since: '3월 20일', prog: 23, last: '5일 전', code: false },
+  { id: 'h***01', plan: '합격 보장형 29.9만', since: '3월 22일', prog: 56, last: '2일 전', code: true },
 ];
 
 const sales = [
-  { name: '청소년상담사 3급 전 과목', count: 31, amount: '307만 원' },
-  { name: '임용 암기카드 연 이용권', count: 18, amount: '70만 원' },
-  { name: '청소년상담사 단과', count: 8, amount: '23만 원' },
+  { name: '청상 3급 런칭 · 9.9만', count: 42, amount: '416만 원' },
+  { name: '청상 3급 표준 · 19.9만', count: 18, amount: '358만 원' },
+  { name: '청상 3급 합격 보장형 · 29.9만', count: 5, amount: '150만 원' },
+  { name: '임용 암기카드 (가격 미정)', count: 0, amount: '-' },
 ];
 
 export default function Members() {

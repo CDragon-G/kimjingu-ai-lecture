@@ -26,7 +26,7 @@ export default function Essay() {
   return (
     <div className="stack-lg">
       <div>
-        <div className="eyebrow">AI 기능 2 · 서술형·기입형</div>
+        <div className="eyebrow">임용 보조 · 서술형·기입형</div>
         <h1 className="page-title">답안 첨삭</h1>
       </div>
 

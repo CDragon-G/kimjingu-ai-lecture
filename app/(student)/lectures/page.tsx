@@ -4,37 +4,38 @@ import { useState } from 'react';
 
 type Lec = { no: string; title: string; min: number; state: 'done' | 'play' | 'open' | 'review' | 'soon'; free?: boolean };
 
+const soon = (no: string, title: string): Lec => ({ no, title, min: 6, state: 'soon' });
+
 const exams: Record<string, { subject: string; units: { name: string; lectures: Lec[] }[] }[]> = {
   '청소년상담사 3급': [
     {
-      subject: '상담이론',
+      subject: '발달심리 (필수)',
       units: [
         {
-          name: '1단원 · 상담의 기초와 주요 이론',
+          name: '1단원 · 발달의 기초',
           lectures: [
-            { no: '01', title: '상담이론 개관: 이론을 비교하는 기준', min: 6, state: 'done', free: true },
-            { no: '02', title: '정신분석 상담: 의식 수준과 방어기제', min: 6, state: 'done', free: true },
-            { no: '03', title: '인간중심 상담: 상담자의 세 가지 태도', min: 6, state: 'play', free: true },
-            { no: '04', title: '합리정서행동치료(REBT): ABCDE 모형', min: 6, state: 'review' },
-            { no: '05', title: 'Beck 인지치료: 자동적 사고와 인지적 오류', min: 6, state: 'soon' },
-            { no: '06', title: '게슈탈트 상담: 지금-여기와 접촉', min: 6, state: 'soon' },
+            { no: '01', title: '발달의 원리: 시험에 나오는 7가지', min: 6, state: 'play', free: true },
+            soon('02', '발달 연구 방법: 횡단·종단·계열 설계'),
+            soon('03', 'Piaget 인지발달 단계'),
+            soon('04', 'Erikson 심리사회적 발달'),
           ],
         },
       ],
     },
-    { subject: '발달심리', units: [{ name: '1단원 · 발달의 기초', lectures: [{ no: '01', title: 'Piaget 인지발달 단계', min: 6, state: 'open' }, { no: '02', title: 'Erikson 심리사회적 발달', min: 6, state: 'open' }] }] },
+    { subject: '집단상담의 기초 (필수)', units: [{ name: '1단원 · 집단의 이해', lectures: [soon('01', '집단상담의 정의와 치료적 요인')] }] },
+    { subject: '심리측정 및 평가 (필수)', units: [{ name: '1단원 · 측정의 기초', lectures: [soon('01', '신뢰도와 타당도')] }] },
+    { subject: '상담이론 (필수)', units: [{ name: '1단원 · 주요 이론', lectures: [soon('01', '정신분석 상담: 의식 수준과 방어기제'), soon('02', '인간중심 상담: 상담자의 세 가지 태도')] }] },
+    { subject: '학습이론 (필수)', units: [{ name: '1단원 · 행동주의', lectures: [soon('01', '고전적 조건형성과 조작적 조건형성')] }] },
+    { subject: '청소년이해론 또는 청소년수련활동론 (선택 1)', units: [{ name: '1단원', lectures: [soon('01', '선택 과목 첫 강의')] }] },
   ],
-  '청소년상담사 2급': [
-    { subject: '청소년 상담의 이론과 실제', units: [{ name: '1단원 · 이론 심화', lectures: [{ no: '01', title: '이론별 상담 목표와 기법 비교', min: 6, state: 'soon' }] }] },
-  ],
-  '전문상담교사 임용': [
-    { subject: '상담이론 복습', units: [{ name: '기출 변별', lectures: [{ no: '01', title: 'Ellis vs Beck: 서술형에서 갈리는 지점', min: 6, state: 'open' }, { no: '02', title: 'Rogers 조건과 공감 수준 비교', min: 6, state: 'soon' }] }] },
+  '전문상담교사 임용 (보조)': [
+    { subject: '임용 암기카드 연계', units: [{ name: '기본서 PDF 받은 뒤 제작', lectures: [soon('01', 'Ellis vs Beck: 서술형에서 갈리는 지점')] }] },
   ],
 };
 
 const stateChip: Record<Lec['state'], { label: string; cls: string }> = {
   done: { label: '완강', cls: 'green' },
-  play: { label: '이어 보기', cls: '' },
+  play: { label: '시범 강의', cls: '' },
   open: { label: '볼 수 있음', cls: 'gray' },
   review: { label: '선생님 검수 중', cls: 'amber' },
   soon: { label: '제작 예정', cls: 'gray' },
@@ -46,15 +47,15 @@ export default function Lectures() {
   return (
     <div className="stack-lg">
       <div>
-        <div className="eyebrow">시험 → 과목 → 단원 → 6분 강의</div>
-        <h1 className="page-title">AI 복습 강의</h1>
+        <div className="eyebrow">청소년상담사 3급 · 6과목 · 과목 → 단원 → 6분 요점 강의</div>
+        <h1 className="page-title">AI 강의</h1>
       </div>
       <div className="row wrap" style={{ gap: 8 }}>
         {names.map((n) => (
           <button key={n} className={'btn sm ' + (n === exam ? 'primary' : '')} onClick={() => setExam(n)}>{n}</button>
         ))}
       </div>
-      <div className="notice small">모든 강의는 선생님 교재를 바탕으로 AI 음성으로 만들고, 선생님이 검수한 뒤에만 열려요.</div>
+      <div className="notice small">모든 강의는 선생님 기본서와 기출 5년 치로 만든 요점 정리 교재를 바탕으로 AI 음성으로 만들고, 선생님이 검수한 뒤에만 열려요. 지금 열린 01강은 틀을 보여 주는 시범 초안이에요.</div>
       {exams[exam].map((s) => (
         <div key={s.subject} className="card stack">
           <div className="row-between wrap">
@@ -71,7 +72,7 @@ export default function Lectures() {
                     <span style={{ width: 36, height: 36, borderRadius: 10, background: playable ? 'var(--brand)' : 'var(--line-2)', color: playable ? '#fff' : 'var(--ink-3)', display: 'grid', placeItems: 'center', fontSize: 13, fontWeight: 700, flexShrink: 0 }}>{playable ? '▶' : l.no}</span>
                     <span style={{ flex: 1, minWidth: 0 }}>
                       <span className="bold" style={{ fontSize: 14.5 }}>{l.no}강 · {l.title}</span>
-                      <div className="xs muted">{l.min}분 · AI 음성 · 저자 검수 {l.state === 'review' || l.state === 'soon' ? '전' : '완료'}</div>
+                      <div className="xs muted">{l.min}분 · AI 음성 · {l.state === 'play' ? '시범 초안 · 검수 전' : l.state === 'soon' ? '교재 완성 뒤 제작' : '저자 검수 완료'}</div>
                     </span>
                     {l.free && <span className="chip blue">무료</span>}
                     <span className={'chip ' + stateChip[l.state].cls}>{stateChip[l.state].label}</span>

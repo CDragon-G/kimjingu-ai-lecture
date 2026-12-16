@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>발달의 원리 시범 강의</title>
+<meta name="claude:search" content="청소년상담사 3급 발달심리 '발달의 원리' 단원을 목소리와 슬라이드로 듣는 6분짜리 AI 강의 시범본이에요. 재생을 누르면 브라우저 음성이 대본을 읽고, 읽는 문장에 맞춰 슬라이드 핵심어에 밑줄이 그어지며, 중간과 끝에 객관식 퀴즈가 나와요. 대본 보기와 암기카드 8장도 들어 있어요. 온라인 강의 플레이어, 인강 화면과 비슷해요.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f5,#0d1312);--card:light-dark(#fff,#151d1b);--ink:light-dark(#1c1c1a,#eef2f0);--ink2:light-dark(#4a4843,#c4ccc9);--ink3:light-dark(#75726b,#8f9995);--line:light-dark(#e4e6e1,#26302d);--brand:#0f5f59;--brand2:#7fd1c5;--soft:light-dark(#e3efec,#17302c);--amber:#ffd27a;--good:#1f7a4d;--bad:#b4442b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:14px}
+.eyebrow{font-size:13px;font-weight:700;color:var(--brand2)}
+:root:not([data-theme=dark]) .eyebrow{color:var(--brand)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .eyebrow{color:var(--brand2)}}
+h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;margin:2px 0 0;font-weight:800}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.chip.warn{background:#fbecc8;color:#6b4a0e}
+.player{position:relative;background:#101816;color:#fff;border-radius:18px;overflow:hidden;aspect-ratio:16/9;display:flex;flex-direction:column;min-height:300px}
+.slide{flex:1;padding:4.5% 6%;display:flex;flex-direction:column;justify-content:center;gap:12px;background:radial-gradient(120% 100% at 0% 0%,#1d4a45 0%,#101816 62%)}
+.slide .tag{align-self:flex-start;font-size:11.5px;padding:3px 9px;border-radius:6px;background:rgba(255,255,255,.13);color:#dbe9e6}
+.slide h2{margin:0;font-size:clamp(18px,3vw,32px);line-height:1.2;font-weight:800}
+.slide ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:7px;font-size:clamp(13.5px,1.9vw,19px);line-height:1.45}
+.slide li{color:#cfe0dc;opacity:.28;transition:opacity .5s,color .3s}
+.slide li.seen{opacity:1}
+.slide li.on{color:#fff}
+.slide li::marker{color:var(--brand2)}
+.kw{font-weight:700;color:#fff;background-image:linear-gradient(var(--amber),var(--amber));background-repeat:no-repeat;background-position:0 100%;background-size:0 3px;transition:background-size .8s ease;padding-bottom:1px}
+li.on .kw{background-size:100% 3px}
+.cap{padding:9px 16px;background:rgba(0,0,0,.5);font-size:clamp(13px,1.7vw,15.5px);line-height:1.5;min-height:48px;display:flex;align-items:center}
+.ctrl{display:flex;align-items:center;gap:6px;padding:8px 10px;background:rgba(0,0,0,.4);flex-wrap:wrap}
+.ctrl button{background:transparent;border:0;color:#fff;font:inherit;font-size:13.5px;padding:8px 10px;border-radius:9px;min-height:40px;cursor:pointer}
+.ctrl button:hover{background:rgba(255,255,255,.12)}
+.ctrl button:focus-visible,.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+#play{font-size:17px;width:44px}
+.track{flex:1 1 140px;height:6px;background:rgba(255,255,255,.22);border-radius:3px;position:relative;cursor:pointer}
+.track>span{position:absolute;inset:0 auto 0 0;background:var(--brand2);border-radius:3px}
+.track i{position:absolute;top:-4px;width:4px;height:14px;background:var(--amber);border-radius:2px}
+.time{font-size:12.5px;min-width:82px;text-align:right;font-variant-numeric:tabular-nums}
+.ov{position:absolute;inset:0;background:rgba(16,24,22,.92);display:flex;align-items:center;justify-content:center;padding:16px}
+.ov[hidden]{display:none}
+.box{background:var(--card);color:var(--ink);border-radius:16px;padding:18px;width:min(540px,100%);max-height:100%;overflow-y:auto;display:flex;flex-direction:column;gap:9px}
+.box .q{font-weight:700;font-size:16px;line-height:1.45}
+.opt{text-align:left;font:inherit;font-size:15px;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.opt:hover{border-color:var(--brand)}
+.opt.ok{border-color:var(--good);background:light-dark(#e3f3ea,#143224);color:light-dark(var(--good),#8fdcb1);font-weight:700}
+.opt.no{border-color:var(--bad);background:light-dark(#f8e3dd,#3a1c15);color:light-dark(var(--bad),#f0a896)}
+.exp{font-size:14px;line-height:1.55;padding:10px 12px;border-radius:10px;background:var(--soft);color:var(--ink2)}
+.btn{font:inherit;font-size:14.5px;font-weight:600;padding:10px 16px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.panel h3{margin:0;font-size:17px}
+.line{display:block;width:100%;text-align:left;font:inherit;font-size:14.5px;line-height:1.55;border:0;background:transparent;color:var(--ink);padding:7px 10px;border-radius:9px;cursor:pointer}
+.line:hover{background:var(--soft)}
+.line.cur{background:var(--soft);font-weight:600}
+.sh{font-size:12.5px;color:var(--ink3);font-weight:700;padding:8px 10px 2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.fc{font:inherit;text-align:left;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:14px;min-height:120px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.fc small{color:var(--ink3);font-size:12px;font-weight:700}
+.fc.back{background:var(--soft);border-color:transparent}
+.note{font-size:13.5px;color:var(--ink2);background:var(--soft);border-radius:12px;padding:11px 14px;line-height:1.6}
+.note b{color:var(--ink)}
+@media (max-width:640px){.player{aspect-ratio:auto;min-height:440px}.slide{padding:22px 18px}.time{min-width:0}}
+@media (prefers-reduced-motion:reduce){.kw,.slide li{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <div class="eyebrow">청소년상담사 3급 · 발달심리 01강 · 약 5~6분</div>
+    <h1>발달의 원리: 시험에 나오는 7가지</h1>
+  </div>
+  <div class="badges">
+    <span class="chip">목소리만 나오는 강의 시범본</span>
+    <span class="chip warn">틀 시연용 초안 · 기본서 반영 전 · 선생님 검수 전</span>
+  </div>
+
+  <div class="player" id="player">
+    <div class="slide">
+      <span class="tag" id="tag">1 / 7</span>
+      <h2 id="stitle"></h2>
+      <ul id="bullets"></ul>
+    </div>
+    <div class="cap" id="cap">재생을 누르면 강의가 시작돼요.</div>
+    <div class="ctrl">
+      <button id="play" aria-label="재생">▶</button>
+      <button id="prev" aria-label="이전 문장">⟲ 이전</button>
+      <button id="next" aria-label="다음 문장">다음 ⟳</button>
+      <div class="track" id="track"><span id="bar" style="width:0"></span></div>
+      <span class="time" id="time">0:00</span>
+      <button id="speed">1배</button>
+      <button id="voice">🔊 음성</button>
+    </div>
+    <div class="ov" id="ov" hidden><div class="box" id="box"></div></div>
+  </div>
+
+  <div class="row">
+    <button class="btn" id="tScript">대본 보기</button>
+    <button class="btn" id="tCards">이 강의 카드 8장</button>
+  </div>
+  <div class="panel" id="scriptPanel" hidden></div>
+  <div class="panel" id="cardPanel" hidden></div>
+
+  <div class="note" id="vnote">
+    <b>음성:</b> 지금은 브라우저에 들어 있는 무료 음성 읽기로 시연해요. 실제 서비스에서는 ElevenLabs 같은 AI 음성으로 바꾸고, 원하시면 선생님 목소리를 복제해 쓸 수도 있어요.<br>
+    <b>내용:</b> 일반 발달심리 지식으로 만든 틀 시연용 초안이에요. 김진구 선생님 기본서가 오면 그 내용과 용어, 기출 5년 치에 맞춰 바꿔요.
+  </div>
+</div>
+
+<script>
+{
+const S=[
+ {t:'발달의 원리: 오늘 외울 7가지',b:['**순서와 방향**이 있다','**연속적**이지만 **속도**는 일정하지 않다','**개인차**가 있다','**분화**에서 **통합**으로','**유전과 환경**의 상호작용','**결정적 시기**가 있다','발달 영역은 **서로 관련**된다'],
+  s:[['발달심리 첫 강의입니다. 오늘은 발달의 원리를 다룹니다.',-1],
+     ['발달의 원리는 내용이 짧고 문제 유형이 정해져 있어서, 한 번 정리해 두면 거의 확실하게 점수를 챙길 수 있는 단원입니다.',-1],
+     ['이 단원은 "발달의 원리에 관한 설명으로 옳지 않은 것은?" 같은 문제로 자주 나옵니다.',-1],
+     ['그래서 원리마다 맞는 진술과, 시험에서 거꾸로 바꿔 내는 틀린 진술을 짝으로 외우는 것이 핵심입니다.',-1],
+     ['오늘은 화면에 보이는 일곱 가지만 짚겠습니다.',6]]},
+ {t:'먼저 용어부터: 발달·성장·성숙·학습',b:['**발달**: 수정부터 죽음까지 일어나는 체계적이고 연속적인 변화','상승적 변화뿐 아니라 **하강적 변화**도 포함한다','**성장**: 키·몸무게처럼 신체의 **양적** 증가','**성숙**은 유전적 계획, **학습**은 경험과 연습에 따른 변화'],
+  s:[['원리에 들어가기 전에 용어부터 정리하겠습니다. 발달은 수정되는 순간부터 죽을 때까지 일어나는 체계적이고 연속적인 변화를 말합니다.',0],
+     ['여기서 주의할 점이 있습니다. 발달에는 능력이 늘어나는 상승적 변화뿐 아니라, 노년기처럼 기능이 줄어드는 하강적 변화도 포함됩니다.',1],
+     ['그래서 "발달은 상승적 변화만을 의미한다"는 보기는 틀린 진술입니다.',1],
+     ['성장은 키나 몸무게처럼 신체의 크기가 양적으로 늘어나는 것을 말합니다.',2],
+     ['성숙과 학습은 원리 다섯 번째에서 다시 나오니, 성숙은 유전, 학습은 경험이라고만 먼저 기억해 두세요.',3]]},
+ {t:'원리 1. 일정한 순서와 방향',b:['누구나 같은 **순서**를 밟는다: 기기 → 서기 → 걷기','**두미 방향**: 머리에서 발 쪽으로','**근원 방향**: 몸 중심에서 말초(손끝·발끝)로','**전체에서 특수로**: 큰 근육 운동 → 작은 근육 운동'],
+  s:[['첫째, 발달에는 일정한 순서와 방향이 있습니다. 아기는 누구나 기고, 서고, 걷는 순서를 거칩니다.',0],
+     ['방향은 세 가지로 외우세요. 첫째는 머리에서 발 쪽으로 진행하는 두미 방향입니다.',1],
+     ['둘째는 몸의 중심에서 손끝과 발끝으로 진행하는 근원 방향입니다. 팔 전체를 휘두르던 아기가 나중에 손가락으로 작은 물건을 집게 되는 것이 그 예입니다.',2],
+     ['셋째는 전체적인 큰 움직임에서 세밀한 작은 움직임으로 진행하는 방향입니다.',3],
+     ['시험에서는 "말초에서 중심으로", "특수에서 전체로"처럼 방향을 거꾸로 바꿔 내니 주의하세요.',3]]},
+ {t:'원리 2·3. 연속성과 속도, 개인차',b:['발달은 멈추지 않고 이어지는 **연속적 과정**','**속도는 일정하지 않다**: 영아기·사춘기에 급성장','순서는 같아도 **속도와 도달 수준**은 사람마다 다르다'],
+  s:[['둘째, 발달은 끊어지지 않고 이어지는 연속적인 과정입니다.',0],
+     ['다만 속도는 늘 같지 않습니다. 신체 성장은 영아기와 사춘기에 특히 빠르고, 그 사이에는 비교적 느립니다.',1],
+     ['그래서 "발달 속도는 일정하다"는 진술은 틀린 진술입니다.',1],
+     ['셋째, 개인차가 있습니다. 순서는 같아도 언제 도달하는지, 어디까지 가는지는 사람마다 다릅니다.',2],
+     ['순서는 보편적이고 속도는 개인마다 다르다, 이 한 문장으로 묶어 두세요.',2]]},
+ {t:'원리 4. 분화와 통합',b:['**분화**: 전체적이고 막연한 반응이 점점 세분화된다','예: 온몸으로 울던 아기가 여러 **감정을 구분**해 표현','**통합**: 세분화된 기능이 다시 조직되어 협응한다','예: 손가락 움직임이 모여 **젓가락질**이 된다'],
+  s:[['넷째, 발달은 분화와 통합의 과정입니다.',-1],
+     ['분화는 처음에 전체적이고 막연하던 반응이 점점 세분화되는 것입니다.',0],
+     ['갓난아기는 온몸으로 울며 불편함을 드러내지만, 자라면서 기쁨, 분노, 두려움 같은 감정을 구분해 표현합니다.',1],
+     ['통합은 이렇게 나뉜 기능들이 다시 하나로 조직되어 협응하는 것입니다.',2],
+     ['손가락 하나하나를 움직일 수 있게 된 뒤, 그 움직임을 묶어 젓가락질을 하게 되는 것이 통합입니다. 분화가 먼저, 통합이 나중입니다.',3]]},
+ {t:'원리 5. 유전과 환경의 상호작용',b:['**성숙**: 유전적 계획에 따라 일어나는 변화','**학습**: 경험과 연습으로 일어나는 변화','발달은 둘의 **상호작용**: 어느 한쪽만으로 설명할 수 없다'],
+  s:[['다섯째, 발달은 유전과 환경의 상호작용으로 이루어집니다.',-1],
+     ['유전적 계획에 따라 저절로 일어나는 변화를 성숙이라고 합니다.',0],
+     ['경험과 연습으로 일어나는 변화는 학습이라고 합니다.',1],
+     ['걷기는 다리 근육과 신경이 성숙해야 가능하지만, 걸어 볼 기회와 연습이 있어야 자리를 잡습니다. 발달은 이 둘이 함께 만들어 냅니다.',2],
+     ['그래서 "발달은 유전만으로 결정된다"거나 "환경만으로 설명된다"는 보기는 틀린 진술입니다.',2]]},
+ {t:'원리 6·7. 결정적 시기, 영역 간 관련성',b:['**결정적 시기(민감기)**: 특정 능력이 가장 잘 발달하는 시기','예: 로렌츠의 새끼 거위 **각인**','**초기 발달**이 이후 발달의 기초가 된다','신체·인지·정서·사회성 발달은 **서로 영향**을 준다'],
+  s:[['여섯째, 결정적 시기가 있습니다. 특정 능력이 가장 쉽게, 가장 잘 발달하는 시기를 말하며, 인간 발달에서는 민감기라는 말도 함께 씁니다.',0],
+     ['로렌츠의 새끼 거위들이 태어난 직후 처음 본 대상을 따라다닌 각인 현상이 대표적인 예입니다.',1],
+     ['이 시기를 놓치면 그 능력을 되찾기 어렵거나 훨씬 많은 노력이 듭니다. 그래서 초기 발달이 이후 발달의 기초가 된다고 말합니다.',2],
+     ['일곱째, 신체, 인지, 정서, 사회성 발달은 따로 가지 않고 서로 영향을 주고받습니다. 사춘기의 신체 변화가 자아개념과 또래 관계에 영향을 주는 것이 그 예입니다.',3]]},
+ {t:'정리: 시험에서 바꿔치기하는 진술',b:['방향: 중심 → 말초 **(○)** / 말초 → 중심 **(×)**','전체 → 특수 **(○)** / 특수 → 전체 **(×)**','속도: 일정하지 않다 **(○)** / 일정하다 **(×)**','**순서는 보편적**, **속도는 개인차**','**분화 다음 통합**, 유전과 환경은 **상호작용**'],
+  s:[['정리하겠습니다. 이 단원은 맞는 진술을 거꾸로 바꿔 틀린 보기를 만드는 문제가 대부분입니다.',-1],
+     ['방향은 머리에서 발로, 중심에서 말초로, 전체에서 특수로입니다.',1],
+     ['속도는 일정하지 않고, 순서는 같지만 속도에는 개인차가 있습니다.',3],
+     ['분화 다음에 통합, 그리고 유전과 환경은 상호작용합니다.',4],
+     ['이어서 마무리 퀴즈 세 문제를 풀고, 오늘 카드를 복습 목록에 넣겠습니다.',4]]}
+];
+const MID=[
+ {after:2,q:'영아가 목을 먼저 가누고, 그다음 앉고, 마지막에 걷게 되는 것과 가장 관련 깊은 발달의 방향은?',o:['두미 방향(머리 → 발)','근원 방향(중심 → 말초)','말초에서 중심으로','특수에서 전체로'],a:0,e:'머리 쪽을 먼저 가누고 다리 쪽은 나중에 쓰게 되니 두미 방향이에요. 근원 방향은 몸 중심에서 손끝·발끝으로 가는 방향이고, 나머지 둘은 방향을 거꾸로 바꾼 오답이에요.'},
+ {after:5,q:'발달의 원리에 관한 설명으로 옳지 않은 것은?',o:['발달은 일정한 순서와 방향이 있다','발달 속도는 전 생애에 걸쳐 일정하다','발달은 분화와 통합의 과정이다','발달은 유전과 환경의 상호작용으로 이루어진다'],a:1,e:'발달은 연속적이지만 속도는 일정하지 않아요. 영아기와 사춘기에 특히 빨라요.'}
+];
+const FIN=[
+ {q:'근원 방향(중심 → 말초) 발달의 예로 가장 알맞은 것은?',o:['목을 가눈 뒤에 앉을 수 있게 된다','팔 전체를 휘두르다가 손가락으로 작은 물건을 집게 된다','온몸으로 울다가 여러 감정을 구분해 표현한다','또래보다 늦게 걸었지만 결국 걷게 된다'],a:1,e:'1번은 두미 방향, 3번은 분화, 4번은 개인차의 예예요.'},
+ {q:'갓 태어난 아기가 온몸으로 울며 불편함을 드러내다가, 점차 기쁨·분노·두려움을 구분해 표현하게 되는 것과 관련된 원리는?',o:['분화','통합','결정적 시기','두미 방향'],a:0,e:'전체적이고 막연한 반응이 세분화되는 것이 분화예요. 통합은 나뉜 기능이 다시 협응하는 것이에요.'},
+ {q:'로렌츠의 각인 연구와 가장 관련 깊은 발달 원리는?',o:['결정적 시기','개인차','연속성','영역 간 상호관련성'],a:0,e:'태어난 직후 짧은 시기에만 각인이 일어나요. 특정 능력이 가장 잘 발달하는 시기, 결정적 시기의 대표 예예요.'}
+];
+const CARDS=[
+ ['두미 방향이란?','머리에서 발 쪽으로 발달이 진행됨. 예: 목 가누기 → 앉기 → 걷기'],
+ ['근원 방향이란?','몸 중심에서 말초(손끝·발끝)로 진행됨. 예: 팔 전체 → 손 → 손가락'],
+ ['발달 속도는 일정한가?','아니다. 연속적이지만 속도는 시기마다 다르다(영아기·사춘기 급성장)'],
+ ['순서와 속도 중 보편적인 것은?','순서는 보편적, 속도와 도달 수준은 개인차가 있다'],
+ ['분화와 통합의 순서와 뜻','분화(전체적 반응이 세분화) 다음 통합(세분화된 기능이 다시 협응)'],
+ ['성숙과 학습의 차이','성숙: 유전적 계획에 따른 변화 / 학습: 경험과 연습에 따른 변화'],
+ ['결정적 시기란?','특정 능력이 가장 잘 발달하는 시기. 놓치면 회복이 어렵다. 예: 로렌츠의 각인'],
+ ['발달 영역 간 상호관련성','신체·인지·정서·사회성 발달이 서로 영향을 주고받는다']
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<span class="kw">$1</span>');
+const fmt=x=>{x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+
+const segs=[];let acc=0;
+S.forEach((sl,si)=>sl.s.forEach(([t,h])=>{const d=t.replace(/\s/g,'').length*0.19+0.6;segs.push({si,t,h,st:acc,d});acc+=d}));
+const TOTAL=acc;
+const lastOf=si=>{let k=-1;segs.forEach((g,i)=>{if(g.si===si)k=i});return k};
+
+let idx=0,playing=false,speed=1,voiceOn=true,koVoice=null,hasSynth='speechSynthesis' in window,token=0,timer=null,segStart=0,doneMid=[],shownSlide=-1,seenMax={};
+const synth=hasSynth?window.speechSynthesis:null;
+const speeds=[0.8,1,1.2,1.5];
+
+function pickVoice(){if(!synth)return;const v=synth.getVoices().filter(x=>/^ko/i.test(x.lang));koVoice=v.find(x=>/google|yuna|heami|sunhi|injoon/i.test(x.name))||v[0]||null;renderVoice()}
+function renderVoice(){const b=$('voice');if(!synth||!koVoice){b.textContent='🔇 자막만';b.title='이 브라우저에 한국어 음성이 없어 자막으로 재생해요';}else b.textContent=voiceOn?'🔊 음성':'🔇 자막만'}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}else renderVoice();
+
+function drawSlide(){
+ const g=segs[idx],sl=S[g.si];
+ if(shownSlide!==g.si){shownSlide=g.si;$('stitle').textContent=sl.t;$('tag').textContent=(g.si+1)+' / '+S.length+' · AI 음성 강의 · 검수 전 초안';}
+ seenMax[g.si]=Math.max(seenMax[g.si]??-1,g.h);
+  $('bullets').innerHTML=sl.b.map((b,i)=>{const seen=g.si===0?true:i<=seenMax[g.si];return '<li class="'+(seen?'seen ':'')+(i===g.h?'on':'')+'">'+md(b)+'</li>'}).join('');
+ $('cap').textContent=g.t;
+ document.querySelectorAll('.line').forEach(l=>l.classList.toggle('cur',+l.dataset.i===idx));
+}
+function tick(){
+ const g=segs[idx];let el=g.st;
+ if(playing)el+=Math.min(g.d,(Date.now()-segStart)/1000*speed);
+ $('bar').style.width=(el/TOTAL*100)+'%';$('time').textContent=fmt(el)+' / '+fmt(TOTAL);
+}
+setInterval(tick,250);
+
+function stopAudio(){token++;clearTimeout(timer);if(synth)synth.cancel()}
+function playSeg(i){
+ stopAudio();idx=i;drawSlide();segStart=Date.now();
+ if(!playing){tick();return}
+ const my=token,g=segs[i];
+ const done=()=>{if(my!==token)return;clearTimeout(timer);advance()};
+ if(synth&&koVoice&&voiceOn){
+  setTimeout(()=>{if(my!==token)return;
+   const u=new SpeechSynthesisUtterance(g.t);u.lang='ko-KR';u.voice=koVoice;u.rate=speed;u.onend=done;u.onerror=done;synth.speak(u);
+   const guard=()=>{if(my!==token)return;if(synth.speaking){timer=setTimeout(guard,1000)}else done()};
+   timer=setTimeout(guard,(g.d*2.2/speed+2)*1000);
+  },60);
+ }else timer=setTimeout(done,g.d*1000/speed);
+}
+function advance(){
+ const g=segs[idx];
+ if(idx===lastOf(g.si)){const q=MID.findIndex((m,k)=>m.after===g.si&&!doneMid.includes(k));if(q>=0){pause();doneMid.push(q);showQ(MID[q],'중간 퀴즈',()=>{play();playSeg(idx+1)});return}}
+ if(idx+1>=segs.length){pause();finalQuiz(0,0);return}
+ playSeg(idx+1);
+}
+function play(){playing=true;$('play').textContent='❚❚';$('play').setAttribute('aria-label','일시정지')}
+function pause(){playing=false;stopAudio();$('play').textContent='▶';$('play').setAttribute('aria-label','재생')}
+
+function showQ(m,label,cont,btnText){
+ $('ov').hidden=false;
+ $('box').innerHTML='<span class="chip warn" style="align-self:flex-start">'+label+'</span><div class="q">'+esc(m.q)+'</div>'+m.o.map((o,i)=>'<button class="opt" data-i="'+i+'">'+(i+1)+'. '+esc(o)+'</button>').join('')+'<div id="qr"></div>';
+ let ans=false;
+ $('box').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(ans)return;ans=true;const i=+b.dataset.i,ok=i===m.a;
+  $('box').querySelectorAll('.opt').forEach(x=>{const j=+x.dataset.i;if(j===m.a)x.classList.add('ok');else if(j===i)x.classList.add('no')});
+  $('qr').innerHTML='<div class="exp">'+(ok?'맞아요. ':'정답은 '+(m.a+1)+'번이에요. ')+esc(m.e)+'</div><button class="btn pri" id="qn" style="margin-top:8px">'+(btnText||'이어서 듣기')+'</button>';
+  $('qn').onclick=()=>{$('ov').hidden=true;cont(ok)};$('qn').focus();
+ });
+}
+function finalQuiz(k,score){
+ if(k>=FIN.length){endScreen(score);return}
+ showQ(FIN[k],'마무리 퀴즈 '+(k+1)+' / '+FIN.length,ok=>finalQuiz(k+1,score+(ok?1:0)),k===FIN.length-1?'결과 보기':'다음 문제');
+}
+function endScreen(score){
+ $('ov').hidden=false;
+ $('box').innerHTML='<div style="font-size:34px;text-align:center">✓</div><div class="q" style="text-align:center">01강을 다 들었어요 · 마무리 퀴즈 '+score+' / '+FIN.length+'</div><div class="exp">이 강의의 카드 8장을 복습 목록에 넣었어요. 내일 처음 다시 보여 드려요.</div><div class="row" style="justify-content:center"><button class="btn pri" id="eCards">카드 보기</button><button class="btn" id="eAgain">처음부터 다시</button></div>';
+ $('eCards').onclick=()=>{$('ov').hidden=true;openCards()};
+ $('eAgain').onclick=()=>{$('ov').hidden=true;doneMid=[];seenMax={};shownSlide=-1;play();playSeg(0)};
+}
+
+$('play').onclick=()=>{if(!$('ov').hidden)return;if(playing){pause();drawSlide()}else{play();playSeg(idx)}};
+$('prev').onclick=()=>{if($('ov').hidden)playSeg(Math.max(0,idx-1))};
+$('next').onclick=()=>{if($('ov').hidden)playSeg(Math.min(segs.length-1,idx+1))};
+$('speed').onclick=()=>{speed=speeds[(speeds.indexOf(speed)+1)%speeds.length];$('speed').textContent=speed+'배';if(playing)playSeg(idx)};
+$('voice').onclick=()=>{if(!synth||!koVoice){$('cap').textContent='이 브라우저에는 한국어 음성이 없어 자막으로만 재생해요. 크롬이나 사파리, 휴대폰 기본 브라우저에서는 대부분 음성이 나와요.';return}voiceOn=!voiceOn;renderVoice();if(playing)playSeg(idx)};
+$('track').onclick=e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*TOTAL;let k=0;segs.forEach((g,i)=>{if(g.st<=x)k=i});playSeg(k)};
+$('track').insertAdjacentHTML('beforeend',MID.map(m=>'<i style="left:'+(segs[lastOf(m.after)].st+segs[lastOf(m.after)].d)/TOTAL*100+'%" title="중간 퀴즈"></i>').join(''));
+
+$('scriptPanel').innerHTML='<h3>대본 <span class="chip warn" style="font-size:12px;margin-left:6px">초안 · 기본서 반영 전</span></h3>'+S.map((sl,si)=>'<div class="sh">'+(si+1)+'. '+esc(sl.t)+'</div>'+segs.map((g,i)=>g.si===si?'<button class="line" data-i="'+i+'">'+fmt(g.st)+'  '+esc(g.t)+'</button>':'').join('')).join('');
+$('scriptPanel').querySelectorAll('.line').forEach(l=>l.onclick=()=>{playSeg(+l.dataset.i);$('player').scrollIntoView({behavior:'smooth',block:'nearest'})});
+$('cardPanel').innerHTML='<h3>이 강의 카드 8장</h3><div class="cards">'+CARDS.map((c,i)=>'<button class="fc" data-i="'+i+'"><small>질문 · 눌러서 답 보기</small><span>'+esc(c[0])+'</span></button>').join('')+'</div>';
+$('cardPanel').querySelectorAll('.fc').forEach(b=>b.onclick=()=>{const c=CARDS[+b.dataset.i],back=!b.classList.contains('back');b.classList.toggle('back',back);b.innerHTML='<small>'+(back?'답':'질문 · 눌러서 답 보기')+'</small><span>'+esc(back?c[1]:c[0])+'</span>'});
+function openCards(){$('cardPanel').hidden=false;$('tCards').textContent='카드 닫기';$('cardPanel').scrollIntoView({behavior:'smooth'})}
+$('tScript').onclick=()=>{const p=$('scriptPanel');p.hidden=!p.hidden;$('tScript').textContent=p.hidden?'대본 보기':'대본 닫기'};
+$('tCards').onclick=()=>{const p=$('cardPanel');if(p.hidden)openCards();else{p.hidden=true;$('tCards').textContent='이 강의 카드 8장'}};
+
+document.addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&e.key===' ')return;if(e.key===' '&&$('ov').hidden){e.preventDefault();$('play').click()}});
+window.addEventListener('pagehide',()=>{if(synth)synth.cancel()});
+const post=()=>{try{parent.postMessage({type:'lecture-height',h:document.documentElement.scrollHeight},'*')}catch(e){}};
+new ResizeObserver(post).observe(document.body);
+drawSlide();tick();
+}
+</script>
+</body>
+</html>

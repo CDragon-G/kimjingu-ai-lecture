@@ -22,12 +22,12 @@ const quizItems = [
 ];
 
 const board: Record<string, string[]> = {
-  '교재 정리': ['07 행동주의 상담', '08 현실치료', '09 교류분석'],
-  '대본': ['05 Beck 인지치료', '06 게슈탈트'],
-  '선생님 검수': ['04 REBT'],
+  '교재 정리': ['발달 02 연구 방법', '발달 03 Piaget', '발달 04 Erikson'],
+  '대본': ['상담 04 REBT', '상담 05 Beck'],
+  '선생님 검수': ['발달 01 발달의 원리'],
   '음성·영상': [],
   '퀴즈·카드': [],
-  '공개': ['01 개관', '02 정신분석', '03 인간중심'],
+  '공개': ['발달 01 (시범 초안)'],
 };
 
 function useWorking(ms: number, deps: unknown[]) {
@@ -280,7 +280,7 @@ export default function Pipeline() {
       )}
 
       <div className="card stack">
-        <div className="row-between wrap"><h2 className="section-title">전체 제작 보드</h2><span className="xs muted">상담이론 시범 30편 중 일부</span></div>
+        <div className="row-between wrap"><h2 className="section-title">전체 제작 보드</h2><span className="xs muted">청상 3급 6과목 중 일부 · 예시</span></div>
         <div className="kanban">
           {Object.entries(board).map(([col, items]) => (
             <div key={col} className="kcol">

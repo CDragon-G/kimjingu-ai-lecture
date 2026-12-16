@@ -3,8 +3,8 @@ import Link from 'next/link';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: '김진구 전문상담 AI 복습 강의 · 프로토타입',
-  description: '교재 기반 AI 복습 강의 사이트 프로토타입 (모든 데이터는 예시)',
+  title: '김진구 청소년상담사 3급 AI 강의 · 프로토타입',
+  description: '청소년상담사 3급 AI 강의 사이트 프로토타입 (모든 데이터는 예시)',
 };
 
 export const viewport: Viewport = {

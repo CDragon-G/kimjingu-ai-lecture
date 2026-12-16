@@ -11,8 +11,8 @@ export default function StudentShell({ children }: { children: React.ReactNode }
         <Link href="/study" className="brand">
           <span className="brand-mark">김</span>
           <span>
-            <div className="brand-name">김진구 전문상담</div>
-            <div className="brand-sub">교재 기반 AI 복습 강의</div>
+            <div className="brand-name">김진구 AI 강의</div>
+            <div className="brand-sub">청소년상담사 3급 · 요점 정리</div>
           </span>
         </Link>
         {studentNav.map((g) => (
@@ -35,11 +35,11 @@ export default function StudentShell({ children }: { children: React.ReactNode }
         <header className="s-topbar">
           <Link href="/study" className="row">
             <span className="brand-mark" style={{ width: 30, height: 30, fontSize: 14 }}>김</span>
-            <span className="bold">김진구 전문상담</span>
+            <span className="bold">김진구 AI 강의</span>
           </Link>
           <div className="row" style={{ gap: 6 }}>
             <Link href="/review" className="btn sm ghost">약점</Link>
-            <Link href="/counsel" className="btn sm ghost">상담 연습</Link>
+            <Link href="/lectures/play" className="btn sm ghost">시범 강의</Link>
             <Link href="/admin" className="btn sm soft">관리자</Link>
           </div>
         </header>

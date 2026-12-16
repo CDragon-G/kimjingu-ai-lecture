@@ -51,7 +51,7 @@ export default function Counsel() {
   return (
     <div className="stack-lg">
       <div>
-        <div className="eyebrow">AI 기능 3 · 임용 2차 대비</div>
+        <div className="eyebrow">AI 기능 3 · 청소년상담사 2차 면접 대비</div>
         <h1 className="page-title">가상 내담자 상담 연습</h1>
       </div>
 

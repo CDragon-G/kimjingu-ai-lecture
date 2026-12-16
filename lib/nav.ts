@@ -2,20 +2,21 @@ export type NavItem = { href: string; label: string; icon: string; short?: strin
 
 export const studentNav: { group: string; items: NavItem[] }[] = [
   {
-    group: '공부',
+    group: '청소년상담사 3급',
     items: [
       { href: '/study', label: '오늘의 학습', icon: '⌂', short: '홈' },
-      { href: '/lectures', label: 'AI 복습 강의', icon: '▶', short: '강의' },
-      { href: '/cards', label: '암기카드 · 변별', icon: '❏', short: '카드' },
+      { href: '/lectures', label: 'AI 강의', icon: '▶', short: '강의' },
+      { href: '/cards', label: '암기카드', icon: '❏', short: '카드' },
       { href: '/review', label: '약점 맞춤 복습', icon: '◎' },
+      { href: '/ask', label: '교재 기반 AI 질문', icon: '?', short: 'AI 질문' },
+      { href: '/counsel', label: '2차 면접 연습', icon: '◌' },
     ],
   },
   {
-    group: 'AI 도우미',
+    group: '전문상담교사 임용 (보조)',
     items: [
-      { href: '/ask', label: '교재 기반 AI 질문', icon: '?', short: 'AI 질문' },
-      { href: '/essay', label: '서술형 답안 첨삭', icon: '✎', short: '연습' },
-      { href: '/counsel', label: '가상 내담자 상담 연습', icon: '◌' },
+      { href: '/cards/imyong', label: '임용 암기카드', icon: '❐' },
+      { href: '/essay', label: '서술형 답안 첨삭', icon: '✎' },
     ],
   },
   {
@@ -29,7 +30,7 @@ export const studentBottom: NavItem[] = [
   { href: '/lectures', label: '강의', icon: '▶' },
   { href: '/cards', label: '카드', icon: '❏' },
   { href: '/ask', label: 'AI 질문', icon: '?' },
-  { href: '/essay', label: '연습', icon: '✎' },
+  { href: '/plans', label: '이용권', icon: '₩' },
 ];
 
 export const adminNav: { group: string; items: NavItem[] }[] = [
@@ -46,6 +47,6 @@ export const adminNav: { group: string; items: NavItem[] }[] = [
 
 export function isActive(pathname: string, href: string) {
   const p = pathname.replace(/\/$/, '') || '/';
-  if (href === '/admin') return p === '/admin';
+  if (href === '/admin' || href === '/cards') return p === href;
   return p === href || p.startsWith(href + '/');
 }
