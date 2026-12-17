@@ -7,7 +7,7 @@ export const studentNav: { group: string; items: NavItem[] }[] = [
       { href: '/study', label: '오늘의 학습', icon: '⌂', short: '홈' },
       { href: '/lectures', label: 'AI 강의', icon: '▶', short: '강의' },
       { href: '/cards', label: '암기카드', icon: '❏', short: '카드' },
-      { href: '/review', label: '약점 맞춤 복습', icon: '◎' },
+      { href: '/review', label: '오늘 복습', icon: '◎', short: '복습' },
       { href: '/ask', label: '교재 기반 AI 질문', icon: '?', short: 'AI 질문' },
       { href: '/counsel', label: '2차 면접 연습', icon: '◌' },
     ],

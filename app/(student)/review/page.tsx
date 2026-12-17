@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ReviewToday from '@/components/ReviewToday';
 
 const units = [
   { name: '심리측정 · 신뢰도와 타당도', rate: 48 },
@@ -12,8 +13,13 @@ export default function Review() {
   return (
     <div className="stack-lg">
       <div>
-        <div className="eyebrow">AI 기능 4 · 약점 맞춤 복습</div>
-        <h1 className="page-title">오늘의 약점 묶음</h1>
+        <div className="eyebrow">AI 기능 4 · 간격 복습 · 섞어 복습</div>
+        <h1 className="page-title">오늘 복습</h1>
+      </div>
+      <ReviewToday />
+      <div className="stack" style={{ gap: 4 }}>
+        <h2 className="section-title">정식 서비스에서 더해질 화면 <span className="ex">예시</span></h2>
+        <span className="small muted">강의가 늘고 기출 문제가 들어오면 단원별 정답률로 약한 단원을 골라 강의와 카드를 묶어 추천해요. 아래 숫자는 예시예요.</span>
       </div>
       <div className="grid-2">
         <div className="card stack">

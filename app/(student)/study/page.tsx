@@ -1,8 +1,9 @@
 import Link from 'next/link';
+import StudyToday from '@/components/StudyToday';
 
 // 청소년상담사 3급 필기: 필수 5과목 + 선택 1과목, 과목별 25문항
 const subjects = [
-  { name: '발달심리', pct: 12, note: '시범 강의 1편' },
+  { name: '발달심리', pct: 12, note: '시범 강의 2편' },
   { name: '집단상담의 기초', pct: 0, note: '제작 예정' },
   { name: '심리측정 및 평가', pct: 0, note: '제작 예정' },
   { name: '상담이론', pct: 0, note: '제작 예정' },
@@ -24,25 +25,11 @@ export default function StudyHome() {
         </div>
       </div>
 
-      <div className="grid-2">
-        <div className="card stack" style={{ background: 'var(--brand)', color: '#fff', borderColor: 'var(--brand)' }}>
-          <span className="small" style={{ opacity: 0.85 }}>시범 강의 · 발달심리 01강</span>
-          <span style={{ fontSize: 22, fontWeight: 800 }}>발달의 원리: 시험에 나오는 7가지</span>
-          <div className="bar" style={{ background: 'rgba(255,255,255,0.25)' }}><span style={{ width: '0%', background: '#7fd1c5' }} /></div>
-          <span className="small" style={{ opacity: 0.85 }}>약 5~6분 · 칠판 판서 강의 · 장면별 확인 문제 6개</span>
-          <Link href="/lectures/play" className="btn" style={{ background: '#fff', color: 'var(--brand)', borderColor: '#fff' }}>지금 들어 보기</Link>
-        </div>
-        <div className="card stack">
-          <span className="small muted">오늘 복습할 카드</span>
-          <span style={{ fontSize: 34, fontWeight: 800 }}>9장 <span className="ex">예시</span></span>
-          <span className="small muted">발달의 원리 카드예요. 간격 반복으로 잊기 쉬운 카드부터 다시 보여 줘요.</span>
-          <Link href="/cards" className="btn primary">카드 복습 시작</Link>
-        </div>
-      </div>
+      <StudyToday />
 
       <div className="card stack" style={{ borderColor: '#cfe4df', background: '#f4faf8' }}>
         <div className="row-between wrap">
-          <div className="row"><span className="chip">AI 추천</span><span className="bold">약점 맞춤 묶음</span></div>
+          <div className="row"><span className="chip">AI 추천</span><span className="bold">약점 맞춤 묶음</span><span className="ex">예시</span></div>
           <Link href="/review" className="small bold" style={{ color: 'var(--brand)' }}>왜 이걸 추천했나요? →</Link>
         </div>
         <p className="small">강의 속 퀴즈에서 <b>두미 방향과 근원 방향</b>을 헷갈렸다면, 그 부분 1분 요약과 카드 4장을 다시 보여 줘요.</p>
@@ -50,7 +37,7 @@ export default function StudyHome() {
 
       <div className="grid-2">
         <div className="card stack">
-          <h2 className="section-title">과목별 진도</h2>
+          <h2 className="section-title">과목별 진도 <span className="ex">예시</span></h2>
           <span className="xs muted">필기는 6과목(필수 5 + 선택 1), 과목마다 25문항이에요. 과목당 40점 이상, 평균 60점 이상이면 합격이에요.</span>
           {subjects.map((s) => (
             <div key={s.name} className="stack" style={{ gap: 6 }}>

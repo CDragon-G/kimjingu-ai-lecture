@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>발달의 원리 시범 강의</title>
-<meta name="claude:search" content="청소년상담사 3급 발달심리 '발달의 원리' 단원을 칠판 판서와 목소리로 듣는 6분짜리 AI 강의 시범본이에요. 재생하면 음성에 맞춰 칠판에 손글씨로 핵심어가 써지고, 밑줄·동그라미·별표·화살표·도식이 그려져요. 장면마다 확인 문제가 나오고, 틀린 개념만 다시 보는 복습, 뒤집는 암기카드, 진도와 개인 노트 저장, 재생 속도 조절이 있어요. 인강 플레이어, 칠판 강의 화면과 비슷해요.">
+<meta name="claude:search" content="청소년상담사 3급 발달심리 &#39;발달의 원리&#39; 단원을 칠판 판서와 목소리로 듣는 6분짜리 AI 강의 시범본이에요. 재생하면 음성에 맞춰 칠판에 손글씨로 핵심어가 써지고, 밑줄·동그라미·별표·화살표·도식이 그려져요. 장면마다 확인 문제가 나오고, 틀린 개념만 다시 보는 복습, 뒤집는 암기카드, 진도와 개인 노트 저장, 재생 속도 조절이 있어요. 인강 플레이어, 칠판 강의 화면과 비슷해요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Pen+Script&display=swap">
@@ -159,7 +159,7 @@ textarea.nt:focus{outline:3px solid var(--brand2);outline-offset:1px}
     <h1>발달의 원리: 시험에 나오는 7가지</h1>
     <div class="badges">
       <span class="chip">칠판 판서 강의 + 장면별 확인 문제 + 간격 복습</span>
-      <span class="chip warn">틀 시연용 초안 · 기본서 반영 전 · 선생님 검수 전</span>
+      <span class="chip warn">검수 전 초안 · 기본서 반영 전</span>
     </div>
   </div>
 
@@ -225,9 +225,7 @@ textarea.nt:focus{outline:3px solid var(--brand2);outline-offset:1px}
     <b>내용:</b> 일반 발달심리 지식으로 만든 틀 시연용 초안이에요. 김진구 선생님 기본서가 오면 그 내용과 용어, 기출 5년 치에 맞춰 바꿔요.
   </div>
 </div>
-
-<script>
-{
+<script>{
 /* ---------- 대본과 판서 ----------
  판서 항목의 cue는 '문장 번호.진행 비율' 이에요. 예: 2.35 = 이 장면 3번째 문장의 35% 지점.
  글씨 안의 [[종류:색@cue|글자]] 표시는 그 글자에 밑줄(u)·두 줄(u2)·물결(w)·동그라미(c)·네모(b)·형광(h)·지우기(x)를 그려요. */
@@ -242,6 +240,26 @@ const R=(x,y,w,h,cue,c='y',o={})=>({k:'R',x,y,w,h,cue,c,...o});
 const P=(d,cue,c='g',o={})=>({k:'P',d,cue,c,...o});
 const N=(x,y,txt,cue,o={})=>({k:'N',x,y,txt,cue,...o});
 const I=(x,y,ch,cue,sz=40)=>({k:'I',x,y,ch,cue,sz});
+
+/* 강의 01 · 발달의 원리
+   이 파일만 바꾸면 새 강의가 만들어져요. 만드는 법은 lectures/README.md 를 보세요. */
+const META={
+ id:'dev01',                       // 영문 소문자·숫자·하이픈. 학습 기록 저장 이름이 되니 한 번 정하면 바꾸지 마세요
+ exam:'청소년상담사 3급',
+ subject:'발달심리',
+ unit:'1단원 · 발달의 기초',
+ num:'01',
+ minutes:'5~6',
+ title:'발달의 원리: 시험에 나오는 7가지',
+ pageTitle:'발달의 원리 시범 강의',
+ search:"청소년상담사 3급 발달심리 '발달의 원리' 단원을 칠판 판서와 목소리로 듣는 6분짜리 AI 강의 시범본이에요. 재생하면 음성에 맞춰 칠판에 손글씨로 핵심어가 써지고, 밑줄·동그라미·별표·화살표·도식이 그려져요. 장면마다 확인 문제가 나오고, 틀린 개념만 다시 보는 복습, 뒤집는 암기카드, 진도와 개인 노트 저장, 재생 속도 조절이 있어요. 인강 플레이어, 칠판 강의 화면과 비슷해요.",
+ review:'draft',                   // draft(검수 전) · checking(검수 중) · approved(검수 완료)
+ reviewer:'', reviewedAt:'',
+ basis:'기본서 반영 전',
+ sourceNote:'일반 발달심리 지식으로 만든 틀 시연용 초안이에요. 김진구 선생님 기본서가 오면 그 내용과 용어, 기출 5년 치에 맞춰 바꿔요.',
+ noteName:'발달의 원리 01강 노트',
+ noteFile:'발달의원리-노트.txt'
+};
 
 const S=[
  {t:'발달의 원리: 오늘 외울 7가지',
@@ -471,6 +489,9 @@ const CARDS=[
 const SCENE_CARDS=[[],[8],[0,1],[2,3],[4],[5],[6,7],[0,1,2,3,4,5,6,7,8]];
 const SHORT=['도입','용어','순서·방향','속도·개인차','분화·통합','유전·환경','결정적 시기','정리'];
 
+/* 판서 엔진: 강의 데이터(META, S, CHK, FIN, CARDS, SCENE_CARDS, SHORT)를 받아 화면을 그려요.
+   강의 내용은 여기 말고 lectures/data/<id>.js 에서 고쳐요. */
+const REVIEW_LABEL={draft:'검수 전 초안',checking:'선생님 검수 중',approved:'선생님 검수 완료'}[META.review]||'검수 전 초안';
 
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -579,7 +600,7 @@ function buildBoard(si){
  // 밑줄 등은 글씨가 나온 뒤에만 그려요
  ev.forEach(e=>e.done=false);
  board={si,ev,max:-1};
- $('tag').textContent=(si+1)+' / '+S.length+' · AI 판서 강의 · 검수 전 초안';
+ $('tag').textContent=(si+1)+' / '+S.length+' · AI 판서 강의 · '+REVIEW_LABEL;
 }
 function evTime(e){const g=segs[firstOf(board.si)+e.seg];return e.at*g.d+e.extra}
 function applyBoard(i,anim){
@@ -600,11 +621,27 @@ const fit=()=>{const w=$('bw').clientWidth;stage.style.transform='scale('+(w/100
 new ResizeObserver(fit).observe($('bw'));fit();
 
 /* ---------- 학습 기록(이 브라우저에 저장) ---------- */
-const KEY='kjg-ai-lecture:dev01:v1';
+const KEY='kjg-ai-lecture:'+META.id+':v1';
 const store=(()=>{try{const k='__kjg';localStorage.setItem(k,'1');localStorage.removeItem(k);return localStorage}catch(e){return null}})();
+/* 사이트 전체 복습 기록: 강의마다 따로 저장한 기록을 'kjg-ai:srs:v1' 한 곳에도 모아 둬요.
+   사이트의 '오늘 복습' 화면이 여러 강의를 섞어 물을 때 이걸 써요. 양쪽에서 같은 개념을 풀었으면 마지막에 푼 쪽을 따라요.
+   일정 계산(sched)은 lib/srs.ts 와 같아야 해요. 한쪽을 고치면 다른 쪽도 고쳐 주세요. */
+const GKEY='kjg-ai:srs:v1';
+function gLoad(){try{const g=JSON.parse(store&&store.getItem(GKEY)||'null');if(g&&g.items){g.days=g.days||[];g.lectures=g.lectures||{};return g}}catch(e){}return {v:1,items:{},days:[],lectures:{}}}
+function gPull(){const g=gLoad(),p=META.id+':';let ch=false;
+ for(const k in g.items){if(k.indexOf(p)!==0)continue;const id=k.slice(p.length),it=g.items[k],l=DB.sr[id];
+  if(!l||(it.last||0)>(l.last||0)){DB.sr[id]={box:it.box,due:it.due,last:it.last};if((it.miss||0)>(DB.miss[id]||0))DB.miss[id]=it.miss;ch=true}}
+ g.days.forEach(d=>{if(!DB.days.includes(d)){DB.days.push(d);ch=true}});
+ if(ch){DB.days.sort();DB.days=DB.days.slice(-60)}return ch}
+function gPush(){const g=gLoad(),p=META.id+':';
+ for(const id in DB.sr){const s=DB.sr[id],k=p+id,o=g.items[k];if(!o||(s.last||0)>=(o.last||0))g.items[k]={box:s.box,due:s.due,last:s.last,miss:DB.miss[id]||0}}
+ g.days=[...new Set([...g.days,...DB.days])].sort().slice(-60);
+ g.lectures[META.id]={title:META.title,num:META.num,subject:META.subject,seen:DB.seen.length,total:S.length,idx:DB.idx,at:Date.now()};
+ try{store&&store.setItem(GKEY,JSON.stringify(g))}catch(e){}}
 let DB={idx:0,seen:[],ans:{},miss:{},cards:{},note:'',noteAt:0,days:[],speed:1,sr:{},cap:null};
 try{const raw=store&&store.getItem(KEY);if(raw)Object.assign(DB,JSON.parse(raw))}catch(e){}
-const save=()=>{try{store&&store.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+const save=()=>{try{store&&store.setItem(KEY,JSON.stringify(DB))}catch(e){}gPush()};
+gPull();
 const dayKey=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*60000);return z.toISOString().slice(0,10)};
 (()=>{const t=dayKey(new Date());if(!DB.days.includes(t)){DB.days.push(t);DB.days=DB.days.slice(-60);save()}})();
 function streak(){let n=0;const d=new Date();for(;;){if(DB.days.includes(dayKey(d))){n++;d.setDate(d.getDate()-1)}else break}return n}
@@ -723,7 +760,7 @@ function finalQuiz(k,score){if(k>=FIN.length){markSeen(S.length-1);endScreen(sco
 function endScreen(score){
  const w=weakQs().length;
  $('ov').hidden=false;
- $('box').innerHTML='<div style="font-size:34px;text-align:center">✓</div><div class="q" style="text-align:center">01강을 다 들었어요 · 마무리 퀴즈 '+score+' / '+FIN.length+'</div><div class="exp">'+(w?'숙달 전 개념 '+w+'개를 오늘 복습 탭에 모아 두었어요. 그 장면만 다시 듣고 풀 수 있고, 내일부터 간격을 두고 섞어서 다시 물어봐요.':'모두 확신하고 맞혔어요. 며칠 뒤 섞어서 다시 물어볼게요. 간격을 두고 다시 떠올릴 때 오래 기억돼요.')+'</div><div class="row" style="justify-content:center">'+(w?'<button class="btn pri" id="eRv">오늘 복습 탭</button>':'')+'<button class="btn'+(w?'':' pri')+'" id="eCards">카드 보기</button><button class="btn" id="eAgain">처음부터 다시</button></div>';
+ $('box').innerHTML='<div style="font-size:34px;text-align:center">✓</div><div class="q" style="text-align:center">'+META.num+'강을 다 들었어요 · 마무리 퀴즈 '+score+' / '+FIN.length+'</div><div class="exp">'+(w?'숙달 전 개념 '+w+'개를 오늘 복습 탭에 모아 두었어요. 그 장면만 다시 듣고 풀 수 있고, 내일부터 간격을 두고 섞어서 다시 물어봐요.':'모두 확신하고 맞혔어요. 며칠 뒤 섞어서 다시 물어볼게요. 간격을 두고 다시 떠올릴 때 오래 기억돼요.')+'</div><div class="row" style="justify-content:center">'+(w?'<button class="btn pri" id="eRv">오늘 복습 탭</button>':'')+'<button class="btn'+(w?'':' pri')+'" id="eCards">카드 보기</button><button class="btn" id="eAgain">처음부터 다시</button></div>';
  if(w)$('eRv').onclick=()=>{$('ov').hidden=true;openTab('review',true)};
  $('eCards').onclick=()=>{$('ov').hidden=true;openTab('cards',true)};
  $('eAgain').onclick=()=>{$('ov').hidden=true;asked=[];board=null;play();playSeg(0)};
@@ -839,7 +876,7 @@ const showSaved=()=>{$('noteSaved').textContent=DB.noteAt?'저장됨 · '+new Da
 let noteT=null;noteEl.oninput=()=>{clearTimeout(noteT);noteT=setTimeout(()=>{DB.note=noteEl.value;DB.noteAt=Date.now();save();showSaved()},400)};
 $('noteMark').onclick=()=>{const g=segs[idx],tag='['+(g.si+1)+'장면 '+SHORT[g.si]+' · '+fmt(g.st)+'] ',p=noteEl.selectionStart??noteEl.value.length;
  const pre=noteEl.value.slice(0,p),add=(pre&&!pre.endsWith('\n')?'\n':'')+tag;noteEl.value=pre+add+noteEl.value.slice(p);noteEl.focus();noteEl.selectionStart=noteEl.selectionEnd=(pre+add).length;noteEl.oninput()};
-$('noteDl').onclick=()=>{const b=new Blob(['발달의 원리 01강 노트\n\n'+noteEl.value],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='발달의원리-노트.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('noteDl').onclick=()=>{const b=new Blob([META.noteName+'\n\n'+noteEl.value],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=META.noteFile||(META.id+'-노트.txt');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 showSaved();
 
 /* ---------- 조작 ---------- */
@@ -861,6 +898,7 @@ drawTrack();
 document.addEventListener('keydown',e=>{const tg=e.target.tagName;if(tg==='TEXTAREA'||tg==='INPUT')return;if(tg==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;if(!$('ov').hidden)return;
  if(e.key===' '){e.preventDefault();$('play').click()}else if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click()});
 window.addEventListener('pagehide',()=>{if(synth)synth.cancel();audio.pause()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&gPull()){save();renderAll()}});
 const post=()=>{try{parent.postMessage({type:'lecture-height',h:Math.ceil(document.body.getBoundingClientRect().height)},'*')}catch(e){}};
 new ResizeObserver(post).observe(document.body);
 
@@ -874,7 +912,4 @@ const start=()=>{board=null;applyBoard(idx,false);drawCap();tick();
 start();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!playing)start()});
 
-}
-</script>
-</body>
-</html>
+}</script></body></html>
