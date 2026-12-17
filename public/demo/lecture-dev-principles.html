@@ -133,6 +133,8 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;margin:2px 0 0;font-weight:
 .kb{flex:1;font:inherit;font-size:13px;font-weight:700;padding:7px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;min-height:38px}
 .kb.on.k{border-color:var(--good);color:var(--good);background:light-dark(#e3f3ea,#143224)}
 .kb.on.h{border-color:var(--bad);color:var(--bad);background:light-dark(#f8e3dd,#3a1c15)}
+@media (max-width:560px){.cardgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.flip,.flip .in{min-height:150px}.face{padding:11px 11px;gap:6px}.face small{font-size:10.5px}.face span{font-size:13.5px;line-height:1.45}.knows{gap:4px}.kb{font-size:12px;padding:6px 4px;min-height:36px}}
+@media (max-width:400px){.cardgrid{grid-template-columns:1fr}.flip,.flip .in{min-height:118px}}
 .filt{display:flex;gap:6px;flex-wrap:wrap}
 .filt button{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;min-height:36px}
 .filt button[aria-pressed=true]{border-color:var(--brand);background:var(--soft);color:var(--ink)}
