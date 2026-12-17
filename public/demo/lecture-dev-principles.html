@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>발달의 원리 시범 강의</title>
-<meta name="claude:search" content="청소년상담사 3급 발달심리 '발달의 원리' 단원을 칠판 판서와 목소리로 듣는 6분짜리 AI 강의 시범본이에요. 재생하면 음성에 맞춰 칠판에 손글씨로 핵심어가 써지고, 밑줄·동그라미·별표·화살표·도식이 그려져요. 중간과 끝에 객관식 퀴즈, 대본 보기, 암기카드 8장이 있어요. 인강 플레이어, 칠판 강의 화면과 비슷해요.">
+<meta name="claude:search" content="청소년상담사 3급 발달심리 '발달의 원리' 단원을 칠판 판서와 목소리로 듣는 6분짜리 AI 강의 시범본이에요. 재생하면 음성에 맞춰 칠판에 손글씨로 핵심어가 써지고, 밑줄·동그라미·별표·화살표·도식이 그려져요. 장면마다 확인 문제가 나오고, 틀린 개념만 다시 보는 복습, 뒤집는 암기카드, 진도와 개인 노트 저장, 재생 속도 조절이 있어요. 인강 플레이어, 칠판 강의 화면과 비슷해요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Pen+Script&display=swap">
@@ -90,18 +90,77 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;margin:2px 0 0;font-weight:
 .note b{color:var(--ink)}
 @media (max-width:640px){.time{min-width:0}.ctrl button{padding:8px 7px}}
 @media (prefers-reduced-motion:reduce){.bt,.sticky,.ico{transition:none!important}}
+
+/* ---- 학습 화면(2차) ---- */
+.top{display:flex;flex-direction:column;gap:8px}
+.crumb{font-size:12.5px;color:var(--ink3);font-weight:600;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.crumb b{color:var(--brand);font-weight:700}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .crumb b{color:var(--brand2)}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.stat small{font-size:12px;color:var(--ink3);font-weight:700}
+.stat strong{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat .mbar{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:3px}
+.stat .mbar span{display:block;height:100%;background:var(--brand);border-radius:3px}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chap{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:thin}
+.cp{flex:0 0 auto;font:inherit;font-size:13px;font-weight:600;padding:7px 11px 7px 8px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;display:flex;align-items:center;gap:6px;min-height:38px}
+.cp i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;background:var(--soft);color:var(--ink2)}
+.cp.done i{background:var(--brand);color:#fff}
+.cp.cur{border-color:var(--brand);color:var(--ink)}
+.cp.weak i{background:var(--bad);color:#fff}
+.ctrl .sp{font-variant-numeric:tabular-nums;min-width:54px}
+.ctrl .tool{border:1px solid rgba(255,255,255,.18)}
+.tabs{display:flex;gap:4px;border-bottom:1.5px solid var(--line);overflow-x:auto}
+.tab{font:inherit;font-size:14.5px;font-weight:700;padding:10px 14px;border:0;background:transparent;color:var(--ink3);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1.5px;white-space:nowrap;min-height:44px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--brand)}
+.tab .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--bad);color:#fff;font-size:11.5px;line-height:19px}
+.tab .cnt:empty{display:none}
+.tp{padding-top:4px}
+.sub{font-size:13.5px;color:var(--ink3);margin:0}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.fwrap{display:flex;flex-direction:column;gap:6px}
+.flip{font:inherit;color:inherit;perspective:900px;border:0;background:none;padding:0;cursor:pointer;text-align:left;min-height:156px;display:block;width:100%}
+.flip .in{position:relative;width:100%;min-height:156px;transition:transform .5s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:14px 15px;display:flex;flex-direction:column;gap:8px;border:1.5px solid var(--line);background:var(--card)}
+.face.b{transform:rotateY(180deg);background:var(--soft);border-color:transparent}
+.face small{font-size:11.5px;font-weight:800;letter-spacing:.3px;color:var(--ink3)}
+.face span{font-size:15.5px;line-height:1.5;font-weight:600}
+.face.b span{font-weight:500}
+.flip:focus-visible .face{outline:3px solid var(--brand2);outline-offset:2px}
+.knows{display:flex;gap:6px}
+.kb{flex:1;font:inherit;font-size:13px;font-weight:700;padding:7px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;min-height:38px}
+.kb.on.k{border-color:var(--good);color:var(--good);background:light-dark(#e3f3ea,#143224)}
+.kb.on.h{border-color:var(--bad);color:var(--bad);background:light-dark(#f8e3dd,#3a1c15)}
+.filt{display:flex;gap:6px;flex-wrap:wrap}
+.filt button{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;min-height:36px}
+.filt button[aria-pressed=true]{border-color:var(--brand);background:var(--soft);color:var(--ink)}
+.rv{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;background:var(--card)}
+.rv b{font-size:15.5px}
+.rv .meta{font-size:12.5px;color:var(--ink3)}
+.empty{font-size:14px;color:var(--ink3);padding:18px;border:1.5px dashed var(--line);border-radius:14px;text-align:center;line-height:1.6}
+textarea.nt{width:100%;min-height:200px;font:inherit;font-size:15px;line-height:1.65;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+textarea.nt:focus{outline:3px solid var(--brand2);outline-offset:1px}
+.saved{font-size:12.5px;color:var(--ink3)}
+.mini{font-size:12.5px;padding:7px 11px;min-height:36px}
+.ovcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.resume{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div>
-    <div class="eyebrow">청소년상담사 3급 · 발달심리 01강 · 약 5~6분</div>
+  <div class="top">
+    <div class="crumb"><b>청소년상담사 3급</b><span>›</span><span>발달심리</span><span>›</span><span>01강 · 약 5~6분</span></div>
     <h1>발달의 원리: 시험에 나오는 7가지</h1>
+    <div class="badges">
+      <span class="chip">칠판 판서 강의 + 장면별 확인 문제</span>
+      <span class="chip warn">틀 시연용 초안 · 기본서 반영 전 · 선생님 검수 전</span>
+    </div>
   </div>
-  <div class="badges">
-    <span class="chip">칠판 판서 + 목소리 강의 시범본</span>
-    <span class="chip warn">틀 시연용 초안 · 기본서 반영 전 · 선생님 검수 전</span>
-  </div>
+
+  <div class="stats" id="stats"></div>
 
   <div class="player" id="player">
     <div class="boardwrap" id="bw">
@@ -122,20 +181,39 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;margin:2px 0 0;font-weight:
       <button id="next" aria-label="다음 문장">다음 ⟳</button>
       <div class="track" id="track"><span id="bar" style="width:0"></span></div>
       <span class="time" id="time">0:00</span>
-      <button id="speed">1배</button>
+      <button id="speed" class="sp" aria-label="재생 속도">1.0×</button>
+      <button id="sceneCards" class="tool" aria-label="이 장면 카드">🃏 카드</button>
       <button id="voice">🔊 음성</button>
     </div>
     <div class="ov" id="ov" hidden><div class="box" id="box"></div></div>
   </div>
 
-  <div class="row">
-    <button class="btn" id="tScript">대본 보기</button>
-    <button class="btn" id="tCards">이 강의 카드 8장</button>
+  <nav class="chap" id="chap" aria-label="장면 목록"></nav>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-t="cards" aria-selected="true">암기카드</button>
+    <button class="tab" role="tab" data-t="review" aria-selected="false">다시 볼 개념<span class="cnt" id="rvCnt"></span></button>
+    <button class="tab" role="tab" data-t="note" aria-selected="false">내 노트</button>
+    <button class="tab" role="tab" data-t="script" aria-selected="false">대본</button>
   </div>
-  <div class="panel" id="scriptPanel" hidden></div>
-  <div class="panel" id="cardPanel" hidden></div>
+  <div class="tp" id="tp-cards"></div>
+  <div class="tp" id="tp-review" hidden></div>
+  <div class="tp" id="tp-note" hidden>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between">
+        <h3>내 노트</h3>
+        <div class="row"><button class="btn mini" id="noteMark">＋ 지금 위치 표시</button><button class="btn mini" id="noteDl">텍스트로 저장</button></div>
+      </div>
+      <textarea class="nt" id="note" placeholder="강의를 들으며 떠오른 것, 헷갈리는 것, 내 말로 바꾼 정리를 적어 두세요. 쓰는 대로 이 브라우저에 저장돼요."></textarea>
+      <span class="saved" id="noteSaved"></span>
+    </div>
+  </div>
+  <div class="tp" id="tp-script" hidden><div class="panel" id="scriptPanel"></div></div>
 
   <div class="note" id="vnote"></div>
+  <div class="note">
+    <b>저장:</b> 진도, 확인 문제 결과, 카드 표시, 노트는 이 브라우저에만 저장돼요. 정식 서비스에서는 로그인한 계정에 저장해 휴대폰과 컴퓨터에서 이어 볼 수 있게 해요.
+  </div>
   <div class="note">
     <b>내용:</b> 일반 발달심리 지식으로 만든 틀 시연용 초안이에요. 김진구 선생님 기본서가 오면 그 내용과 용어, 기출 5년 치에 맞춰 바꿔요.
   </div>
@@ -358,14 +436,19 @@ const S=[
      ST(610,505,4.7)]}
 ];
 
-const MID=[
- {after:2,q:'영아가 목을 먼저 가누고, 그다음 앉고, 마지막에 걷게 되는 것과 가장 관련 깊은 발달의 방향은?',o:['두미 방향(머리 → 발)','근원 방향(중심 → 말초)','말초에서 중심으로','특수에서 전체로'],a:0,e:'머리 쪽을 먼저 가누고 다리 쪽은 나중에 쓰게 되니 두미 방향이에요. 근원 방향은 몸 중심에서 손끝·발끝으로 가는 방향이고, 나머지 둘은 방향을 거꾸로 바꾼 오답이에요.'},
- {after:5,q:'발달의 원리에 관한 설명으로 옳지 않은 것은?',o:['발달은 일정한 순서와 방향이 있다','발달 속도는 전 생애에 걸쳐 일정하다','발달은 분화와 통합의 과정이다','발달은 유전과 환경의 상호작용으로 이루어진다'],a:1,e:'발달은 연속적이지만 속도는 일정하지 않아요. 영아기와 사춘기에 특히 빨라요.'}
+/* 장면별 확인 문제(si = 장면 번호, 0부터). cards = 관련 카드 번호. tag = 복습 목록에 보일 개념 이름 */
+const CHK=[
+ {id:'c1',si:1,tag:'발달의 뜻: 상승·하강 변화',cards:[8],q:'발달의 개념에 관한 설명으로 옳지 않은 것은?',o:['수정되는 순간부터 죽을 때까지 일어나는 변화다','체계적이고 연속적인 변화다','능력이 늘어나는 상승적 변화만을 의미한다','노년기의 기능 감퇴도 발달에 포함된다'],a:2,e:'발달에는 상승적 변화와 하강적 변화가 모두 들어가요. "상승적 변화만"은 시험에 자주 나오는 틀린 진술이에요.'},
+ {id:'c2',si:2,tag:'발달의 방향: 두미·근원',cards:[0,1],q:'영아가 목을 먼저 가누고, 그다음 앉고, 마지막에 걷게 되는 것과 가장 관련 깊은 발달의 방향은?',o:['두미 방향(머리 → 발)','근원 방향(중심 → 말초)','말초에서 중심으로','특수에서 전체로'],a:0,e:'머리 쪽을 먼저 가누고 다리 쪽은 나중에 쓰게 되니 두미 방향이에요. 근원 방향은 몸 중심에서 손끝·발끝으로 가는 방향이고, 나머지 둘은 방향을 거꾸로 바꾼 오답이에요.'},
+ {id:'c3',si:3,tag:'발달 속도와 개인차',cards:[2,3],q:'발달의 원리에 관한 설명으로 옳지 않은 것은?',o:['발달은 일정한 순서와 방향이 있다','발달 속도는 전 생애에 걸쳐 일정하다','순서는 보편적이지만 도달 시기는 사람마다 다르다','발달은 끊어지지 않는 연속적 과정이다'],a:1,e:'발달은 연속적이지만 속도는 일정하지 않아요. 신체 성장은 영아기와 사춘기에 특히 빨라요.'},
+ {id:'c4',si:4,tag:'분화 → 통합의 순서',cards:[4],q:'손가락을 하나씩 움직이게 된 뒤 젓가락질을 하게 되는 과정을 원리의 순서로 옳게 나타낸 것은?',o:['통합 → 분화','분화 → 통합','성숙 → 결정적 시기','특수 → 전체'],a:1,e:'손가락 하나하나를 따로 움직이게 되는 것이 분화, 그 움직임을 묶어 젓가락질을 하는 것이 통합이에요. 분화가 먼저예요.'},
+ {id:'c5',si:5,tag:'유전 × 환경(성숙과 학습)',cards:[5],q:'"걷기는 근육과 신경이 준비되어야 가능하지만, 걸어 볼 기회와 연습이 있어야 자리 잡는다." 이 설명이 보여 주는 원리는?',o:['발달은 유전만으로 결정된다','발달은 환경만으로 설명된다','성숙과 학습이 상호작용한다','결정적 시기가 있다'],a:2,e:'성숙(유전)과 학습(경험)이 함께 만든다는 상호작용 원리예요. 1·2번은 시험에서 자주 나오는 틀린 진술이에요.'},
+ {id:'c6',si:6,tag:'영역 간 상호관련성',cards:[6,7],q:'사춘기의 신체 변화가 자아개념과 또래 관계에 영향을 주는 것과 관련된 원리는?',o:['결정적 시기','발달 영역 간 상호관련성','두미 방향','연속성'],a:1,e:'신체·인지·정서·사회성 발달은 서로 영향을 주고받아요. 결정적 시기는 로렌츠의 각인처럼 특정 시기에 능력이 가장 잘 발달한다는 원리예요.'}
 ];
 const FIN=[
- {q:'근원 방향(중심 → 말초) 발달의 예로 가장 알맞은 것은?',o:['목을 가눈 뒤에 앉을 수 있게 된다','팔 전체를 휘두르다가 손가락으로 작은 물건을 집게 된다','온몸으로 울다가 여러 감정을 구분해 표현한다','또래보다 늦게 걸었지만 결국 걷게 된다'],a:1,e:'1번은 두미 방향, 3번은 분화, 4번은 개인차의 예예요.'},
- {q:'갓 태어난 아기가 온몸으로 울며 불편함을 드러내다가, 점차 기쁨·분노·두려움을 구분해 표현하게 되는 것과 관련된 원리는?',o:['분화','통합','결정적 시기','두미 방향'],a:0,e:'전체적이고 막연한 반응이 세분화되는 것이 분화예요. 통합은 나뉜 기능이 다시 협응하는 것이에요.'},
- {q:'로렌츠의 각인 연구와 가장 관련 깊은 발달 원리는?',o:['결정적 시기','개인차','연속성','영역 간 상호관련성'],a:0,e:'태어난 직후 짧은 시기에만 각인이 일어나요. 특정 능력이 가장 잘 발달하는 시기, 결정적 시기의 대표 예예요.'}
+ {id:'f1',si:2,tag:'근원 방향의 예',cards:[1],q:'근원 방향(중심 → 말초) 발달의 예로 가장 알맞은 것은?',o:['목을 가눈 뒤에 앉을 수 있게 된다','팔 전체를 휘두르다가 손가락으로 작은 물건을 집게 된다','온몸으로 울다가 여러 감정을 구분해 표현한다','또래보다 늦게 걸었지만 결국 걷게 된다'],a:1,e:'1번은 두미 방향, 3번은 분화, 4번은 개인차의 예예요.'},
+ {id:'f2',si:4,tag:'분화의 예',cards:[4],q:'갓 태어난 아기가 온몸으로 울며 불편함을 드러내다가, 점차 기쁨·분노·두려움을 구분해 표현하게 되는 것과 관련된 원리는?',o:['분화','통합','결정적 시기','두미 방향'],a:0,e:'전체적이고 막연한 반응이 세분화되는 것이 분화예요. 통합은 나뉜 기능이 다시 협응하는 것이에요.'},
+ {id:'f3',si:6,tag:'결정적 시기(로렌츠의 각인)',cards:[6],q:'로렌츠의 각인 연구와 가장 관련 깊은 발달 원리는?',o:['결정적 시기','개인차','연속성','영역 간 상호관련성'],a:0,e:'태어난 직후 짧은 시기에만 각인이 일어나요. 특정 능력이 가장 잘 발달하는 시기, 결정적 시기의 대표 예예요.'}
 ];
 const CARDS=[
  ['두미 방향이란?','머리에서 발 쪽으로 발달이 진행됨. 예: 목 가누기 → 앉기 → 걷기'],
@@ -375,8 +458,11 @@ const CARDS=[
  ['분화와 통합의 순서와 뜻','분화(전체적 반응이 세분화) 다음 통합(세분화된 기능이 다시 협응)'],
  ['성숙과 학습의 차이','성숙: 유전적 계획에 따른 변화 / 학습: 경험과 연습에 따른 변화'],
  ['결정적 시기란?','특정 능력이 가장 잘 발달하는 시기. 놓치면 회복이 어렵다. 예: 로렌츠의 각인'],
- ['발달 영역 간 상호관련성','신체·인지·정서·사회성 발달이 서로 영향을 주고받는다']
+ ['발달 영역 간 상호관련성','신체·인지·정서·사회성 발달이 서로 영향을 주고받는다'],
+ ['발달의 뜻','수정부터 죽을 때까지의 체계적·연속적 변화. 상승적 변화와 하강적 변화(노년기)를 모두 포함']
 ];
+const SCENE_CARDS=[[],[8],[0,1],[2,3],[4],[5],[6,7],[0,1,2,3,4,5,6,7,8]];
+const SHORT=['도입','용어','순서·방향','속도·개인차','분화·통합','유전·환경','결정적 시기','정리'];
 
 
 const $=id=>document.getElementById(id);
@@ -506,10 +592,26 @@ function applyBoard(i,anim){
 const fit=()=>{const w=$('bw').clientWidth;stage.style.transform='scale('+(w/1000)+')'};
 new ResizeObserver(fit).observe($('bw'));fit();
 
+/* ---------- 학습 기록(이 브라우저에 저장) ---------- */
+const KEY='kjg-ai-lecture:dev01:v1';
+const store=(()=>{try{const k='__kjg';localStorage.setItem(k,'1');localStorage.removeItem(k);return localStorage}catch(e){return null}})();
+let DB={idx:0,seen:[],ans:{},miss:{},cards:{},note:'',noteAt:0,days:[],speed:1};
+try{const raw=store&&store.getItem(KEY);if(raw)Object.assign(DB,JSON.parse(raw))}catch(e){}
+const save=()=>{try{store&&store.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+const dayKey=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*60000);return z.toISOString().slice(0,10)};
+(()=>{const t=dayKey(new Date());if(!DB.days.includes(t)){DB.days.push(t);DB.days=DB.days.slice(-60);save()}})();
+function streak(){let n=0;const d=new Date();for(;;){if(DB.days.includes(dayKey(d))){n++;d.setDate(d.getDate()-1)}else break}return n}
+const QALL=[...CHK,...FIN];
+const weakQs=()=>QALL.filter(q=>DB.ans[q.id]&&DB.ans[q.id].ok===false);
+const hardCards=()=>CARDS.map((c,i)=>i).filter(i=>DB.cards[i]==='hard');
+function record(q,ok){DB.ans[q.id]={ok,at:Date.now()};if(!ok)DB.miss[q.id]=(DB.miss[q.id]||0)+1;save();renderAll()}
+
 /* ---------- 재생 ---------- */
-let idx=0,playing=false,speed=1,voiceOn=true,koVoice=null,token=0,timer=null,segStart=0,doneMid=[];
+let idx=0,playing=false,speed=DB.speed||1,voiceOn=true,koVoice=null,token=0,timer=null,segStart=0,asked=[],reviewQ=null;
 const synth='speechSynthesis' in window?window.speechSynthesis:null;
-const speeds=[0.8,1,1.2,1.5];
+const speeds=[0.8,1,1.25,1.5,1.75,2];
+if(!speeds.includes(speed))speed=1;
+const spLabel=v=>(v%1?String(v):v.toFixed(1))+'×';
 let AUD=null;const audio=new Audio();audio.preload='auto';
 function pickVoice(){if(!synth)return;const v=synth.getVoices().filter(x=>/^ko/i.test(x.lang));koVoice=v.find(x=>/google|yuna|heami|sunhi|injoon/i.test(x.name))||v[0]||null;renderVoice()}
 function voiceMode(){if(!voiceOn)return 'off';if(AUD)return 'ai';if(synth&&koVoice)return 'tts';return 'off'}
@@ -526,7 +628,9 @@ function tick(){const g=segs[idx];let el=g.st;if(playing)el+=Math.min(g.d,(Date.
 setInterval(tick,250);
 function stopAudio(){token++;clearTimeout(timer);clearTimers();if(synth)synth.cancel();try{audio.pause()}catch(e){}}
 function playSeg(i){
- stopAudio();idx=i;drawCap();segStart=Date.now();
+ stopAudio();const prevSi=segs[idx].si;idx=i;drawCap();segStart=Date.now();
+ if(DB.idx!==i){DB.idx=i;save()}
+ if(segs[i].si!==prevSi)renderChap();
  applyBoard(i,playing);
  if(!playing){tick();return}
  const my=token,g=segs[i],mode=voiceMode();
@@ -537,66 +641,158 @@ function playSeg(i){
   timer=setTimeout(()=>{if(my===token&&audio.paused)done()},(g.d*1.6/speed+3)*1000);
  }else if(mode==='tts'){
   setTimeout(()=>{if(my!==token)return;
-   const u=new SpeechSynthesisUtterance(g.t);u.lang='ko-KR';u.voice=koVoice;u.rate=speed;u.onend=done;u.onerror=done;synth.speak(u);
+   const u=new SpeechSynthesisUtterance(g.t);u.lang='ko-KR';u.voice=koVoice;u.rate=Math.min(speed,2);u.onend=done;u.onerror=done;synth.speak(u);
    const guard=()=>{if(my!==token)return;if(synth.speaking){timer=setTimeout(guard,1000)}else done()};
    timer=setTimeout(guard,(g.d*2.2/speed+2)*1000)},60);
  }else timer=setTimeout(done,g.d*1000/speed);
 }
+function markSeen(si){if(!DB.seen.includes(si)){DB.seen.push(si);save();renderAll()}}
 function advance(){
  const g=segs[idx];
- if(idx===lastOf(g.si)){const q=MID.findIndex((m,k)=>m.after===g.si&&!doneMid.includes(k));if(q>=0){pause();doneMid.push(q);showQ(MID[q],'중간 퀴즈',()=>{play();playSeg(idx+1)});return}}
+ if(idx===lastOf(g.si)){
+  markSeen(g.si);
+  // 복습 모드: 그 장면만 다시 듣고 문제를 다시 풀어요
+  if(reviewQ&&reviewQ.si===g.si){const q=reviewQ;reviewQ=null;pause();showQ(q,'다시 풀기 · '+q.tag,ok=>{record(q,ok);openTab('review');$('cap').textContent=ok?'맞았어요. 이 개념은 다시 볼 목록에서 빠졌어요.':'아직 헷갈리면 카드로 한 번 더 보고 다시 풀어 보세요.'},'복습 목록으로');return}
+  const k=CHK.findIndex(m=>m.si===g.si&&!asked.includes(m.id));
+  if(k>=0){const q=CHK[k];asked.push(q.id);pause();
+   showQ(q,'확인 문제 '+(k+1)+' / '+CHK.length,ok=>{record(q,ok);play();playSeg(idx+1)},'이어서 듣기',true);return}
+ }
  if(idx+1>=segs.length){pause();finalQuiz(0,0);return}
  playSeg(idx+1);
 }
 function play(){playing=true;$('play').textContent='❚❚';$('play').setAttribute('aria-label','일시정지')}
 function pause(){playing=false;stopAudio();$('play').textContent='▶';$('play').setAttribute('aria-label','재생')}
 
-function showQ(m,label,cont,btnText){
+function showQ(m,label,cont,btnText,skippable){
  $('ov').hidden=false;
- $('box').innerHTML='<span class="chip warn" style="align-self:flex-start">'+label+'</span><div class="q">'+esc(m.q)+'</div>'+m.o.map((o,i)=>'<button class="opt" data-i="'+i+'">'+(i+1)+'. '+esc(o)+'</button>').join('')+'<div id="qr"></div>';
+ $('box').innerHTML='<span class="chip warn" style="align-self:flex-start">'+esc(label)+'</span><div class="q">'+esc(m.q)+'</div>'+m.o.map((o,i)=>'<button class="opt" data-i="'+i+'">'+(i+1)+'. '+esc(o)+'</button>').join('')+'<div id="qr">'+(skippable?'<button class="btn mini" id="qskip" style="margin-top:4px">건너뛰고 이어서 듣기</button>':'')+'</div>';
  let ans=false;
+ if(skippable)$('qskip').onclick=()=>{$('ov').hidden=true;play();playSeg(Math.min(segs.length-1,idx+1))};
  $('box').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(ans)return;ans=true;const i=+b.dataset.i,ok=i===m.a;
   $('box').querySelectorAll('.opt').forEach(x=>{const j=+x.dataset.i;if(j===m.a)x.classList.add('ok');else if(j===i)x.classList.add('no')});
-  $('qr').innerHTML='<div class="exp">'+(ok?'맞아요. ':'정답은 '+(m.a+1)+'번이에요. ')+esc(m.e)+'</div><button class="btn pri" id="qn" style="margin-top:8px">'+(btnText||'이어서 듣기')+'</button>';
+  $('qr').innerHTML='<div class="exp">'+(ok?'맞아요. ':'정답은 '+(m.a+1)+'번이에요. ')+esc(m.e)+(ok?'':'<br><b>다시 볼 개념에 넣었어요.</b>')+'</div><button class="btn pri" id="qn" style="margin-top:8px">'+(btnText||'이어서 듣기')+'</button>';
   $('qn').onclick=()=>{$('ov').hidden=true;cont(ok)};$('qn').focus();
  });
+ $('box').querySelector('.opt').focus();
 }
-function finalQuiz(k,score){if(k>=FIN.length){endScreen(score);return}
- showQ(FIN[k],'마무리 퀴즈 '+(k+1)+' / '+FIN.length,ok=>finalQuiz(k+1,score+(ok?1:0)),k===FIN.length-1?'결과 보기':'다음 문제')}
+function finalQuiz(k,score){if(k>=FIN.length){markSeen(S.length-1);endScreen(score);return}
+ showQ(FIN[k],'마무리 퀴즈 '+(k+1)+' / '+FIN.length,ok=>{record(FIN[k],ok);finalQuiz(k+1,score+(ok?1:0))},k===FIN.length-1?'결과 보기':'다음 문제')}
 function endScreen(score){
+ const w=weakQs().length;
  $('ov').hidden=false;
- $('box').innerHTML='<div style="font-size:34px;text-align:center">✓</div><div class="q" style="text-align:center">01강을 다 들었어요 · 마무리 퀴즈 '+score+' / '+FIN.length+'</div><div class="exp">이 강의의 카드 8장을 복습 목록에 넣었어요. 내일 처음 다시 보여 드려요.</div><div class="row" style="justify-content:center"><button class="btn pri" id="eCards">카드 보기</button><button class="btn" id="eAgain">처음부터 다시</button></div>';
- $('eCards').onclick=()=>{$('ov').hidden=true;openCards()};
- $('eAgain').onclick=()=>{$('ov').hidden=true;doneMid=[];board=null;play();playSeg(0)};
+ $('box').innerHTML='<div style="font-size:34px;text-align:center">✓</div><div class="q" style="text-align:center">01강을 다 들었어요 · 마무리 퀴즈 '+score+' / '+FIN.length+'</div><div class="exp">'+(w?'틀린 개념 '+w+'개를 다시 볼 개념에 모아 두었어요. 그 장면만 다시 듣고 문제를 다시 풀 수 있어요.':'틀린 개념이 없어요. 카드로 한 번 더 넘겨 보면 오래 기억에 남아요.')+'</div><div class="row" style="justify-content:center">'+(w?'<button class="btn pri" id="eRv">다시 볼 개념</button>':'')+'<button class="btn'+(w?'':' pri')+'" id="eCards">카드 보기</button><button class="btn" id="eAgain">처음부터 다시</button></div>';
+ if(w)$('eRv').onclick=()=>{$('ov').hidden=true;openTab('review',true)};
+ $('eCards').onclick=()=>{$('ov').hidden=true;openTab('cards',true)};
+ $('eAgain').onclick=()=>{$('ov').hidden=true;asked=[];board=null;play();playSeg(0)};
 }
 
+/* ---------- 장면 카드(강의 중에 뒤집어 보기) ---------- */
+function flipHTML(i){const c=CARDS[i],st=DB.cards[i]||'';
+ return '<div class="fwrap"><button class="flip" data-c="'+i+'" aria-label="카드 뒤집기: '+esc(c[0])+'"><div class="in"><div class="face f"><small>질문 · 눌러서 뒤집기</small><span>'+esc(c[0])+'</span></div><div class="face b"><small>답</small><span>'+esc(c[1])+'</span></div></div></button>'+
+  '<div class="knows"><button class="kb k'+(st==='know'?' on':'')+'" data-k="know" data-c="'+i+'">알아요</button><button class="kb h'+(st==='hard'?' on':'')+'" data-k="hard" data-c="'+i+'">헷갈려요</button></div></div>'}
+function wireCards(root){
+ root.querySelectorAll('.flip').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+ root.querySelectorAll('.kb').forEach(b=>b.onclick=()=>{const i=+b.dataset.c,k=b.dataset.k;DB.cards[i]=DB.cards[i]===k?'':k;save();
+  root.querySelectorAll('.kb[data-c="'+i+'"]').forEach(x=>x.classList.toggle('on',DB.cards[i]===x.dataset.k));renderAll(root)});
+}
+$('sceneCards').onclick=()=>{
+ if(!$('ov').hidden)return;
+ const si=segs[idx].si,list=SCENE_CARDS[si].length?SCENE_CARDS[si]:SCENE_CARDS[S.length-1],was=playing;
+ if(playing)pause();
+ $('ov').hidden=false;
+ $('box').style.width='min(760px,100%)';
+ $('box').innerHTML='<span class="chip" style="align-self:flex-start">이 장면 카드 · '+esc(SHORT[si])+'</span><p class="sub">눌러서 뒤집고, 헷갈리면 표시해 두세요. 다시 볼 개념에 모여요.</p><div class="ovcards">'+list.map(flipHTML).join('')+'</div><button class="btn pri" id="ovClose" style="margin-top:6px">'+(was?'이어서 듣기':'닫기')+'</button>';
+ wireCards($('box'));
+ $('ovClose').onclick=()=>{$('ov').hidden=true;$('box').style.width='';renderCards();if(was){play();playSeg(idx)}};
+ $('box').querySelector('.flip').focus();
+};
+
+/* ---------- 탭 ---------- */
+function openTab(t,scroll){document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));
+ ['cards','review','note','script'].forEach(k=>$('tp-'+k).hidden=k!==t);
+ if(scroll)$('tp-'+t).scrollIntoView({behavior:'smooth',block:'start'})}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>openTab(b.dataset.t));
+
+let cardFilter='all';
+function renderCards(){
+ const list=CARDS.map((c,i)=>i).filter(i=>cardFilter==='all'||(cardFilter==='hard'?DB.cards[i]==='hard':DB.cards[i]!=='know'));
+ const f=(k,l)=>'<button data-f="'+k+'" aria-pressed="'+(cardFilter===k)+'">'+l+'</button>';
+ $('tp-cards').innerHTML='<div class="panel"><div class="row" style="justify-content:space-between"><h3>이 강의 카드 '+CARDS.length+'장</h3><div class="filt">'+f('all','전체')+f('todo','아직 못 외운 것')+f('hard','헷갈린 것 '+hardCards().length)+'</div></div>'+
+  (list.length?'<div class="cardgrid">'+list.map(flipHTML).join('')+'</div>':'<div class="empty">'+(cardFilter==='hard'?'헷갈린다고 표시한 카드가 없어요.':'모두 외웠다고 표시했어요. 잘했어요.')+'</div>')+'</div>';
+ $('tp-cards').querySelectorAll('.filt button').forEach(b=>b.onclick=()=>{cardFilter=b.dataset.f;renderCards()});
+ wireCards($('tp-cards'));
+}
+function renderReview(){
+ const qs=weakQs(),hc=hardCards();
+ let h='<div class="panel"><h3>다시 볼 개념</h3><p class="sub">확인 문제에서 틀린 개념과, 카드에서 헷갈린다고 표시한 것만 모았어요. 그 장면만 다시 듣고 다시 풀면 목록에서 빠져요.</p>';
+ if(!qs.length&&!hc.length)h+='<div class="empty">아직 다시 볼 개념이 없어요.<br>강의를 들으며 확인 문제를 풀면 틀린 개념이 여기에 모여요.</div>';
+ qs.forEach(q=>{h+='<div class="rv"><b>'+esc(q.tag)+'</b><span class="meta">'+(q.si+1)+'장면 · '+esc(SHORT[q.si])+' · '+(DB.miss[q.id]||1)+'번 틀렸어요</span><div class="row"><button class="btn pri mini" data-rs="'+q.id+'">이 장면만 다시 듣고 풀기</button><button class="btn mini" data-rq="'+q.id+'">문제만 다시 풀기</button>'+(q.cards.length?'<button class="btn mini" data-rc="'+q.id+'">관련 카드</button>':'')+'</div></div>'});
+ if(hc.length)h+='<div class="rv"><b>헷갈린 카드 '+hc.length+'장</b><span class="meta">'+hc.map(i=>esc(CARDS[i][0])).join(' · ')+'</span><div class="row"><button class="btn mini" id="rvCards">헷갈린 카드만 넘겨 보기</button></div></div>';
+ $('tp-review').innerHTML=h+'</div>';
+ const byId=id=>QALL.find(q=>q.id===id);
+ $('tp-review').querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{const q=byId(b.dataset.rs);reviewQ=q;$('ov').hidden=true;play();playSeg(firstOf(q.si));$('player').scrollIntoView({behavior:'smooth',block:'start'})});
+ $('tp-review').querySelectorAll('[data-rq]').forEach(b=>b.onclick=()=>{const q=byId(b.dataset.rq);if(playing)pause();showQ(q,'다시 풀기 · '+q.tag,ok=>{record(q,ok)},'닫기');$('player').scrollIntoView({behavior:'smooth',block:'start'})});
+ $('tp-review').querySelectorAll('[data-rc]').forEach(b=>b.onclick=()=>{const q=byId(b.dataset.rc);if(playing)pause();$('ov').hidden=false;$('box').style.width='min(760px,100%)';
+  $('box').innerHTML='<span class="chip" style="align-self:flex-start">'+esc(q.tag)+'</span><div class="ovcards">'+q.cards.map(flipHTML).join('')+'</div><button class="btn pri" id="ovClose">닫기</button>';wireCards($('box'));
+  $('ovClose').onclick=()=>{$('ov').hidden=true;$('box').style.width='';renderAll()};$('player').scrollIntoView({behavior:'smooth',block:'start'})});
+ if($('rvCards'))$('rvCards').onclick=()=>{cardFilter='hard';renderCards();openTab('cards')};
+}
+function renderStats(){
+ const seen=DB.seen.length,tot=S.length,answered=QALL.filter(q=>DB.ans[q.id]),ok=answered.filter(q=>DB.ans[q.id].ok).length,w=weakQs().length+hardCards().length,sk=streak();
+ $('stats').innerHTML=
+  '<div class="stat"><small>진도</small><strong>'+seen+' / '+tot+' 장면</strong><div class="mbar"><span style="width:'+(seen/tot*100)+'%"></span></div></div>'+
+  '<div class="stat"><small>문제 정답</small><strong>'+(answered.length?ok+' / '+answered.length:'아직 없음')+'</strong><div class="mbar"><span style="width:'+(answered.length?ok/answered.length*100:0)+'%"></span></div></div>'+
+  '<div class="stat"><small>다시 볼 개념</small><strong>'+w+'개</strong></div>'+
+  '<div class="stat"><small>연속 학습</small><strong>'+sk+'일째 🔥</strong></div>';
+ $('rvCnt').textContent=w?String(w):'';
+}
+function renderChap(){
+ const cur=segs[idx].si,weakSi=new Set(weakQs().map(q=>q.si));
+ $('chap').innerHTML=S.map((sl,si)=>'<button class="cp'+(DB.seen.includes(si)?' done':'')+(si===cur?' cur':'')+(weakSi.has(si)?' weak':'')+'" data-s="'+si+'" title="'+esc(sl.t)+'"'+(si===cur?' aria-current="step"':'')+'><i>'+(weakSi.has(si)?'!':DB.seen.includes(si)?'✓':si+1)+'</i>'+esc(SHORT[si])+'</button>').join('');
+ $('chap').querySelectorAll('.cp').forEach(b=>b.onclick=()=>{if(!$('ov').hidden)return;reviewQ=null;playSeg(firstOf(+b.dataset.s))});
+ const c=$('chap').querySelector('.cur');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function renderAll(skipCards){renderStats();renderChap();renderReview();if(!skipCards)renderCards()}
+
+/* ---------- 노트 ---------- */
+const noteEl=$('note');noteEl.value=DB.note||'';
+const showSaved=()=>{$('noteSaved').textContent=DB.noteAt?'저장됨 · '+new Date(DB.noteAt).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}):(store?'쓰는 대로 이 브라우저에 저장돼요.':'이 브라우저에서는 저장이 막혀 있어 창을 닫으면 사라져요.')};
+let noteT=null;noteEl.oninput=()=>{clearTimeout(noteT);noteT=setTimeout(()=>{DB.note=noteEl.value;DB.noteAt=Date.now();save();showSaved()},400)};
+$('noteMark').onclick=()=>{const g=segs[idx],tag='['+(g.si+1)+'장면 '+SHORT[g.si]+' · '+fmt(g.st)+'] ',p=noteEl.selectionStart??noteEl.value.length;
+ const pre=noteEl.value.slice(0,p),add=(pre&&!pre.endsWith('\n')?'\n':'')+tag;noteEl.value=pre+add+noteEl.value.slice(p);noteEl.focus();noteEl.selectionStart=noteEl.selectionEnd=(pre+add).length;noteEl.oninput()};
+$('noteDl').onclick=()=>{const b=new Blob(['발달의 원리 01강 노트\n\n'+noteEl.value],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='발달의원리-노트.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+showSaved();
+
+/* ---------- 조작 ---------- */
 $('play').onclick=()=>{if(!$('ov').hidden)return;if(playing){pause()}else{play();playSeg(idx)}};
 $('prev').onclick=()=>{if($('ov').hidden)playSeg(Math.max(0,idx-1))};
 $('next').onclick=()=>{if($('ov').hidden)playSeg(Math.min(segs.length-1,idx+1))};
-$('speed').onclick=()=>{speed=speeds[(speeds.indexOf(speed)+1)%speeds.length];$('speed').textContent=speed+'배';if(playing)playSeg(idx)};
+$('speed').textContent=spLabel(speed);
+$('speed').onclick=()=>{speed=speeds[(speeds.indexOf(speed)+1)%speeds.length];DB.speed=speed;save();$('speed').textContent=spLabel(speed);if(playing)playSeg(idx)};
 $('voice').onclick=()=>{if(!AUD&&(!synth||!koVoice)){$('cap').textContent='이 브라우저에는 한국어 음성이 없어 자막으로만 재생해요. 크롬이나 사파리, 휴대폰 기본 브라우저에서는 대부분 음성이 나와요.';return}voiceOn=!voiceOn;renderVoice();if(playing)playSeg(idx)};
-$('track').onclick=e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*TOTAL;let k=0;segs.forEach((g,i)=>{if(g.st<=x)k=i});playSeg(k)};
-function drawTrack(){$('track').querySelectorAll('i').forEach(n=>n.remove());$('track').insertAdjacentHTML('beforeend',MID.map(m=>'<i style="left:'+(segs[lastOf(m.after)].st+segs[lastOf(m.after)].d)/TOTAL*100+'%" title="중간 퀴즈"></i>').join(''));renderScript()}
+$('track').onclick=e=>{if(!$('ov').hidden)return;const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*TOTAL;let k=0;segs.forEach((g,i)=>{if(g.st<=x)k=i});playSeg(k)};
+function drawTrack(){$('track').querySelectorAll('i').forEach(n=>n.remove());$('track').insertAdjacentHTML('beforeend',CHK.map(m=>{const l=lastOf(m.si);return '<i style="left:'+(segs[l].st+segs[l].d)/TOTAL*100+'%" title="확인 문제"></i>'}).join(''));renderScript()}
 function renderScript(){
  $('scriptPanel').innerHTML='<h3>대본 <span class="chip warn" style="font-size:12px;margin-left:6px">초안 · 기본서 반영 전</span></h3>'+S.map((sl,si)=>'<div class="sh">'+(si+1)+'. '+esc(sl.t)+'</div>'+segs.map((g,i)=>g.si===si?'<button class="line" data-i="'+i+'">'+fmt(g.st)+'  '+esc(g.t)+'</button>':'').join('')).join('');
- $('scriptPanel').querySelectorAll('.line').forEach(l=>l.onclick=()=>{playSeg(+l.dataset.i);$('player').scrollIntoView({behavior:'smooth',block:'nearest'})});
+ $('scriptPanel').querySelectorAll('.line').forEach(l=>l.onclick=()=>{if(!$('ov').hidden)return;playSeg(+l.dataset.i);$('player').scrollIntoView({behavior:'smooth',block:'nearest'})});
 }
 drawTrack();
-$('cardPanel').innerHTML='<h3>이 강의 카드 8장</h3><div class="cards">'+CARDS.map((c,i)=>'<button class="fc" data-i="'+i+'"><small>질문 · 눌러서 답 보기</small><span>'+esc(c[0])+'</span></button>').join('')+'</div>';
-$('cardPanel').querySelectorAll('.fc').forEach(b=>b.onclick=()=>{const c=CARDS[+b.dataset.i],back=!b.classList.contains('back');b.classList.toggle('back',back);b.innerHTML='<small>'+(back?'답':'질문 · 눌러서 답 보기')+'</small><span>'+esc(back?c[1]:c[0])+'</span>'});
-function openCards(){$('cardPanel').hidden=false;$('tCards').textContent='카드 닫기';$('cardPanel').scrollIntoView({behavior:'smooth'})}
-$('tScript').onclick=()=>{const p=$('scriptPanel');p.hidden=!p.hidden;$('tScript').textContent=p.hidden?'대본 보기':'대본 닫기'};
-$('tCards').onclick=()=>{const p=$('cardPanel');if(p.hidden)openCards();else{p.hidden=true;$('tCards').textContent='이 강의 카드 8장'}};
 
-document.addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&e.key===' ')return;if(e.key===' '&&$('ov').hidden){e.preventDefault();$('play').click()}});
+document.addEventListener('keydown',e=>{const tg=e.target.tagName;if(tg==='TEXTAREA'||tg==='INPUT')return;if(tg==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;if(!$('ov').hidden)return;
+ if(e.key===' '){e.preventDefault();$('play').click()}else if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click()});
 window.addEventListener('pagehide',()=>{if(synth)synth.cancel();audio.pause()});
 const post=()=>{try{parent.postMessage({type:'lecture-height',h:Math.ceil(document.body.getBoundingClientRect().height)},'*')}catch(e){}};
 new ResizeObserver(post).observe(document.body);
-// 글꼴이 다 오면 첫 장면을 그려요(밑줄 위치가 글꼴에 따라 달라져서)
-const start=()=>{board=null;applyBoard(idx,false);drawCap();tick()};
+
+/* ---------- 시작: 지난번 멈춘 곳부터 ---------- */
+if(DB.idx>0&&DB.idx<segs.length)idx=DB.idx;
+renderAll();
+// 글꼴이 다 오면 장면을 그려요(밑줄 위치가 글꼴에 따라 달라져서)
+const start=()=>{board=null;applyBoard(idx,false);drawCap();tick();
+ if(idx>0){$('cap').innerHTML='';const w=document.createElement('div');w.className='resume';w.innerHTML='<span>지난번 '+(segs[idx].si+1)+'장면 '+esc(SHORT[segs[idx].si])+'('+fmt(segs[idx].st)+')에서 멈췄어요.</span><button class="btn mini" id="resGo" style="background:var(--brand);border-color:var(--brand);color:#fff">이어서 듣기</button><button class="btn mini" id="resTop">처음부터</button>';$('cap').appendChild(w);
+  $('resGo').onclick=()=>{play();playSeg(idx)};$('resTop').onclick=()=>{asked=[];playSeg(0)}}};
 start();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!playing)start()});
-// 첫 화면 미리보기: 이 장면을 다 그려 둔 상태로 보여 줘요
 
 }
 </script>

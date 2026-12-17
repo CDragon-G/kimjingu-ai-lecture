@@ -29,12 +29,12 @@ export default function StudyHome() {
           <span className="small" style={{ opacity: 0.85 }}>시범 강의 · 발달심리 01강</span>
           <span style={{ fontSize: 22, fontWeight: 800 }}>발달의 원리: 시험에 나오는 7가지</span>
           <div className="bar" style={{ background: 'rgba(255,255,255,0.25)' }}><span style={{ width: '0%', background: '#7fd1c5' }} /></div>
-          <span className="small" style={{ opacity: 0.85 }}>약 5~6분 · 목소리만 나오는 강의 · 중간 퀴즈 2번</span>
+          <span className="small" style={{ opacity: 0.85 }}>약 5~6분 · 칠판 판서 강의 · 장면별 확인 문제 6개</span>
           <Link href="/lectures/play" className="btn" style={{ background: '#fff', color: 'var(--brand)', borderColor: '#fff' }}>지금 들어 보기</Link>
         </div>
         <div className="card stack">
           <span className="small muted">오늘 복습할 카드</span>
-          <span style={{ fontSize: 34, fontWeight: 800 }}>8장 <span className="ex">예시</span></span>
+          <span style={{ fontSize: 34, fontWeight: 800 }}>9장 <span className="ex">예시</span></span>
           <span className="small muted">발달의 원리 카드예요. 간격 반복으로 잊기 쉬운 카드부터 다시 보여 줘요.</span>
           <Link href="/cards" className="btn primary">카드 복습 시작</Link>
         </div>

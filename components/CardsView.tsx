@@ -10,6 +10,7 @@ const cheongCards = [
   { tag: '발달심리 · 발달의 원리', q: '성숙과 학습의 차이', a: '성숙: 유전적 계획에 따른 변화 / 학습: 경험과 연습에 따른 변화' },
   { tag: '발달심리 · 발달의 원리', q: '결정적 시기란?', a: '특정 능력이 가장 잘 발달하는 시기. 놓치면 회복이 어렵다. 예: 로렌츠의 각인' },
   { tag: '발달심리 · 발달의 원리', q: '발달 영역 간 상호관련성', a: '신체·인지·정서·사회성 발달이 서로 영향을 주고받는다' },
+  { tag: '발달심리 · 발달의 원리', q: '발달의 뜻', a: '수정부터 죽을 때까지의 체계적·연속적 변화. 상승적 변화와 하강적 변화(노년기)를 모두 포함' },
 ];
 
 const imyongCards = [
@@ -51,7 +52,7 @@ export default function CardsView({ initialSet = 'cheong' }: { initialSet?: 'che
         </div>
       </div>
       {set === 'cheong' ? (
-        <div className="notice small">시범 강의 &lsquo;발달의 원리&rsquo;를 다 들으면 이 카드 8장이 복습 목록에 들어가요. 기본서가 오면 문장을 교재에 맞춰 바꿔요.</div>
+        <div className="notice small">시범 강의 &lsquo;발달의 원리&rsquo;를 다 들으면 이 카드 9장이 복습 목록에 들어가요. 기본서가 오면 문장을 교재에 맞춰 바꿔요.</div>
       ) : (
         <div className="notice amber small">임용 암기카드는 선생님 기본서 PDF를 받으면 바로 시작해요. 가격은 창용 선생님이 정하고 수익을 나눠요(비율은 확인 필요). 아래 카드는 형식 예시예요.</div>
       )}

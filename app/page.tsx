@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 const tour = [
-  { href: '/lectures/play', who: '수험생', title: '시범 강의: 발달의 원리', desc: '목소리만 나오는 AI 강의. 읽는 문장에 맞춰 핵심어에 밑줄, 중간·마무리 퀴즈, 카드 8장' },
+  { href: '/lectures/play', who: '수험생', title: '시범 강의: 발달의 원리', desc: '칠판 판서 AI 강의. 장면별 확인 문제, 틀린 개념만 다시 보는 복습, 뒤집는 카드, 진도·노트 저장' },
   { href: '/lectures', who: '수험생', title: 'AI 강의 목록', desc: '청소년상담사 3급 6과목(필수 5 + 선택 1), 과목마다 기출 5년 치 요점 정리' },
   { href: '/study', who: '수험생', title: '오늘의 학습', desc: '이어 들을 강의, 오늘 복습할 카드, 2~3개월 완주 계획' },
   { href: '/cards', who: '수험생', title: '암기카드', desc: '강의를 다 들으면 그 강의 카드가 복습 목록에 들어감' },
