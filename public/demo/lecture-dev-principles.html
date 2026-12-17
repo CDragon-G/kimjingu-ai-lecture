@@ -216,7 +216,7 @@ textarea.nt:focus{outline:3px solid var(--brand2);outline-offset:1px}
 
   <div class="note" id="vnote"></div>
   <div class="note">
-    <b>학습 설계:</b> 장면이 끝날 때마다 문제로 떠올려 보게 하고, 답을 고르면 얼마나 확신했는지 물어요. 틀렸거나 확신 없이 맞힌 개념은 하루 뒤, 사흘 뒤처럼 간격을 두고 다시 묻고, 복습 때는 여러 장면을 섞어서 내요. 날을 달리해 확신하고 맞히면 숙달로 쳐요. 모두 학습 연구에서 장기 기억에 효과가 확인된 방법이에요.
+    <b>학습 설계:</b> 장면이 끝날 때마다 문제로 떠올려 보게 하고, 답을 고르면 얼마나 확신했는지 물어요. 푼 개념은 하루 뒤, 사흘 뒤, 일주일 뒤처럼 간격을 넓혀 가며 다시 묻고, 틀리거나 확신이 없으면 하루 뒤부터 다시 시작해요. 복습 때는 여러 장면을 섞어서 내요. 날을 달리해 확신하고 맞히면 숙달로 쳐요. 모두 학습 연구에서 장기 기억에 효과가 확인된 방법이에요.
   </div>
   <div class="note">
     <b>저장:</b> 진도, 확인 문제 결과, 복습 일정, 카드 표시, 노트는 이 브라우저에만 저장돼요. 정식 서비스에서는 로그인한 계정에 저장해 휴대폰과 컴퓨터에서 이어 볼 수 있게 해요.
@@ -620,7 +620,7 @@ function sched(key,res){
  const t=now(),s=DB.sr[key]||{box:-1,due:0,last:0},first=s.box<0,newDay=!first&&dnum(t)>dnum(s.last||0);
  if(res==='wrong'){s.box=0;s.due=dueAt(1)}
  else if(res==='unsure'){s.box=Math.max(0,s.box);s.due=dueAt(1)}
- else{if(first)s.box=2;else if(s.box<1)s.box=1;else if(newDay)s.box=Math.min(5,s.box+1);s.due=dueAt(IV[s.box])}
+ else{if(s.box<1)s.box=1;else if(newDay)s.box=Math.min(5,s.box+1);s.due=dueAt(IV[s.box])}
  s.last=t;DB.sr[key]=s;save();
 }
 const cKey=i=>'k'+i;
@@ -817,13 +817,13 @@ function sessionEnd(st){
  $('sClose').onclick=()=>{$('ov').hidden=true;renderAll()};$('sClose').focus();
 }
 function renderStats(){
- const seen=DB.seen.length,tot=S.length,nd=dueQs().length+dueCards().length,w=new Set([...dueQs(),...weakQs()]).size+dueCards().length,sk=streak();
+ const seen=DB.seen.length,tot=S.length,nd=dueQs().length+dueCards().length,sk=streak();
  $('stats').innerHTML=
   '<div class="stat"><small>진도</small><strong>'+seen+' / '+tot+' 장면</strong><div class="mbar"><span style="width:'+(seen/tot*100)+'%"></span></div></div>'+
   '<div class="stat"><small>숙달한 개념</small><strong>'+mastered()+' / '+QALL.length+'</strong><div class="mbar"><span style="width:'+(mastered()/QALL.length*100)+'%"></span></div></div>'+
   '<div class="stat"><small>오늘 복습</small><strong>'+(nd?nd+'개 남음':'다 했어요')+'</strong></div>'+
   '<div class="stat"><small>연속 학습</small><strong>'+sk+'일째 🔥</strong></div>';
- $('rvCnt').textContent=w?String(w):'';
+ $('rvCnt').textContent=nd?String(nd):'';
 }
 function renderChap(){
  const cur=segs[idx].si,weakSi=new Set(weakQs().map(q=>q.si));
