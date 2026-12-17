@@ -51,6 +51,16 @@ function check(L, file) {
         if (m[3] && (+m[3] < 0 || +m[3] >= sc.s.length)) e(i + 1 + '장면: 표시 cue ' + m[3] + '가 문장 수를 벗어나요');
     });
   });
+  if (M.audio) {
+    const sc = M.audio.scenes || [];
+    if (sc.length !== S.length) e('META.audio.scenes 수(' + sc.length + ')가 장면 수(' + S.length + ')와 달라요');
+    sc.forEach((x, i) => {
+      if (!x.f) e('META.audio ' + (i + 1) + '장면: 파일 이름(f)이 없어요');
+      if (!S[i] || !Array.isArray(x.t) || x.t.length !== S[i].s.length) e('META.audio ' + (i + 1) + '장면: 문장 시각(t) 수가 문장 수와 달라요');
+      else x.t.forEach(([p, q], j) => { if (!(q > p)) e('META.audio ' + (i + 1) + '장면 ' + (j + 1) + '번째 문장: 끝 시각이 시작보다 커야 해요'); });
+    });
+  }
+  (M.pre || []).forEach((id) => { if (!CHK.some((q) => q.id === id)) e('META.pre의 ' + id + '가 확인 문제(CHK)에 없어요'); });
   const ids = new Set();
   [...CHK, ...FIN].forEach((q) => {
     if (ids.has(q.id)) e('문제 id ' + q.id + '가 겹쳐요');
