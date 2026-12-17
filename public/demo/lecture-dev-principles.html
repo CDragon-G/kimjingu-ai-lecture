@@ -111,7 +111,7 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;margin:2px 0 0;font-weight:
 .cp.weak i{background:var(--bad);color:#fff}
 .ctrl .sp{font-variant-numeric:tabular-nums;min-width:54px}
 .ctrl .tool{border:1px solid rgba(255,255,255,.18)}
-.tabs{display:flex;gap:4px;border-bottom:1.5px solid var(--line);overflow-x:auto}
+.tabs{display:flex;gap:4px;border-bottom:1.5px solid var(--line);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
 .tab{font:inherit;font-size:14.5px;font-weight:700;padding:10px 14px;border:0;background:transparent;color:var(--ink3);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1.5px;white-space:nowrap;min-height:44px}
 .tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--brand)}
 .tab .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--bad);color:#fff;font-size:11.5px;line-height:19px}
@@ -652,10 +652,10 @@ function advance(){
  if(idx===lastOf(g.si)){
   markSeen(g.si);
   // 복습 모드: 그 장면만 다시 듣고 문제를 다시 풀어요
-  if(reviewQ&&reviewQ.si===g.si){const q=reviewQ;reviewQ=null;pause();showQ(q,'다시 풀기 · '+q.tag,ok=>{record(q,ok);openTab('review');$('cap').textContent=ok?'맞았어요. 이 개념은 다시 볼 목록에서 빠졌어요.':'아직 헷갈리면 카드로 한 번 더 보고 다시 풀어 보세요.'},'복습 목록으로');return}
+  if(reviewQ&&reviewQ.si===g.si){const q=reviewQ;reviewQ=null;pause();showQ(q,'다시 풀기 · '+q.tag,ok=>{openTab('review');$('cap').textContent=ok?'맞았어요. 이 개념은 다시 볼 목록에서 빠졌어요.':'아직 헷갈리면 카드로 한 번 더 보고 다시 풀어 보세요.'},'복습 목록으로');return}
   const k=CHK.findIndex(m=>m.si===g.si&&!asked.includes(m.id));
   if(k>=0){const q=CHK[k];asked.push(q.id);pause();
-   showQ(q,'확인 문제 '+(k+1)+' / '+CHK.length,ok=>{record(q,ok);play();playSeg(idx+1)},'이어서 듣기',true);return}
+   showQ(q,'확인 문제 '+(k+1)+' / '+CHK.length,ok=>{play();playSeg(idx+1)},'이어서 듣기',true);return}
  }
  if(idx+1>=segs.length){pause();finalQuiz(0,0);return}
  playSeg(idx+1);
@@ -668,7 +668,7 @@ function showQ(m,label,cont,btnText,skippable){
  $('box').innerHTML='<span class="chip warn" style="align-self:flex-start">'+esc(label)+'</span><div class="q">'+esc(m.q)+'</div>'+m.o.map((o,i)=>'<button class="opt" data-i="'+i+'">'+(i+1)+'. '+esc(o)+'</button>').join('')+'<div id="qr">'+(skippable?'<button class="btn mini" id="qskip" style="margin-top:4px">건너뛰고 이어서 듣기</button>':'')+'</div>';
  let ans=false;
  if(skippable)$('qskip').onclick=()=>{$('ov').hidden=true;play();playSeg(Math.min(segs.length-1,idx+1))};
- $('box').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(ans)return;ans=true;const i=+b.dataset.i,ok=i===m.a;
+ $('box').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(ans)return;ans=true;const i=+b.dataset.i,ok=i===m.a;record(m,ok);
   $('box').querySelectorAll('.opt').forEach(x=>{const j=+x.dataset.i;if(j===m.a)x.classList.add('ok');else if(j===i)x.classList.add('no')});
   $('qr').innerHTML='<div class="exp">'+(ok?'맞아요. ':'정답은 '+(m.a+1)+'번이에요. ')+esc(m.e)+(ok?'':'<br><b>다시 볼 개념에 넣었어요.</b>')+'</div><button class="btn pri" id="qn" style="margin-top:8px">'+(btnText||'이어서 듣기')+'</button>';
   $('qn').onclick=()=>{$('ov').hidden=true;cont(ok)};$('qn').focus();
@@ -676,7 +676,7 @@ function showQ(m,label,cont,btnText,skippable){
  $('box').querySelector('.opt').focus();
 }
 function finalQuiz(k,score){if(k>=FIN.length){markSeen(S.length-1);endScreen(score);return}
- showQ(FIN[k],'마무리 퀴즈 '+(k+1)+' / '+FIN.length,ok=>{record(FIN[k],ok);finalQuiz(k+1,score+(ok?1:0))},k===FIN.length-1?'결과 보기':'다음 문제')}
+ showQ(FIN[k],'마무리 퀴즈 '+(k+1)+' / '+FIN.length,ok=>{finalQuiz(k+1,score+(ok?1:0))},k===FIN.length-1?'결과 보기':'다음 문제')}
 function endScreen(score){
  const w=weakQs().length;
  $('ov').hidden=false;
@@ -693,7 +693,8 @@ function flipHTML(i){const c=CARDS[i],st=DB.cards[i]||'';
 function wireCards(root){
  root.querySelectorAll('.flip').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
  root.querySelectorAll('.kb').forEach(b=>b.onclick=()=>{const i=+b.dataset.c,k=b.dataset.k;DB.cards[i]=DB.cards[i]===k?'':k;save();
-  root.querySelectorAll('.kb[data-c="'+i+'"]').forEach(x=>x.classList.toggle('on',DB.cards[i]===x.dataset.k));renderAll(root)});
+  root.querySelectorAll('.kb[data-c="'+i+'"]').forEach(x=>x.classList.toggle('on',DB.cards[i]===x.dataset.k));renderAll(root);
+  const hb=$('tp-cards').querySelector('.filt button[data-f="hard"]');if(hb)hb.textContent='헷갈린 것 '+hardCards().length});
 }
 $('sceneCards').onclick=()=>{
  if(!$('ov').hidden)return;
@@ -731,7 +732,7 @@ function renderReview(){
  $('tp-review').innerHTML=h+'</div>';
  const byId=id=>QALL.find(q=>q.id===id);
  $('tp-review').querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{const q=byId(b.dataset.rs);reviewQ=q;$('ov').hidden=true;play();playSeg(firstOf(q.si));$('player').scrollIntoView({behavior:'smooth',block:'start'})});
- $('tp-review').querySelectorAll('[data-rq]').forEach(b=>b.onclick=()=>{const q=byId(b.dataset.rq);if(playing)pause();showQ(q,'다시 풀기 · '+q.tag,ok=>{record(q,ok)},'닫기');$('player').scrollIntoView({behavior:'smooth',block:'start'})});
+ $('tp-review').querySelectorAll('[data-rq]').forEach(b=>b.onclick=()=>{const q=byId(b.dataset.rq);if(playing)pause();showQ(q,'다시 풀기 · '+q.tag,()=>{},'닫기');$('player').scrollIntoView({behavior:'smooth',block:'start'})});
  $('tp-review').querySelectorAll('[data-rc]').forEach(b=>b.onclick=()=>{const q=byId(b.dataset.rc);if(playing)pause();$('ov').hidden=false;$('box').style.width='min(760px,100%)';
   $('box').innerHTML='<span class="chip" style="align-self:flex-start">'+esc(q.tag)+'</span><div class="ovcards">'+q.cards.map(flipHTML).join('')+'</div><button class="btn pri" id="ovClose">닫기</button>';wireCards($('box'));
   $('ovClose').onclick=()=>{$('ov').hidden=true;$('box').style.width='';renderAll()};$('player').scrollIntoView({behavior:'smooth',block:'start'})});
