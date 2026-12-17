@@ -127,7 +127,7 @@ function scriptPage(L) {
       reviewBox('s' + si, h, si + 1 + '장면 ' + L.SHORT[si]) + '</section>';
   });
   const fh = hash(L.FIN);
-  body += '<section><h2><span class="no">끝</span>마무리 퀴즈</h2>' + L.FIN.map((q, i) => qHTML(q, '마무리 ' + (i + 1))).join('') + reviewBox('fin', fh, '마무리 퀴즈') + '</section>';
+  body += '<section><h2><span class="no">끝</span>마무리 퀴즈</h2>' + L.FIN.map((q, i) => qHTML(q, (q.tier ? '사례 문제(제작 수준 ' + q.tier + ' 미리보기) ' : '마무리 ') + (i + 1))).join('') + reviewBox('fin', fh, '마무리 퀴즈') + '</section>';
   const rest = L.CARDS.map((c, i) => i).filter((i) => !shown.has(i));
   if (rest.length) body += '<section><h2><span class="no">+</span>장면에 안 붙은 카드</h2>' + cardsHTML(L, rest) + reviewBox('cards', hash(rest.map((i) => L.CARDS[i])), '장면에 안 붙은 카드') + '</section>';
   const status = REVIEW[M.review] + (M.reviewer ? ' · ' + M.reviewer + (M.reviewedAt ? ' ' + M.reviewedAt : '') : '');
@@ -218,7 +218,7 @@ for (const L of lectures) {
     id: M.id, exam: M.exam, subject: M.subject, unit: M.unit || '', num: M.num, minutes: M.minutes, title: M.title,
     review: M.review, reviewLabel: REVIEW[M.review], basis: M.basis || '', url: '/lec/' + M.id + '.html', script: '/lec/' + M.id + '-script.html',
     scenes: L.SHORT,
-    questions: [...L.CHK.map((q) => ({ ...q, fin: false })), ...L.FIN.map((q) => ({ ...q, fin: true }))].map((q) => ({ id: q.id, si: q.si, tag: q.tag || '', q: q.q, o: q.o, a: q.a, e: q.e || '', wq: q.wq || '', wa: q.wa || '', fin: q.fin })),
+    questions: [...L.CHK.map((q) => ({ ...q, fin: false })), ...L.FIN.filter((q) => !q.tier).map((q) => ({ ...q, fin: true }))].map((q) => ({ id: q.id, si: q.si, tag: q.tag || '', q: q.q, o: q.o, a: q.a, e: q.e || '', wq: q.wq || '', wa: q.wa || '', fin: q.fin })),
     cards: L.CARDS,
   });
   console.log('✓ ' + M.id + ' · ' + M.title + ' · 장면 ' + L.S.length + ' · 문제 ' + (L.CHK.length + L.FIN.length) + ' · 카드 ' + L.CARDS.length + ' · ' + REVIEW[M.review]);

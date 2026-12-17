@@ -51,6 +51,9 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;margin:2px 0 0;font-weight:
 .ink .fillin{transition:fill-opacity .5s}
 .pentip{position:absolute;z-index:4;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px rgba(255,240,180,.75);opacity:0;transition:opacity .2s;pointer-events:none}
 .pentip.on{opacity:.95}
+.t50 .pentip{width:60px;height:60px;margin:-4px 0 0 -4px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='-3' y='0' width='7' height='26' rx='2' transform='translate(4,4) rotate(-45)' fill='%23f6f3ea' stroke='%23cfc8b6'/%3E%3Cpath d='M19 23 C17 15 28 11 34 17 L51 31 C61 39 59 55 47 59 L31 59 C23 57 18 49 20 41 Z' fill='%23e9b48f' stroke='%23a8714f' stroke-width='1.6'/%3E%3Cpath d='M27 25 C31 27 35 31 37 35 M25 33 C29 35 31 39 33 43 M24 41 C27 43 29 46 30 50' stroke='%23a8714f' stroke-width='1.4' fill='none'/%3E%3Cpath d='M13 22 C17 17 24 19 26 26 C24 31 18 31 14 27 Z' fill='%23f0c3a0' stroke='%23a8714f' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat 0 0/contain;box-shadow:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4));transition:opacity .2s,left .12s linear,top .12s linear}
+.t50 .pentip.on{opacity:1}
+.chip.tier{background:#dfe9ff;color:#1f3a7a}
 .corner{position:absolute;right:16px;top:12px;z-index:1;font:600 13px 'Pretendard Variable',sans-serif;color:rgba(255,255,255,.55)}
 .ledge{position:absolute;left:0;right:0;bottom:-6px;height:6px}
 
@@ -440,6 +443,12 @@ const COL={w:'#f4f1e8',y:'#ffd96a',p:'#ff9db0',b:'#8fd3ff',g:'#a8e6a3',r:'#ff7a6
 const MDEF={u:'y',u2:'y',w:'y',c:'p',b:'y',h:'y',x:'r'};
 const NS='http://www.w3.org/2000/svg';
 
+/* 제작 수준 미리보기(?tier=50): 투자 비교용 화면. 판서하는 손 보이기(손이 보이는 판서 d≈0.35, Fiorella 외 2019),
+   사례 적용 문제 추가(사례 기반 학습 g=0.68). 데이터에서 tier:50 이 붙은 문제·판서는 이 화면에서만 보여요. */
+const TIER=(()=>{const m=/[?&]tier=(\d{2,3})/.exec(location.search);return m&&+m[1]>=50?+m[1]:10})();
+{const keep=q=>!q.tier||q.tier<=TIER;const f=FIN.filter(keep);FIN.length=0;FIN.push(...f);S.forEach(sc=>{if(sc.B)sc.B=sc.B.filter(keep)})}
+if(TIER>=50){document.body.classList.add('t50');const bd=document.querySelector('.badges');if(bd)bd.insertAdjacentHTML('beforeend','<span class="chip tier">제작 수준 '+TIER+' 미리보기 · 손 판서 + 사례 문제</span>')}
+
 /* ---------- 문장 시간표 ---------- */
 const segs=[];
 S.forEach((sl,si)=>sl.s.forEach((t,li)=>segs.push({si,li,t,d:t.replace(/\s/g,'').length*0.19+0.6})));
@@ -480,7 +489,7 @@ function stroke(p,anim,dur){
  // 분필 끝 빛
  try{const pt=p.getPointAtLength(0);movePen(pt.x,pt.y);const steps=8;for(let i=1;i<=steps;i++){const t=setTimeout(()=>{const q=p.getPointAtLength(len*i/steps*0.98);movePen(q.x,q.y)},dur*1000*i/steps);timers.push(t)}}catch(e){}
 }
-function movePen(x,y){pen.style.left=x+'px';pen.style.top=y+'px';pen.classList.add('on');clearTimeout(penTimer);penTimer=setTimeout(()=>pen.classList.remove('on'),450)}
+function movePen(x,y){pen.style.left=x+'px';pen.style.top=y+'px';pen.classList.add('on');clearTimeout(penTimer);penTimer=setTimeout(()=>pen.classList.remove('on'),TIER>=50?900:450)}
 
 function parseMarks(txt){const marks=[];let n=0;
  const html=esc(txt).replace(/\[\[([a-z]\d?)(?::([a-z]))?(?:@([\d.]+))?\|(.+?)\]\]/g,(m,k,c,cue,inner)=>{marks.push({k,c:c||MDEF[k]||'y',cue:cue?parseFloat(cue):null,id:n});return '<span class="m" data-m="'+(n++)+'">'+inner+'</span>'});

@@ -1,0 +1,39 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1강 제작 수준 비교 · 10 / 50 / 100</title>
+<style>
+:root{--ink:#1d2433;--ink2:#5b6478;--line:#e3e6ee;--soft:#f3f5f9;--acc:#2f5bd3}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:#fafbfd;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 48px}h1{font-size:22px;margin:4px 0 6px}.sub{color:var(--ink2);font-size:14.5px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.card.pick{border:2px solid var(--acc)}.lv{font-size:13px;font-weight:700;color:var(--ink2)}.lv b{font-size:26px;color:var(--ink);margin-right:6px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#dfe9ff;color:#1f3a7a}
+.tag.g{background:#e3f4e1;color:#245b1f}.tag.o{background:#fbecc8;color:#6b4a0e}
+h3{font-size:14px;margin:4px 0 0}ul{margin:0;padding-left:18px;font-size:14px}li{margin:2px 0}
+.cost{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13.5px}.cost b{font-size:15px}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:14.5px;padding:11px;border-radius:10px;background:var(--acc);color:#fff}
+.btn.off{background:#e6e8ee;color:#7a8193;pointer-events:none}
+.note{font-size:13px;color:var(--ink2);margin-top:18px}.note p{margin:6px 0}
+</style></head><body><div class="wrap">
+<h1>1강 「발달의 원리」 제작 수준 비교</h1>
+<p class="sub">같은 1강을 제작 비용 수준 10 · 50 · 100으로 나눠 봤어요. 10과 50은 실제로 들어 볼 수 있고, 100은 돈이 드는 샘플이라 승인 뒤에 만들어요. 금액은 2026년 12월 17일 조사 기준이고, 강의 1편(약 6분) 기준이에요.</p>
+<div class="grid">
+<div class="card"><div class="lv"><b>10</b>지금 수준</div><span class="tag">지금 사이트에 있는 1강</span>
+<h3>들어 있는 것</h3><ul><li>AI 음성(ElevenLabs Hana)과 문장에 맞춘 칠판 판서</li><li>강의 전 추측, 장면별 확인 문제, 마무리 퀴즈</li><li>확신도 표시, 간격 복습, 암기카드, 내 말로 요약</li></ul>
+<h3>연구 근거</h3><ul><li>인출 연습 g=0.61, 신호 주기 g=0.53</li><li>요즘 AI 음성은 사람 음성과 학습 효과 차이가 작아요</li></ul>
+<div class="cost"><b>약 7크레딧</b> (원화 약 150~700원)<br>사람 시간: 초안 3~4시간 + 선생님 검수 30분</div>
+<a class="btn" href="/lec/dev01.html">10 수준 1강 보기</a></div>
+<div class="card pick"><div class="lv"><b>50</b>추천</div><span class="tag g">일부는 지금 미리보기 가능</span>
+<h3>10에 더해지는 것</h3><ul><li><b>판서하는 손이 보임</b> (미리보기에 반영)</li><li><b>청소년 상담 사례 문제 3개</b> (미리보기에 반영)</li><li>개념 도식 그림 약 8장 (크레딧 필요)</li><li>강조·감정을 살린 음성 다시 녹음 (크레딧 필요)</li><li>김진구 선생님 1시간 검수, 원하면 선생님 목소리 복제</li></ul>
+<h3>연구 근거</h3><ul><li>손이 보이는 판서 d≈0.35 (손 없을 때보다 나음)</li><li>사례 기반 학습 g=0.68</li><li>전문가가 검수한 자료 +0.33 SD (예비 연구)</li></ul>
+<div class="cost"><b>약 25~35크레딧</b> (원화 약 500~3,000원)<br>목소리 복제를 쓰면 ElevenLabs 월 22달러 별도<br>사람 시간: 5~6시간 + 선생님 검수 1시간</div>
+<a class="btn" href="/lec/dev01.html?tier=50">50 수준 미리보기</a></div>
+<div class="card"><div class="lv"><b>100</b>고급</div><span class="tag o">샘플은 승인 뒤 제작</span>
+<h3>50에 더해지는 것</h3><ul><li>사례 장면 영상 클립 2개(8초씩)</li><li>그림 추가, 장면 전환 연출</li><li>출판사 편집자 교정, 원하면 성우 녹음</li></ul>
+<h3>연구 근거</h3><ul><li>영상·애니메이션은 정지 그림보다 조금 나음 (g=0.23~0.34)</li><li>강사 얼굴·아바타는 학습 효과 차이 없음</li><li>더해지는 효과는 주로 몰입감과 상품 인상이에요</li></ul>
+<div class="cost"><b>약 90~100크레딧</b> (원화 약 2,000~7,000원)<br>성우를 쓰면 강의당 15만~30만 원 별도(크몽 시세)<br>사람 시간: 8~10시간 + 편집자 교정</div>
+<a class="btn off">샘플 제작 전</a></div>
+</div>
+<div class="note"><p>크레딧 원화는 Higgsfield 연간 요금 기준 크레딧당 약 0.013~0.07달러, 환율 1,344원으로 계산했어요. 연간 요금 일부는 12월 할인가라 구매 전 공식 요금표를 다시 확인해야 해요.</p>
+<p>수준 사이의 차이는 AI 크레딧보다 사람 시간(검수, 교정, 성우)에서 훨씬 크게 나요.</p></div>
+</div></body></html>
