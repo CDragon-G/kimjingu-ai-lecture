@@ -37,7 +37,7 @@ export default function Review() {
           <span style={{ fontSize: 20, fontWeight: 800 }}>강의 2편 + 카드 20장</span>
           <div className="stack" style={{ gap: 8 }}>
             <div className="row"><span className="chip gray">강의</span><span className="small">심리측정 04강 · 신뢰도의 종류 (6분)</span></div>
-            <div className="row"><span className="chip gray">강의</span><span className="small">발달심리 02강 · Erikson 심리사회적 발달 (6분)</span></div>
+            <div className="row"><span className="chip gray">강의</span><span className="small">발달심리 04강 · Erikson 심리사회적 발달 (6분)</span></div>
             <div className="row"><span className="chip gray">카드</span><span className="small">신뢰도·타당도 12장, Erikson 8장</span></div>
           </div>
           <div className="notice small"><b>추천 이유</b> · 두 단원의 정답률이 60%보다 낮고, 지난주에 틀린 카드가 다시 틀렸어요.</div>
