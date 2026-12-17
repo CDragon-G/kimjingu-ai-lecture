@@ -882,7 +882,7 @@ showSaved();
 /* ---------- 조작 ---------- */
 $('play').onclick=()=>{if(!$('ov').hidden)return;if(playing){pause()}else if(needPre()){preQuiz(0)}else{play();playSeg(idx)}};
 $('prev').onclick=()=>{if($('ov').hidden)playSeg(Math.max(0,idx-1))};
-$('next').onclick=()=>{if($('ov').hidden)playSeg(Math.min(segs.length-1,idx+1))};
+$('next').onclick=()=>{if(!$('ov').hidden)return;if(idx+1>=segs.length){pause();finalQuiz(0,0)}else playSeg(idx+1)}; // 마지막 문장에서 '다음'은 같은 문장을 다시 틀지 않고 마무리 퀴즈로
 $('speed').textContent=spLabel(speed);
 $('speed').onclick=()=>{const old=speed;speed=speeds[(speeds.indexOf(speed)+1)%speeds.length];DB.speed=speed;save();$('speed').textContent=spLabel(speed);if(playing)retimeSpeed(old)};
 /* 재생 중 속도 바꾸기: 지금 위치와 판서를 그대로 두고 남은 시간만 새 속도로 다시 잡아요 */
