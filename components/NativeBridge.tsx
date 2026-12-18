@@ -18,6 +18,7 @@ export default function NativeBridge() {
   useEffect(() => {
     // 첫 소개 화면(/)은 앱에서 곧바로 다른 화면으로 넘어가요(NativeHubRedirect). 넘어간 뒤에 시작 화면을 걷어요.
     if (!isNativeApp() || pathname === '/' || pathname === '') return;
+    console.info('[앱] 화면', pathname);
     (async () => {
       try {
         const { SplashScreen } = await import('@capacitor/splash-screen');
