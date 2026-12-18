@@ -11,5 +11,8 @@
       "backgroundColor": "#0f5f59",
       "showSpinner": false
     }
+  },
+  "server": {
+    "appStartPath": "/study/"
   }
 }

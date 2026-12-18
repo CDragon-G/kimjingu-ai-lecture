@@ -79,7 +79,14 @@ async function webShot(name) {
 async function ensure() {
   if (ws) return true;
   for (let i = 0; i < 3; i++) {
-    try { await sleep(4000); await connect(); return true; } catch (e) { note('다시 연결 실패: ' + e.message); }
+    if (!appPid()) {
+      // 앱이 닫혔으면 기록을 남기고 다시 켜서 다음 화면을 계속 봐요.
+      report.relaunched = (report.relaunched || 0) + 1;
+      note('앱이 닫혀 있어 다시 켜요');
+      try { adb('shell', 'am', 'start', '-n', 'com.kimjingu.ailecture/.MainActivity'); } catch {}
+      await sleep(12000);
+    }
+    try { await sleep(3000); await connect(); return true; } catch (e) { note('다시 연결 실패: ' + e.message); }
   }
   return false;
 }

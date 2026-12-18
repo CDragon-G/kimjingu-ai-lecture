@@ -82,7 +82,7 @@ export default function Lectures() {
           <button key={n} className={'btn sm ' + (n === exam ? 'primary' : '')} onClick={() => setExam(n)}>{n}</button>
         ))}
       </div>
-      <div className="notice small">모든 강의는 선생님 기본서와 기출 5년 치로 만든 요점 정리 교재를 바탕으로 AI 음성으로 만들고, 선생님이 검수한 뒤에만 열려요. 지금 열린 01강과 02강은 틀을 보여 주는 시범 초안이에요.</div>
+      <div className="notice small">모든 강의는 선생님 기본서와 기출 5년 치로 만든 요점 정리 교재를 바탕으로 AI 음성으로 만들고, 선생님이 검수한 뒤에만 열려요. 지금 열린 01~04강은 선생님 검수 전, 틀을 보여 주는 시범 초안이에요.</div>
       {exams[exam].map((s) => (
         <div key={s.subject} className="card stack">
           <div className="row-between wrap">
