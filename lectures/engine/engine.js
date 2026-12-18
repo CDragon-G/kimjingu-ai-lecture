@@ -11,9 +11,9 @@ const NS='http://www.w3.org/2000/svg';
 
 /* 제작 수준 미리보기(?tier=50): 투자 비교용 화면. 판서하는 손 보이기(손이 보이는 판서 d≈0.35, Fiorella 외 2019),
    사례 적용 문제 추가(사례 기반 학습 g=0.68). 데이터에서 tier:50 이 붙은 문제·판서는 이 화면에서만 보여요. */
-const TIER=(()=>{const m=/[?&]tier=(\d{2,3})/.exec(location.search);return m&&+m[1]>=50?+m[1]:10})();
+const TIER=(()=>{const m=/[?&]tier=(\d{2,3})/.exec(location.search);if(m)return +m[1]>=50?+m[1]:10;return META.tier>=50?META.tier:10})();
 {const keep=q=>!q.tier||q.tier<=TIER;const f=FIN.filter(keep);FIN.length=0;FIN.push(...f);S.forEach(sc=>{if(sc.B)sc.B=sc.B.filter(keep)})}
-if(TIER>=50){document.body.classList.add('t50');const bd=document.querySelector('.badges');if(bd)bd.insertAdjacentHTML('beforeend','<span class="chip tier">제작 수준 '+TIER+' 미리보기 · 손 판서 + 사례 문제</span>')}
+if(TIER>=50){document.body.classList.add('t50');const bd=document.querySelector('.badges');if(bd)bd.insertAdjacentHTML('beforeend','<span class="chip tier">제작 수준 '+TIER+(META.tier>=50?' · 손 판서 + 개념 그림 + 사례 문제':' 미리보기 · 손 판서 + 사례 문제')+'</span>')}
 
 /* ---------- 문장 시간표 ---------- */
 const segs=[];
@@ -92,6 +92,12 @@ function buildBoard(si){
   }else if(it.k==='N'){
    const el=document.createElement('div');el.className='sticky';el.style.left=it.x+'px';el.style.top=it.y+'px';el.innerHTML=it.txt;txtL.appendChild(el);
    ev.push({...at(0),run:(anim)=>{el.style.transitionDuration=anim?'':'0s';el.classList.add('on')}});
+  }else if(it.k==='G'){
+   /* 개념 그림(검은 바탕 분필 그림). 화면 혼합(screen)으로 칠판 위에 얹고, 왼쪽부터 그려지듯 드러나요 */
+   const el=document.createElement('img');el.className='bimg';el.src=it.src;el.alt=it.alt||'';el.decoding='async';
+   el.style.left=it.x+'px';el.style.top=it.y+'px';el.style.width=it.w+'px';el.style.height=it.h+'px';txtL.appendChild(el);
+   ev.push({...at(0),run:(anim,sp)=>{const d=(it.dur||1.8)/sp;el.style.transitionDuration=anim?d+'s':'0s';el.classList.add('on');
+    if(anim)for(let i=0;i<=8;i++)timers.push(setTimeout(()=>movePen(it.x+it.w*(i/8),it.y+it.h*(i%2?.62:.38)),d*1000*i/8))}});
   }else if(it.k==='I'){
    const el=document.createElement('div');el.className='ico';el.style.left=it.x+'px';el.style.top=it.y+'px';el.style.fontSize=it.sz+'px';el.textContent=it.ch;txtL.appendChild(el);
    ev.push({...at(0),run:(anim)=>{el.style.transitionDuration=anim?'':'0s';el.classList.add('on')}});

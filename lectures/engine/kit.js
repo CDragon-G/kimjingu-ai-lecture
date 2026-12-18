@@ -12,3 +12,5 @@ const R=(x,y,w,h,cue,c='y',o={})=>({k:'R',x,y,w,h,cue,c,...o});
 const P=(d,cue,c='g',o={})=>({k:'P',d,cue,c,...o});
 const N=(x,y,txt,cue,o={})=>({k:'N',x,y,txt,cue,...o});
 const I=(x,y,ch,cue,sz=40)=>({k:'I',x,y,ch,cue,sz});
+/* 개념 그림: G(x,y,너비,높이,그림 주소,cue,{alt:'설명'}). 검은 바탕 분필 그림을 쓰면 칠판에 자연스럽게 얹혀요 */
+const G=(x,y,w,h,src,cue,o={})=>({k:'G',x,y,w,h,src,cue,...o});

@@ -17,8 +17,9 @@ const exams: Record<string, { subject: string; units: { name: string; lectures: 
           lectures: [
             { id: 'dev01', no: '01', title: '발달의 원리: 시험에 나오는 7가지', min: 6, state: 'play', free: true },
             { id: 'dev02', no: '02', title: '발달 연구 방법: 횡단·종단·계열 설계', min: 4, state: 'play', free: true },
-            soon('03', 'Piaget 인지발달 단계'),
-            soon('04', 'Erikson 심리사회적 발달'),
+            { id: 'dev03', no: '03', title: '발달의 주요 쟁점: 유전과 환경, 연속과 불연속', min: 5, state: 'play', free: true },
+            soon('04', 'Piaget 인지발달 단계'),
+            soon('05', 'Erikson 심리사회적 발달'),
           ],
         },
       ],

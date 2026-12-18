@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>발달의 주요 쟁점 시범 강의</title>
+<meta name="claude:search" content="청소년상담사 3급 발달심리 &#39;발달의 주요 쟁점&#39; 단원을 칠판 판서, 개념 그림, 목소리로 듣는 짧은 AI 강의 초안이에요. 유전 대 환경(천성 대 양육), 연속성 대 불연속성, 능동성 대 수동성, 결정적 시기와 민감기·가소성, 쌍생아·입양아 연구, 게젤·로크·왓슨·피아제·로렌츠를 다루고 상담 사례 문제로 확인해요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f5,#0d1312);--card:light-dark(#fff,#151d1b);--ink:light-dark(#1c1c1a,#eef2f0);--ink2:light-dark(#4a4843,#c4ccc9);--ink3:light-dark(#75726b,#8f9995);--line:light-dark(#e4e6e1,#26302d);--brand:#0f5f59;--brand2:#7fd1c5;--soft:light-dark(#e3efec,#17302c);--amber:#ffd96a;--good:#1f7a4d;--bad:#b4442b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:14px}
+.eyebrow{font-size:13px;font-weight:700;color:var(--brand)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .eyebrow{color:var(--brand2)}}
+:root[data-theme=dark] .eyebrow{color:var(--brand2)}
+h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;margin:2px 0 0;font-weight:800}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.chip.warn{background:#fbecc8;color:#6b4a0e}
+.player{position:relative;background:#101816;color:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+
+/* 칠판 */
+.boardwrap{position:relative;width:100%;aspect-ratio:1000/620;overflow:hidden;background:#1d3a33;border-bottom:6px solid #6b4f34}
+.stage{position:absolute;left:0;top:0;width:1000px;height:620px;transform-origin:0 0;
+ background:
+  radial-gradient(60% 50% at 25% 20%,rgba(255,255,255,.07),transparent 70%),
+  radial-gradient(50% 60% at 80% 85%,rgba(255,255,255,.05),transparent 70%),
+  radial-gradient(120% 100% at 50% 50%,#24473f 0%,#1b362f 75%,#152b26 100%)}
+.stage::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.35;
+ background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.4px),radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.6px);
+ background-size:7px 7px,13px 11px;background-position:0 0,4px 6px}
+.bt{position:absolute;font-family:'Gaegu','Nanum Pen Script','Pretendard Variable',sans-serif;font-weight:700;font-size:28px;line-height:1.3;color:#f4f1e8;white-space:nowrap;z-index:1;
+ text-shadow:0 0 1px rgba(255,255,255,.35);clip-path:inset(-24px 100% -24px -24px);transition-property:clip-path;transition-timing-function:linear}
+.bt.wrapok{white-space:normal}
+.bt.pen{font-family:'Nanum Pen Script','Gaegu',sans-serif;font-weight:400}
+.bt.on{clip-path:inset(-24px -24px -24px -24px)}
+.bt .m{position:relative}
+.ttl{font-size:38px;letter-spacing:-.5px}
+.sticky{position:absolute;z-index:3;background:#fff2a8;color:#3b3320;font-family:'Nanum Pen Script','Gaegu',sans-serif;font-size:30px;line-height:1.15;padding:12px 16px 14px;border-radius:3px;
+ box-shadow:0 6px 14px rgba(0,0,0,.35);transform:rotate(-2deg) scale(.6);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .25s}
+.sticky.on{transform:rotate(-2deg) scale(1);opacity:1}
+.ico{position:absolute;z-index:2;line-height:1;transform:scale(.3);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.ico.on{transform:scale(1);opacity:1}
+.bimg{position:absolute;z-index:1;object-fit:contain;mix-blend-mode:screen;opacity:0;clip-path:inset(0 100% 0 0);transition-property:clip-path,opacity;transition-timing-function:linear;pointer-events:none}
+.bimg.on{opacity:.95;clip-path:inset(0 0 0 0)}
+.ink{position:absolute;inset:0;width:1000px;height:620px;z-index:2;pointer-events:none;overflow:visible}
+.ink path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ink .fillin{transition:fill-opacity .5s}
+.pentip{position:absolute;z-index:4;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px rgba(255,240,180,.75);opacity:0;transition:opacity .2s;pointer-events:none}
+.pentip.on{opacity:.95}
+.t50 .pentip{width:120px;height:120px;margin:-8px 0 0 -8px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='-3' y='0' width='7' height='26' rx='2' transform='translate(4,4) rotate(-45)' fill='%23f6f3ea' stroke='%23cfc8b6'/%3E%3Cpath d='M19 23 C17 15 28 11 34 17 L51 31 C61 39 59 55 47 59 L31 59 C23 57 18 49 20 41 Z' fill='%23e9b48f' stroke='%23a8714f' stroke-width='1.6'/%3E%3Cpath d='M27 25 C31 27 35 31 37 35 M25 33 C29 35 31 39 33 43 M24 41 C27 43 29 46 30 50' stroke='%23a8714f' stroke-width='1.4' fill='none'/%3E%3Cpath d='M13 22 C17 17 24 19 26 26 C24 31 18 31 14 27 Z' fill='%23f0c3a0' stroke='%23a8714f' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat 0 0/contain;box-shadow:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4));transition:opacity .2s,left .12s linear,top .12s linear}
+.t50 .pentip.on{opacity:1}
+.chip.tier{background:#dfe9ff;color:#1f3a7a}
+.corner{position:absolute;right:16px;top:12px;z-index:1;font:600 13px 'Pretendard Variable',sans-serif;color:rgba(255,255,255,.55)}
+.ledge{position:absolute;left:0;right:0;bottom:-6px;height:6px}
+
+.cap{padding:9px 16px;background:#0c1311;font-size:clamp(13px,1.7vw,15.5px);line-height:1.5;min-height:48px;display:flex;align-items:center}
+.ctrl{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#0a100e;flex-wrap:wrap}
+.ctrl button{background:transparent;border:0;color:#fff;font:inherit;font-size:13.5px;padding:8px 10px;border-radius:9px;min-height:40px;cursor:pointer}
+.ctrl button:hover{background:rgba(255,255,255,.12)}
+.ctrl button:focus-visible,.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+#play{font-size:17px;width:44px}
+.track{flex:1 1 140px;height:6px;background:rgba(255,255,255,.22);border-radius:3px;position:relative;cursor:pointer}
+.track>span{position:absolute;inset:0 auto 0 0;background:var(--brand2);border-radius:3px}
+.track i{position:absolute;top:-4px;width:4px;height:14px;background:var(--amber);border-radius:2px}
+.time{font-size:12.5px;min-width:82px;text-align:right;font-variant-numeric:tabular-nums}
+.ov{position:absolute;inset:0;background:rgba(16,24,22,.92);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+[hidden]{display:none!important}
+.box{background:var(--card);color:var(--ink);border-radius:16px;padding:18px;width:min(560px,100%);max-height:100%;overflow-y:auto;display:flex;flex-direction:column;gap:9px}
+.box .q{font-weight:700;font-size:16px;line-height:1.45}
+.opt{text-align:left;font:inherit;font-size:15px;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.opt:hover{border-color:var(--brand)}
+.opt.ok{border-color:var(--good);background:light-dark(#e3f3ea,#143224);color:light-dark(var(--good),#8fdcb1);font-weight:700}
+.opt.no{border-color:var(--bad);background:light-dark(#f8e3dd,#3a1c15);color:light-dark(var(--bad),#f0a896)}
+.exp{font-size:14px;line-height:1.55;padding:10px 12px;border-radius:10px;background:var(--soft);color:var(--ink2)}
+.btn{font:inherit;font-size:14.5px;font-weight:600;padding:10px 16px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.panel h3{margin:0;font-size:17px}
+.line{display:block;width:100%;text-align:left;font:inherit;font-size:14.5px;line-height:1.55;border:0;background:transparent;color:var(--ink);padding:7px 10px;border-radius:9px;cursor:pointer}
+.line:hover{background:var(--soft)}
+.line.cur{background:var(--soft);font-weight:600}
+.sh{font-size:12.5px;color:var(--ink3);font-weight:700;padding:8px 10px 2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.fc{font:inherit;text-align:left;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:14px;min-height:120px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.fc small{color:var(--ink3);font-size:12px;font-weight:700}
+.fc.back{background:var(--soft);border-color:transparent}
+.note{font-size:13.5px;color:var(--ink2);background:var(--soft);border-radius:12px;padding:11px 14px;line-height:1.6}
+.note b{color:var(--ink)}
+@media (max-width:640px){.time{min-width:0}.ctrl button{padding:8px 7px}}
+@media (prefers-reduced-motion:reduce){.bt,.sticky,.ico,.bimg{transition:none!important}}
+
+/* ---- 학습 화면(2차) ---- */
+.top{display:flex;flex-direction:column;gap:8px}
+.crumb{font-size:12.5px;color:var(--ink3);font-weight:600;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.crumb b{color:var(--brand);font-weight:700}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .crumb b{color:var(--brand2)}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.stat small{font-size:12px;color:var(--ink3);font-weight:700}
+.stat strong{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat .mbar{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:3px}
+.stat .mbar span{display:block;height:100%;background:var(--brand);border-radius:3px}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chap{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:thin}
+.cp{flex:0 0 auto;font:inherit;font-size:13px;font-weight:600;padding:7px 11px 7px 8px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;display:flex;align-items:center;gap:6px;min-height:38px}
+.cp i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;background:var(--soft);color:var(--ink2)}
+.cp.done i{background:var(--brand);color:#fff}
+.cp.cur{border-color:var(--brand);color:var(--ink)}
+.cp.weak i{background:var(--bad);color:#fff}
+.ctrl .sp{font-variant-numeric:tabular-nums;min-width:54px}
+.ctrl .tool{border:1px solid rgba(255,255,255,.18)}
+.tabs{display:flex;gap:4px;border-bottom:1.5px solid var(--line);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{font:inherit;font-size:14.5px;font-weight:700;padding:10px 14px;border:0;background:transparent;color:var(--ink3);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1.5px;white-space:nowrap;min-height:44px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--brand)}
+.tab .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--bad);color:#fff;font-size:11.5px;line-height:19px}
+.tab .cnt:empty{display:none}
+.tp{padding-top:4px}
+.sub{font-size:13.5px;color:var(--ink3);margin:0}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.fwrap{display:flex;flex-direction:column;gap:6px}
+.flip{font:inherit;color:inherit;perspective:900px;border:0;background:none;padding:0;cursor:pointer;text-align:left;min-height:156px;display:block;width:100%}
+.flip .in{position:relative;width:100%;min-height:156px;transition:transform .5s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:14px 15px;display:flex;flex-direction:column;gap:8px;border:1.5px solid var(--line);background:var(--card)}
+.face.b{transform:rotateY(180deg);background:var(--soft);border-color:transparent}
+.face small{font-size:11.5px;font-weight:800;letter-spacing:.3px;color:var(--ink3)}
+.face span{font-size:15.5px;line-height:1.5;font-weight:600}
+.face.b span{font-weight:500}
+.flip:focus-visible .face{outline:3px solid var(--brand2);outline-offset:2px}
+.knows{display:flex;gap:6px}
+.kb{flex:1;font:inherit;font-size:13px;font-weight:700;padding:7px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;min-height:38px}
+.kb.on.k{border-color:var(--good);color:var(--good);background:light-dark(#e3f3ea,#143224)}
+.kb.on.h{border-color:var(--bad);color:var(--bad);background:light-dark(#f8e3dd,#3a1c15)}
+.opt.pick{border-color:var(--brand);background:var(--soft);font-weight:700}.conf{display:flex;flex-direction:column;gap:6px;margin-top:2px}.conf>span{font-size:14px;font-weight:700;color:var(--ink2)}.why{font-size:14px;line-height:1.55;padding:10px 12px;border-radius:10px;border:1.5px dashed var(--line);display:flex;flex-direction:column;gap:6px;margin-top:8px;color:var(--ink2)}.why b{color:var(--ink)}.why #wa{color:var(--ink);font-weight:600}.rv.today{border-color:var(--brand);border-width:1.5px}.cap.off{color:#8fa39d;font-size:13px}.ctrl #capBtn[aria-pressed="false"]{opacity:.7}
+@media (max-width:560px){.cardgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.flip,.flip .in{min-height:150px}.face{padding:11px 11px;gap:6px}.face small{font-size:10.5px}.face span{font-size:13.5px;line-height:1.45}.knows{gap:4px}.kb{font-size:12px;padding:6px 4px;min-height:36px}}
+@media (max-width:400px){.cardgrid{grid-template-columns:1fr}.flip,.flip .in{min-height:118px}}
+.filt{display:flex;gap:6px;flex-wrap:wrap}
+.filt button{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;min-height:36px}
+.filt button[aria-pressed=true]{border-color:var(--brand);background:var(--soft);color:var(--ink)}
+.rv{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;background:var(--card)}
+.rv b{font-size:15.5px}
+.rv .meta{font-size:12.5px;color:var(--ink3)}
+.empty{font-size:14px;color:var(--ink3);padding:18px;border:1.5px dashed var(--line);border-radius:14px;text-align:center;line-height:1.6}
+textarea.nt{width:100%;min-height:200px;font:inherit;font-size:15px;line-height:1.65;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+textarea.nt:focus{outline:3px solid var(--brand2);outline-offset:1px}
+.saved{font-size:12.5px;color:var(--ink3)}
+.mini{font-size:12.5px;padding:7px 11px;min-height:36px}
+.ovcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.resume{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="crumb"><b>청소년상담사 3급</b><span>›</span><span>발달심리</span><span>›</span><span>03강 · 약 4~5분</span></div>
+    <h1>발달의 주요 쟁점: 유전과 환경, 연속과 불연속</h1>
+    <div class="badges">
+      <span class="chip">칠판 판서 강의 + 장면별 확인 문제 + 간격 복습</span>
+      <span class="chip warn">검수 전 초안 · 기본서 반영 전</span>
+    </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="player" id="player">
+    <div class="boardwrap" id="bw">
+      <div class="stage" id="stage">
+        <span class="corner" id="tag">1 / 8</span>
+        <div id="txt"></div>
+        <svg class="ink" id="ink" viewBox="0 0 1000 620" aria-hidden="true">
+          <defs><filter id="chalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></defs>
+          <g id="inkg" filter="url(#chalk)"></g>
+        </svg>
+        <div class="pentip" id="pen"></div>
+      </div>
+    </div>
+    <div class="cap" id="cap">재생을 누르면 강의가 시작돼요.</div>
+    <div class="ctrl">
+      <button id="play" aria-label="재생">▶</button>
+      <button id="prev" aria-label="이전 문장">⟲ 이전</button>
+      <button id="next" aria-label="다음 문장">다음 ⟳</button>
+      <div class="track" id="track"><span id="bar" style="width:0"></span></div>
+      <span class="time" id="time">0:00</span>
+      <button id="speed" class="sp" aria-label="재생 속도">1.0×</button>
+      <button id="sceneCards" class="tool" aria-label="이 장면 카드">🃏 카드</button>
+      <button id="capBtn" class="tool" aria-pressed="true">자막 켬</button>
+      <button id="voice">🔊 음성</button>
+    </div>
+    <div class="ov" id="ov" hidden><div class="box" id="box"></div></div>
+  </div>
+
+  <nav class="chap" id="chap" aria-label="장면 목록"></nav>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-t="cards" aria-selected="true">암기카드</button>
+    <button class="tab" role="tab" data-t="review" aria-selected="false">오늘 복습<span class="cnt" id="rvCnt"></span></button>
+    <button class="tab" role="tab" data-t="note" aria-selected="false">내 노트</button>
+    <button class="tab" role="tab" data-t="script" aria-selected="false">대본</button>
+  </div>
+  <div class="tp" id="tp-cards"></div>
+  <div class="tp" id="tp-review" hidden></div>
+  <div class="tp" id="tp-note" hidden>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between">
+        <h3>내 노트</h3>
+        <div class="row"><button class="btn mini" id="noteMark">＋ 지금 위치 표시</button><button class="btn mini" id="noteDl">텍스트로 저장</button></div>
+      </div>
+      <textarea class="nt" id="note" placeholder="강의를 들으며 떠오른 것, 헷갈리는 것, 내 말로 바꾼 정리를 적어 두세요. 쓰는 대로 이 브라우저에 저장돼요."></textarea>
+      <span class="saved" id="noteSaved"></span>
+    </div>
+  </div>
+  <div class="tp" id="tp-script" hidden><div class="panel" id="scriptPanel"></div></div>
+
+  <div class="note" id="vnote"></div>
+  <div class="note">
+    <b>학습 설계:</b> 장면이 끝날 때마다 문제로 떠올려 보게 하고, 답을 고르면 얼마나 확신했는지 물어요. 푼 개념은 하루 뒤, 사흘 뒤, 일주일 뒤처럼 간격을 넓혀 가며 다시 묻고, 틀리거나 확신이 없으면 하루 뒤부터 다시 시작해요. 복습 때는 여러 장면을 섞어서 내요. 날을 달리해 확신하고 맞히면 숙달로 쳐요. 모두 학습 연구에서 장기 기억에 효과가 확인된 방법이에요.
+  </div>
+  <div class="note">
+    <b>저장:</b> 진도, 확인 문제 결과, 복습 일정, 카드 표시, 노트는 이 브라우저에만 저장돼요. 정식 서비스에서는 로그인한 계정에 저장해 휴대폰과 컴퓨터에서 이어 볼 수 있게 해요.
+  </div>
+  <div class="note">
+    <b>내용:</b> 제작 수준 50 시범용으로 일반 발달심리 지식만으로 쓴 초안이에요. 김진구 선생님 기본서에서 쟁점을 몇 가지로 나누는지(예: 초기 경험 대 후기 경험, 보편성 대 맥락 특수성 포함 여부)와 이론가 배치를 확인해야 해요.
+  </div>
+</div>
+<script>{
+/* ---------- 대본과 판서 ----------
+ 판서 항목의 cue는 '문장 번호.진행 비율' 이에요. 예: 2.35 = 이 장면 3번째 문장의 35% 지점.
+ 글씨 안의 [[종류:색@cue|글자]] 표시는 그 글자에 밑줄(u)·두 줄(u2)·물결(w)·동그라미(c)·네모(b)·형광(h)·지우기(x)를 그려요. */
+const T=(x,y,txt,cue,o={})=>({k:'T',x,y,txt,cue,...o});
+const A=(x1,y1,x2,y2,cue,c='w',o={})=>({k:'A',x1,y1,x2,y2,cue,c,...o});
+const ST=(x,y,cue,c='y',r=17)=>({k:'S',x,y,cue,c,r});
+const XM=(x,y,cue,s=20)=>({k:'X',x,y,cue,s});
+const OM=(x,y,cue,s=17)=>({k:'O',x,y,cue,s});
+const L=(pts,cue,c='w',w=3)=>({k:'L',pts,cue,c,w});
+const E=(cx,cy,rx,ry,cue,c='w',o={})=>({k:'E',cx,cy,rx,ry,cue,c,...o});
+const R=(x,y,w,h,cue,c='y',o={})=>({k:'R',x,y,w,h,cue,c,...o});
+const P=(d,cue,c='g',o={})=>({k:'P',d,cue,c,...o});
+const N=(x,y,txt,cue,o={})=>({k:'N',x,y,txt,cue,...o});
+const I=(x,y,ch,cue,sz=40)=>({k:'I',x,y,ch,cue,sz});
+/* 개념 그림: G(x,y,너비,높이,그림 주소,cue,{alt:'설명'}). 검은 바탕 분필 그림을 쓰면 칠판에 자연스럽게 얹혀요 */
+const G=(x,y,w,h,src,cue,o={})=>({k:'G',x,y,w,h,src,cue,...o});
+
+/* 강의 03 · 발달의 주요 쟁점: 유전·환경, 연속·불연속, 능동·수동, 결정적 시기
+   제작 수준 50 시범 강의예요(판서하는 손, 개념 그림, 상담 사례 문제가 기본으로 켜져요).
+   일반 발달심리 지식으로 쓴 초안이라 선생님 검수가 필요해요. 만드는 법은 lectures/README.md 를 보세요. */
+/* 개념 그림: Higgsfield로 만든 검은 바탕 분필 그림(글자 없음). 출시 전에 우리 저장소로 옮겨야 해요 */
+const IMGB='https://d2ol7oe51mr4n9.cloudfront.net/user_3HtNzSUJIYOwMTx8OnwFFnD6w6b/';
+const IMG={
+ cross:IMGB+'88001de1-9d89-464e-9abe-e744ced972b5.jpg',  // 갈림길 표지판
+ plant:IMGB+'1351bacf-d309-463a-a85d-34b01dc211a1.jpg',  // DNA 뿌리 + 해·물뿌리개
+ steps:IMGB+'02b2af0e-4ff4-4b26-bbda-f1a4c814b852.jpg',  // 경사로 vs 계단
+ clay:IMGB+'ca73beba-de56-4255-a766-b39612ead0f2.jpg',   // 블록 쌓는 아이 vs 빚어지는 점토
+ duck:IMGB+'634bc7a9-7ef0-46ff-aa4e-1a3b81c598d4.jpg'    // 로렌츠와 새끼 오리(각인)
+};
+const META={
+ id:'dev03',
+ exam:'청소년상담사 3급',
+ subject:'발달심리',
+ unit:'1단원 · 발달의 기초',
+ num:'03',
+ minutes:'4~5',
+ tier:50,
+ title:'발달의 주요 쟁점: 유전과 환경, 연속과 불연속',
+ pageTitle:'발달의 주요 쟁점 시범 강의',
+ search:"청소년상담사 3급 발달심리 '발달의 주요 쟁점' 단원을 칠판 판서, 개념 그림, 목소리로 듣는 짧은 AI 강의 초안이에요. 유전 대 환경(천성 대 양육), 연속성 대 불연속성, 능동성 대 수동성, 결정적 시기와 민감기·가소성, 쌍생아·입양아 연구, 게젤·로크·왓슨·피아제·로렌츠를 다루고 상담 사례 문제로 확인해요.",
+ review:'draft',
+ reviewer:'', reviewedAt:'',
+ basis:'기본서 반영 전',
+ audio:{voice:'AI 음성 · ElevenLabs Hana',base:'https://d8j0ntlcm91z4.cloudfront.net/user_3HtNzSUJIYOwMTx8OnwFFnD6w6b/',scenes:[
+  {f:'hf_20261218_001133_e3455180-9e8d-4709-90e2-d5d8c723b0c3.mp3',t:[[0,11.29],[11.29,22.4],[22.4,37.91],[37.91,48.2]]},
+  {f:'hf_20261218_001905_1caf27f1-c867-46e1-9591-6281c3a0f83e.mp3',t:[[0,12.8],[12.8,23.53],[23.53,36.49],[36.49,55.17],[55.17,64.29]]},
+  {f:'hf_20261218_001130_08b779c7-a5c4-412f-92fc-5eedf8606822.mp3',t:[[0,12.41],[12.41,25],[25,31.69],[31.69,43.44],[43.44,56.61]]},
+  {f:'hf_20261218_001130_661c11cb-7ae9-441b-8d79-9b25582a94a3.mp3',t:[[0,10.83],[10.83,22.55],[22.55,33.31],[33.31,42.61]]},
+  {f:'hf_20261218_001130_e5b43cd7-af48-4727-ac4b-aa5fa26c0a26.mp3',t:[[0,10.05],[10.05,26.31],[26.31,41.68],[41.68,48.59],[48.59,57.08]]},
+  {f:'hf_20261218_001130_a02374b7-773b-49a2-9d7a-65a3e179666e.mp3',t:[[0,11.67],[11.67,19.99],[19.99,33.52],[33.52,41.25]]}
+ ]},
+ sourceNote:'제작 수준 50 시범용으로 일반 발달심리 지식만으로 쓴 초안이에요. 김진구 선생님 기본서에서 쟁점을 몇 가지로 나누는지(예: 초기 경험 대 후기 경험, 보편성 대 맥락 특수성 포함 여부)와 이론가 배치를 확인해야 해요.',
+ noteName:'발달의 주요 쟁점 03강 노트',
+ noteFile:'발달쟁점-노트.txt',
+ pre:['c1','c2'],
+ summary:'발달의 주요 쟁점은 네 가지다. 유전 대 환경에서 게젤은 유전(성숙), 로크와 왓슨은 환경을 강조했고, 쌍생아·입양아 연구로 둘을 가려 보며, 오늘날의 답은 상호작용이다. 연속성은 양적이고 점진적인 변화(행동주의, 사회학습, 정보처리), 불연속성은 질적인 단계 변화(피아제, 프로이트, 에릭슨, 콜버그)다. 능동성은 아이가 스스로 의미를 구성한다고 보는 유기체 모델(피아제), 수동성은 환경이 아이를 빚는다고 보는 기계론 모델(행동주의)이다. 로렌츠의 각인은 결정적 시기의 예이고, 사람에게는 민감기와 가소성이 더 맞는 설명이다.'
+};
+
+const S=[
+ {t:'발달의 주요 쟁점: 이론이 갈라지는 곳',
+  s:['발달심리 세 번째 강의입니다. 이번에는 발달 이론들이 서로 다르게 답하는 큰 질문, 발달의 주요 쟁점을 다룹니다.',
+     '1강에서 발달의 원리를, 2강에서 연구 방법을 봤다면, 이번에는 이론들이 어디에서 갈라지는지를 봅니다.',
+     '쟁점은 네 가지입니다. 유전과 환경, 연속성과 불연속성, 능동성과 수동성, 그리고 결정적 시기와 가소성입니다.',
+     '시험에서는 이론가의 이름을 주고 어느 쪽 입장인지 고르게 하니, 쟁점마다 대표 이론을 짝으로 기억하세요.'],
+  B:[T(40,26,'발달의 주요 쟁점 ― 4가지',0,{cls:'ttl'}),
+     T(44,86,'발달심리 03강 · 청소년상담사 3급 필기',0.45,{pen:1,c:'b',sz:30}),
+     G(590,110,380,285,IMG.cross,1.0,{alt:'세 갈래 길 표지판 앞에 선 청소년'}),
+     T(40,160,'이론들이 [[u|갈라지는 곳]]',1.3),
+     T(40,232,'① 유전 ↔ 환경',2.15,{c:'y',sz:32}),
+     T(40,284,'② 연속 ↔ 불연속',2.35,{c:'b',sz:32}),
+     T(40,336,'③ 능동 ↔ 수동',2.55,{c:'g',sz:32}),
+     T(40,388,'④ 결정적 시기 ↔ 가소성',2.75,{c:'p',sz:32}),
+     T(40,470,'[[h|이론가 이름]] → 어느 쪽?',3.15),
+     T(620,450,'짝으로 외우기!',3.55,{pen:1,c:'y',sz:40}),
+     ST(590,470,3.8)]},
+
+ {t:'쟁점 1. 유전 대 환경',
+  s:['첫째, 유전 대 환경, 다른 말로 천성 대 양육의 쟁점입니다. 발달을 이끄는 힘이 타고난 것이냐, 경험이냐는 질문입니다.',
+     '유전을 강조한 쪽은 게젤의 성숙 이론입니다. 발달은 미리 정해진 시간표에 따라 저절로 펼쳐진다고 봤습니다.',
+     '환경을 강조한 쪽은 로크의 백지설과 왓슨의 행동주의입니다. 아이는 빈 서판이고, 경험이 무엇을 쓰느냐에 달렸다고 봤습니다.',
+     '이 둘을 가려 보려고 쌍생아 연구와 입양아 연구를 씁니다. 유전자가 모두 같은 일란성 쌍생아가, 유전자가 절반쯤 같은 이란성 쌍생아보다 더 닮았다면 유전의 영향이 크다고 봅니다.',
+     '하지만 오늘날의 결론은 어느 한쪽이 아니라, 유전과 환경이 서로 영향을 주고받는 상호작용입니다.'],
+  B:[T(40,26,'쟁점 1. 유전 대 환경',0,{cls:'ttl'}),
+     T(40,96,'[[b|천성]] vs [[b:p|양육]]',0.3),
+     G(600,92,370,278,IMG.plant,0.55,{alt:'DNA 모양 뿌리를 가진 새싹에 해가 비치고 물뿌리개로 물을 주는 그림'}),
+     T(40,170,'유전: [[u@1.5|게젤]] 성숙 이론',1.1,{c:'y',sz:32}),
+     T(70,222,'정해진 시간표대로 펼쳐짐',1.55,{pen:1,sz:28}),
+     T(40,282,'환경: [[u@2.35|로크]] 백지설 · [[u@2.5|왓슨]]',2.1,{c:'b',sz:32}),
+     T(70,334,'아이 = 빈 서판',2.6,{pen:1,sz:28}),
+     T(40,398,'쌍생아 · 입양아 연구',3.1,{c:'g',sz:30}),
+     T(70,446,'일란성이 더 닮음 → 유전 영향 ↑',3.55,{pen:1,sz:26}),
+     R(600,420,370,130,4.05,'p'),
+     T(622,434,'오늘날: [[c|상호작용]]',4.2,{pen:1,c:'p',sz:36}),
+     T(622,490,'유전 × 환경',4.55,{pen:1,sz:32}),
+     A(560,480,596,480,4.1,'p',{w:3})]},
+
+ {t:'쟁점 2. 연속성 대 불연속성',
+  s:['둘째, 연속성 대 불연속성입니다. 발달이 조금씩 쌓이는 변화인지, 계단처럼 단계를 오르는 변화인지에 대한 질문입니다.',
+     '연속성 관점은 발달을 양적 변화로 봅니다. 같은 능력이 점점 많아지고 빨라지는, 완만한 경사로처럼 생각합니다.',
+     '행동주의, 사회학습 이론, 정보처리 이론이 여기에 속합니다.',
+     '불연속성 관점은 발달을 질적 변화로 봅니다. 단계마다 생각하는 방식 자체가 달라지는 계단과 같습니다.',
+     '피아제, 프로이트, 에릭슨, 콜버그처럼 단계를 나누는 이론이 대표적입니다. 단계 이론이면 불연속, 이렇게 연결하세요.'],
+  B:[T(40,26,'쟁점 2. 연속 대 불연속',0,{cls:'ttl'}),
+     G(290,88,420,315,IMG.steps,0.45,{alt:'왼쪽은 경사로를 오르는 아이, 오른쪽은 계단을 오르는 아이'}),
+     T(30,110,'연속성',1.0,{c:'y',sz:38}),
+     T(30,166,'[[u|양적]] 변화',1.2,{sz:30}),
+     T(30,214,'= 경사로',1.55,{pen:1,c:'y',sz:30}),
+     T(30,290,'행동주의',2.15,{pen:1,sz:27}),
+     T(30,330,'사회학습',2.4,{pen:1,sz:27}),
+     T(30,370,'정보처리',2.65,{pen:1,sz:27}),
+     T(730,110,'불연속성',3.0,{c:'b',sz:38}),
+     T(730,166,'[[u:b|질적]] 변화',3.2,{sz:30}),
+     T(730,214,'= 계단(단계)',3.55,{pen:1,c:'b',sz:30}),
+     T(730,290,'피아제 · 프로이트',4.1,{pen:1,sz:27}),
+     T(730,330,'에릭슨 · 콜버그',4.3,{pen:1,sz:27}),
+     R(210,440,580,96,4.6,'y'),
+     T(240,462,'[[h|단계 이론]] → 불연속!',4.7,{sz:36}),
+     ST(760,488,4.9)]},
+
+ {t:'쟁점 3. 능동성 대 수동성',
+  s:['셋째, 능동성 대 수동성입니다. 아이가 스스로 발달을 만들어 가는지, 환경이 아이를 빚어내는지에 대한 질문입니다.',
+     '능동성 관점에서는 아이가 환경을 탐색하고 스스로 의미를 구성한다고 봅니다. 피아제의 인지발달 이론이 대표적입니다.',
+     '수동성 관점에서는 아이가 주어진 자극과 보상에 반응하며 만들어진다고 봅니다. 행동주의가 대표적입니다.',
+     '능동적인 쪽을 유기체 모델, 수동적인 쪽을 기계론적 모델이라고도 부르니, 두 이름도 함께 알아 두세요.'],
+  B:[T(40,26,'쟁점 3. 능동 대 수동',0,{cls:'ttl'}),
+     G(290,88,420,315,IMG.clay,0.35,{alt:'왼쪽은 돋보기를 들고 블록을 쌓는 아이, 오른쪽은 큰 손이 빚는 점토 인형'}),
+     T(30,110,'능동성',1.0,{c:'g',sz:38}),
+     T(30,166,'스스로 [[u:g|구성]]',1.25,{sz:30}),
+     T(30,230,'[[b:g@1.8|피아제]]',1.7,{pen:1,sz:30}),
+     T(730,110,'수동성',2.0,{c:'p',sz:38}),
+     T(730,166,'환경이 [[u:p|빚음]]',2.25,{sz:30}),
+     T(730,230,'[[b:p@2.8|행동주의]]',2.7,{pen:1,sz:30}),
+     T(30,320,'= 유기체 모델',3.25,{pen:1,c:'g',sz:28}),
+     T(730,320,'= 기계론 모델',3.55,{pen:1,c:'p',sz:28}),
+     R(170,440,660,96,3.75,'y'),
+     T(200,462,'능동 = [[c:g|유기체]] · 수동 = [[c|기계론]]',3.8,{sz:34})]},
+
+ {t:'쟁점 4. 결정적 시기와 가소성',
+  s:['넷째, 결정적 시기와 가소성입니다. 특정 시기를 놓치면 다시 회복할 수 없는지에 대한 질문입니다.',
+     '로렌츠는 새끼 오리가 부화 직후 처음 본 움직이는 대상을 따라다니는 각인을 발견했습니다. 이 시기를 놓치면 각인이 일어나지 않아, 이를 결정적 시기라고 합니다.',
+     '하지만 사람의 발달은 이보다 유연합니다. 그래서 사람에게는, 그 시기에 더 잘 배우지만 나중에도 배울 수 있다는 뜻의 민감기라는 말을 더 많이 씁니다.',
+     '이후의 경험으로 발달이 달라질 수 있는 성질을 가소성이라고 합니다.',
+     '청소년 상담에서 이미 늦었다는 말을 들으면, 가소성으로 답할 수 있다는 점을 꼭 기억하세요.'],
+  B:[T(40,26,'쟁점 4. 결정적 시기와 가소성',0,{cls:'ttl'}),
+     T(40,100,'놓치면 [[u|회복 불가]]?',0.4),
+     G(600,92,370,278,IMG.duck,0.95,{alt:'한 남자를 줄지어 따라가는 새끼 오리들(각인)'}),
+     T(40,170,'로렌츠: [[b|각인]]',1.1,{c:'y'}),
+     T(70,226,'처음 본 대상을 따라다님',1.35,{pen:1,sz:28}),
+     T(40,286,'→ [[u2:r|결정적 시기]]',1.75,{c:'r',sz:32}),
+     T(40,352,'사람은 [[h|민감기]]',2.3,{c:'g',sz:32}),
+     T(70,404,'그때 잘 배우지만 나중에도 가능',2.6,{pen:1,sz:26}),
+     T(40,462,'[[c|가소성]] = 경험으로 달라짐',3.2,{sz:30}),
+     N(620,410,'"이미 늦었다"<br>→ 가소성으로 답하기',4.2),
+     ST(940,420,4.6)]},
+
+ {t:'정리: 네 쟁점과 대표 이론',
+  s:['정리하겠습니다. 유전 대 환경에서는 게젤이 유전, 로크와 왓슨이 환경을 강조했고, 오늘날의 답은 상호작용입니다.',
+     '연속 대 불연속에서는 양적인 변화가 연속, 질적인 단계 변화가 불연속입니다.',
+     '능동 대 수동에서는 피아제가 능동, 행동주의가 수동입니다. 결정적 시기는 각인, 사람에게는 민감기와 가소성입니다.',
+     '다음 강의에서는 이 쟁점들을 머릿속에 두고, 주요 발달 이론을 하나씩 살펴보겠습니다.'],
+  B:[T(40,26,'정리: 네 쟁점과 대표 이론',0,{cls:'ttl'}),
+     L([[300,100],[300,440]],0.1,'w',2),
+     T(40,110,'유전 ↔ 환경',0.15,{c:'y',sz:32}),
+     T(330,110,'게젤 / 로크·왓슨 → [[h|상호작용]]',0.5,{pen:1,sz:30}),
+     T(40,200,'연속 ↔ 불연속',1.05,{c:'b',sz:32}),
+     T(330,200,'양적 / [[u:b|질적 단계]]',1.45,{pen:1,sz:30}),
+     T(40,290,'능동 ↔ 수동',2.05,{c:'g',sz:32}),
+     T(330,290,'피아제 / 행동주의',2.3,{pen:1,sz:30}),
+     T(40,380,'결정적 시기',2.6,{c:'p',sz:32}),
+     T(330,380,'각인 → 사람은 [[c|민감기·가소성]]',2.8,{pen:1,sz:30}),
+     T(560,490,'다음: 주요 발달 이론',3.3,{pen:1,c:'y',sz:36}),
+     ST(530,510,3.6)]}
+];
+
+/* 확인 문제: si = 장면 번호(0부터) */
+const CHK=[
+ {id:'c1',si:1,tag:'유전 강조: 게젤 성숙 이론',cards:[0,1],
+  q:'발달에서 유전의 영향을 가장 강조한 입장은?',
+  o:['로크의 백지설','왓슨의 행동주의','게젤의 성숙 이론','반두라의 사회학습 이론'],a:2,
+  e:'게젤은 발달이 미리 정해진 성숙의 시간표에 따라 펼쳐진다고 봐서 유전을 강조했어요. 로크와 왓슨, 반두라는 환경과 경험을 강조해요.',
+  wq:'일란성 쌍생아가 서로 다른 집에서 자랐는데도 성격이 비슷하다면, 무엇을 시사할까요?',
+  wa:'같은 유전자를 가진 사람이 다른 환경에서도 닮았으니, 그 특성에 유전의 영향이 크다는 것을 시사해요.'},
+ {id:'c2',si:2,tag:'불연속 = 질적 단계 이론',cards:[3,4],
+  q:'발달 쟁점과 이론의 연결로 옳은 것은?',
+  o:['연속성 - 피아제의 인지발달 이론','불연속성 - 에릭슨의 심리사회 이론','연속성 - 프로이트의 심리성적 이론','불연속성 - 정보처리 이론'],a:1,
+  e:'에릭슨처럼 발달을 단계로 나누는 이론은 질적 변화를 말하니 불연속성이에요. 피아제와 프로이트도 단계 이론이라 불연속, 정보처리 이론은 연속성이에요.',
+  wq:'정보처리 이론은 왜 연속성 관점일까요?',
+  wa:'기억 용량이나 처리 속도처럼 같은 능력이 점점 늘어나는 양적 변화로 발달을 설명하기 때문이에요.'},
+ {id:'c3',si:3,tag:'수동 = 기계론 모델',cards:[5],
+  q:'아동이 환경의 자극과 보상에 반응하며 수동적으로 형성된다고 보는 관점은?',
+  o:['유기체 모델','기계론적 모델','구성주의 관점','인본주의 관점'],a:1,
+  e:'환경이 아이를 빚는다고 보는 수동성 관점을 기계론적 모델이라고 해요. 행동주의가 대표적이에요. 유기체 모델은 능동성 관점이에요.',
+  wq:'피아제가 능동성 관점으로 분류되는 이유는 무엇일까요?',
+  wa:'아이가 스스로 환경을 탐색하면서 동화와 조절로 지식을 구성한다고 보기 때문이에요.'},
+ {id:'c4',si:4,tag:'각인 = 결정적 시기',cards:[6,7],
+  q:'로렌츠의 각인 연구와 가장 관련이 깊은 개념은?',
+  o:['가소성','민감기','결정적 시기','근접발달영역'],a:2,
+  e:'각인은 부화 직후 짧은 시기에만 일어나고, 그때를 놓치면 일어나지 않아요. 그래서 결정적 시기의 대표 예예요.',
+  wq:'사람의 언어 발달에는 왜 결정적 시기보다 민감기라는 말이 더 맞을까요?',
+  wa:'어릴 때 더 쉽게 배우지만, 그 시기가 지나도 느리게나마 배울 수 있어서 기회가 완전히 닫히지 않기 때문이에요.'}
+];
+/* 마무리 문제. tier:50 은 상담 사례 문제예요(이 강의는 META.tier 가 50이라 기본으로 나와요) */
+const FIN=[
+ {id:'f1',si:5,tag:'쟁점별 대표 이론',cards:[1,4,5],
+  q:'발달 쟁점과 입장의 연결로 옳지 않은 것은?',
+  o:['유전 강조 - 게젤의 성숙 이론','환경 강조 - 왓슨의 행동주의','불연속성 - 피아제의 인지발달 이론','능동성 - 스키너의 조작적 조건형성'],a:3,
+  e:'스키너의 조작적 조건형성은 보상과 처벌에 반응하며 행동이 만들어진다고 보니 수동성(기계론) 관점이에요.',
+  wq:'스키너는 연속성 쟁점에서는 어느 쪽일까요?',
+  wa:'행동이 강화로 조금씩 쌓인다고 보니 연속성 쪽이에요.'},
+ {id:'f2',si:1,tag:'유전과 환경의 상호작용',cards:[0,2],
+  q:'유전과 환경에 대한 오늘날 발달심리학의 일반적인 입장은?',
+  o:['유전이 대부분을 결정한다','환경이 대부분을 결정한다','유전과 환경이 서로 영향을 주고받는다','유전과 환경은 서로 관계가 없다'],a:2,
+  e:'오늘날에는 어느 한쪽이 아니라, 유전적 경향이 환경 속에서 어떻게 드러나는지를 함께 보는 상호작용 관점이에요.',
+  wq:'일란성 쌍생아도 완전히 같지 않은 이유는 무엇일까요?',
+  wa:'유전자는 같아도 겪는 경험이 달라서, 환경의 영향이 함께 작용하기 때문이에요.'},
+ {id:'k1',tier:50,si:1,tag:'사례: 유전·환경 상호작용',cards:[0],
+  q:'담임교사가 "지훈이의 충동성은 아버지를 닮은 거라 상담해도 소용없다"고 말한다. 전문상담교사가 근거로 삼기에 가장 알맞은 관점은?',
+  o:['유전이 발달을 결정하므로 개입보다 수용이 필요하다','유전적 경향도 환경과 상호작용하므로 환경을 바꾸는 개입으로 달라질 수 있다','충동성은 순전히 양육 환경의 결과이다','결정적 시기가 지나 변화가 어렵다'],a:1,
+  e:'유전적 경향이 있어도 양육, 학교 환경, 상담 같은 경험과 상호작용하며 드러나는 모습이 달라져요. 그래서 개입할 의미가 있어요.',
+  wq:'이 관점으로 담임교사와 무엇을 함께 계획할 수 있을까요?',
+  wa:'교실 규칙, 자리 배치, 칭찬 방식처럼 지훈이의 충동 행동을 줄이는 환경을 함께 조정할 수 있어요.'},
+ {id:'k2',tier:50,si:2,tag:'사례: 질적 변화(불연속)',cards:[4],
+  q:'중학교 2학년 수아가 "만약 학교가 없다면 사람들은 어떻게 배울까요?"처럼 가정을 세워 따지는 질문을 자주 하기 시작했다. 이 변화를 설명하는 관점으로 가장 알맞은 것은?',
+  o:['아는 것의 양이 늘어난 연속적 변화이다','생각하는 방식 자체가 달라진 불연속적, 질적 변화이다','보상으로 강화된 수동적 변화이다','결정적 시기에만 생기는 각인이다'],a:1,
+  e:'가설을 세워 추론하는 것은 피아제가 말한 형식적 조작기의 특징이에요. 생각의 양이 아니라 방식이 바뀐 질적 변화라 불연속성 관점으로 설명해요.',
+  wq:'상담에서 이 변화를 어떻게 활용할 수 있을까요?',
+  wa:'"만약 ~라면" 질문으로 다른 선택지와 그 결과를 함께 따져 보게 할 수 있어요.'},
+ {id:'k3',tier:50,si:4,tag:'사례: 민감기와 가소성',cards:[7],
+  q:'고등학교 1학년 민재의 어머니가 "어릴 때 책을 많이 안 읽혀서 이제 독해력은 늦었다"며 상담을 요청했다. 전문상담교사의 설명으로 가장 알맞은 것은?',
+  o:['결정적 시기가 지나 회복이 어렵다고 안내한다','발달에는 가소성이 있어 지금의 경험으로도 나아질 수 있다고 안내한다','유전적 한계이므로 기대를 낮추도록 안내한다','각인이 일어나지 않았으니 다른 진로를 권한다'],a:1,
+  e:'사람의 발달은 결정적 시기처럼 닫히지 않고, 이후의 경험으로 달라질 수 있는 가소성이 있어요. 지금부터의 읽기 경험도 의미가 있어요.',
+  wq:'민감기와 결정적 시기의 차이를 한 문장으로 말하면 무엇일까요?',
+  wa:'결정적 시기는 놓치면 그 발달이 일어나지 않는 시기이고, 민감기는 그때 더 잘 배우지만 나중에도 배울 수 있는 시기예요.'}
+];
+/* 암기카드: [앞면, 뒷면] */
+const CARDS=[
+ ['천성 대 양육','유전(타고난 것)과 환경(경험) 중 무엇이 발달을 이끄나의 쟁점이에요. 오늘날 답은 상호작용이에요.'],
+ ['유전 강조 vs 환경 강조','유전: 게젤의 성숙 이론. 환경: 로크의 백지설, 왓슨의 행동주의.'],
+ ['쌍생아·입양아 연구','일란성과 이란성 쌍생아, 입양아와 친부모·양부모를 비교해 유전과 환경의 영향을 가려요.'],
+ ['연속성','양적 변화. 같은 능력이 점점 늘어나요(경사로). 행동주의, 사회학습, 정보처리 이론.'],
+ ['불연속성','질적 변화. 단계마다 생각하는 방식이 달라져요(계단). 피아제, 프로이트, 에릭슨, 콜버그.'],
+ ['능동성 vs 수동성','능동: 아이가 스스로 구성(유기체 모델, 피아제). 수동: 환경이 빚음(기계론 모델, 행동주의).'],
+ ['결정적 시기','그 시기를 놓치면 그 발달이 일어나지 않는 시기예요. 로렌츠의 각인이 대표 예예요.'],
+ ['민감기와 가소성','민감기: 그때 더 잘 배우지만 나중에도 가능. 가소성: 이후 경험으로 발달이 달라질 수 있는 성질.']
+];
+/* 장면별로 보여 줄 카드 번호. 장면 수와 개수가 같아야 해요 */
+const SCENE_CARDS=[[],[0,1,2],[3,4],[5],[6,7],[0,1,2,3,4,5,6,7]];
+/* 장면 목록에 보일 짧은 이름 */
+const SHORT=['도입','유전·환경','연속·불연속','능동·수동','결정적 시기','정리'];
+
+/* 판서 엔진: 강의 데이터(META, S, CHK, FIN, CARDS, SCENE_CARDS, SHORT)를 받아 화면을 그려요.
+   강의 내용은 여기 말고 lectures/data/<id>.js 에서 고쳐요. */
+const REVIEW_LABEL={draft:'검수 전 초안',checking:'선생님 검수 중',approved:'선생님 검수 완료'}[META.review]||'검수 전 초안';
+
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=x=>{x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+const COL={w:'#f4f1e8',y:'#ffd96a',p:'#ff9db0',b:'#8fd3ff',g:'#a8e6a3',r:'#ff7a6e'};
+const MDEF={u:'y',u2:'y',w:'y',c:'p',b:'y',h:'y',x:'r'};
+const NS='http://www.w3.org/2000/svg';
+
+/* 제작 수준 미리보기(?tier=50): 투자 비교용 화면. 판서하는 손 보이기(손이 보이는 판서 d≈0.35, Fiorella 외 2019),
+   사례 적용 문제 추가(사례 기반 학습 g=0.68). 데이터에서 tier:50 이 붙은 문제·판서는 이 화면에서만 보여요. */
+const TIER=(()=>{const m=/[?&]tier=(\d{2,3})/.exec(location.search);if(m)return +m[1]>=50?+m[1]:10;return META.tier>=50?META.tier:10})();
+{const keep=q=>!q.tier||q.tier<=TIER;const f=FIN.filter(keep);FIN.length=0;FIN.push(...f);S.forEach(sc=>{if(sc.B)sc.B=sc.B.filter(keep)})}
+if(TIER>=50){document.body.classList.add('t50');const bd=document.querySelector('.badges');if(bd)bd.insertAdjacentHTML('beforeend','<span class="chip tier">제작 수준 '+TIER+(META.tier>=50?' · 손 판서 + 개념 그림 + 사례 문제':' 미리보기 · 손 판서 + 사례 문제')+'</span>')}
+
+/* ---------- 문장 시간표 ---------- */
+const segs=[];
+S.forEach((sl,si)=>sl.s.forEach((t,li)=>segs.push({si,li,t,d:t.replace(/\s/g,'').length*0.19+0.6})));
+let TOTAL=0;
+function retime(){let a=0;segs.forEach(g=>{g.st=a;a+=g.d});TOTAL=a}
+retime();
+const lastOf=si=>{let k=-1;segs.forEach((g,i)=>{if(g.si===si)k=i});return k};
+const firstOf=si=>segs.findIndex(g=>g.si===si);
+
+/* ---------- 손그림 도구 ---------- */
+function rng(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const f1=n=>Math.round(n*10)/10;
+function rLine(x1,y1,x2,y2,r,amt){const len=Math.hypot(x2-x1,y2-y1),k=amt??Math.min(len*.025,5)+1,j=()=>(r()-.5)*k;
+ const mx=(x1+x2)/2+j()*1.6,my=(y1+y2)/2+j()*1.6;
+ return 'M'+f1(x1+j())+','+f1(y1+j())+' Q'+f1(mx)+','+f1(my)+' '+f1(x2+j())+','+f1(y2+j())}
+function rEllipse(cx,cy,rx,ry,r){const n=26,a0=r()*Math.PI*2,over=0.25+r()*0.2,pts=[];
+ for(let i=0;i<=n;i++){const a=a0+(Math.PI*2+over)*i/n,k=1+(r()-.5)*0.08+(i/n)*0.06;pts.push([cx+Math.cos(a)*rx*k,cy+Math.sin(a)*ry*k])}
+ let d='M'+f1(pts[0][0])+','+f1(pts[0][1]);
+ for(let i=1;i<pts.length-1;i++){const m=[(pts[i][0]+pts[i+1][0])/2,(pts[i][1]+pts[i+1][1])/2];d+=' Q'+f1(pts[i][0])+','+f1(pts[i][1])+' '+f1(m[0])+','+f1(m[1])}
+ return d}
+function rRect(x,y,w,h,r){const o=()=>(r()-.5)*6,e=6;
+ return rLine(x-e,y+o(),x+w+e,y+o(),r)+' '+rLine(x+w+o(),y-e,x+w+o(),y+h+e,r)+' '+rLine(x+w+e,y+h+o(),x-e,y+h+o(),r)+' '+rLine(x+o(),y+h+e,x+o(),y-e,r)}
+function rStar(cx,cy,R,r){let d='';for(let i=0;i<=5;i++){const a=-Math.PI/2+i*Math.PI*4/5,k=1+(r()-.5)*.12;d+=(i?' L':'M')+f1(cx+Math.cos(a)*R*k)+','+f1(cy+Math.sin(a)*R*k)}return d}
+function rArrow(x1,y1,x2,y2,r,both){const a=Math.atan2(y2-y1,x2-x1),h=15;
+ const head=(x,y,ang)=>' M'+f1(x-Math.cos(ang-0.45)*h)+','+f1(y-Math.sin(ang-0.45)*h)+' L'+f1(x)+','+f1(y)+' L'+f1(x-Math.cos(ang+0.45)*h)+','+f1(y-Math.sin(ang+0.45)*h);
+ return rLine(x1,y1,x2,y2,r)+head(x2,y2,a)+(both?head(x1,y1,a+Math.PI):'')}
+function rWave(x,y,w,r){let d='M'+f1(x)+','+f1(y);const n=Math.max(3,Math.round(w/18));for(let i=1;i<=n;i++){const xx=x+w*i/n;d+=' Q'+f1(xx-w/n/2)+','+f1(y+(i%2?-6:6)+(r()-.5)*2)+' '+f1(xx)+','+f1(y)}return d}
+
+/* ---------- 칠판 그리기 ---------- */
+let board=null,timers=[],penTimer=null;
+const stage=$('stage'),txtL=$('txt'),inkG=$('inkg'),pen=$('pen');
+function clearTimers(){timers.forEach(clearTimeout);timers=[];clearTimeout(penTimer);pen.classList.remove('on')}
+function mkPath(d,c,w,cls){const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('stroke',COL[c]||c);p.setAttribute('stroke-width',w);if(cls)p.setAttribute('class',cls);inkG.appendChild(p);return p}
+function stroke(p,anim,dur){
+ if(!anim){p.style.strokeDasharray='';p.style.strokeDashoffset='';return}
+ const len=p.getTotalLength()+2;p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.getBoundingClientRect();
+ p.style.transition='stroke-dashoffset '+dur+'s cubic-bezier(.4,.1,.3,1)';p.style.strokeDashoffset=0;
+ // 분필 끝 빛
+ try{const pt=p.getPointAtLength(0);movePen(pt.x,pt.y);const steps=8;for(let i=1;i<=steps;i++){const t=setTimeout(()=>{const q=p.getPointAtLength(len*i/steps*0.98);movePen(q.x,q.y)},dur*1000*i/steps);timers.push(t)}}catch(e){}
+}
+function movePen(x,y){pen.style.left=x+'px';pen.style.top=y+'px';pen.classList.add('on');clearTimeout(penTimer);penTimer=setTimeout(()=>pen.classList.remove('on'),TIER>=50?900:450)}
+
+function parseMarks(txt){const marks=[];let n=0;
+ const html=esc(txt).replace(/\[\[([a-z]\d?)(?::([a-z]))?(?:@([\d.]+))?\|(.+?)\]\]/g,(m,k,c,cue,inner)=>{marks.push({k,c:c||MDEF[k]||'y',cue:cue?parseFloat(cue):null,id:n});return '<span class="m" data-m="'+(n++)+'">'+inner+'</span>'});
+ return {html,marks}}
+
+function buildBoard(si){
+ txtL.innerHTML='';inkG.innerHTML='';
+ const ev=[];let seed=si*1000+7;
+ S[si].B.forEach((it,ii)=>{
+  const r=rng(seed+=31),cseg=Math.floor(it.cue+1e-9),cat=it.cue-cseg;
+  const at=(sec)=>({seg:cseg,at:cat,extra:sec||0});
+  if(it.k==='T'){
+   const {html,marks}=parseMarks(it.txt);
+   const el=document.createElement('div');el.className='bt'+(it.pen?' pen':'')+(it.cls?' '+it.cls:'');
+   el.style.left=it.x+'px';el.style.top=it.y+'px';if(it.sz)el.style.fontSize=it.sz+'px';if(it.c)el.style.color=COL[it.c];
+   el.innerHTML=html;txtL.appendChild(el);
+   const plain=it.txt.replace(/\[\[[^|]*\||\]\]/g,''),wd=Math.min(2.2,Math.max(.45,plain.length*0.065));
+   ev.push({...at(0),run:(anim,sp)=>{el.style.transitionDuration=anim?(wd/sp)+'s':'0s';el.classList.add('on');if(anim){const b=el.getBoundingClientRect(),s=stage.getBoundingClientRect(),sc=s.width/1000;const y=(b.top-s.top)/sc+el.offsetHeight*.6;for(let i=0;i<=6;i++){timers.push(setTimeout(()=>movePen(it.x+el.offsetWidth*i/6,y),wd/sp*1000*i/6))}}}});
+   marks.forEach((mk,mi)=>{
+    const span=el.querySelector('[data-m="'+mk.id+'"]');
+    const draw=(anim,sp)=>{
+     const x=it.x+span.offsetLeft,y=it.y+span.offsetTop,w=span.offsetWidth,h=span.offsetHeight,rr=rng(seed+mi*7+3);let p,dur=.55;
+     if(mk.k==='u')p=mkPath(rLine(x-2,y+h-3,x+w+4,y+h-5,rr,2.5),mk.c,3.4);
+     else if(mk.k==='u2'){p=mkPath(rLine(x-2,y+h-5,x+w+4,y+h-7,rr,2.5)+' '+rLine(x+2,y+h+1,x+w+6,y+h-1,rr,2.5),mk.c,3);dur=.7}
+     else if(mk.k==='w')p=mkPath(rWave(x,y+h-2,w,rr),mk.c,3);
+     else if(mk.k==='c'){p=mkPath(rEllipse(x+w/2,y+h/2,w/2+14,h/2+7,rr),mk.c,3.2);dur=.65}
+     else if(mk.k==='b'){p=mkPath(rRect(x-6,y-1,w+12,h+2,rr),mk.c,3);dur=.75}
+     else if(mk.k==='h'){p=mkPath(rLine(x-4,y+h*.58,x+w+4,y+h*.55,rr,2),mk.c,h*.62,'hl');p.style.strokeOpacity=.32;p.style.strokeLinecap='butt';dur=.5}
+     else if(mk.k==='x'){p=mkPath(rLine(x-4,y+h*.55,x+w+6,y+h*.42,rr,3),mk.c,3.6);dur=.45}
+     stroke(p,anim,dur/sp)};
+    if(mk.cue!=null){const s2=Math.floor(mk.cue+1e-9);ev.push({seg:s2,at:mk.cue-s2,extra:0,run:draw})}
+    else ev.push({...at(wd+0.15+mi*0.45),run:draw});
+   });
+  }else if(it.k==='N'){
+   const el=document.createElement('div');el.className='sticky';el.style.left=it.x+'px';el.style.top=it.y+'px';el.innerHTML=it.txt;txtL.appendChild(el);
+   ev.push({...at(0),run:(anim)=>{el.style.transitionDuration=anim?'':'0s';el.classList.add('on')}});
+  }else if(it.k==='G'){
+   /* 개념 그림(검은 바탕 분필 그림). 화면 혼합(screen)으로 칠판 위에 얹고, 왼쪽부터 그려지듯 드러나요 */
+   const el=document.createElement('img');el.className='bimg';el.src=it.src;el.alt=it.alt||'';el.decoding='async';
+   el.style.left=it.x+'px';el.style.top=it.y+'px';el.style.width=it.w+'px';el.style.height=it.h+'px';txtL.appendChild(el);
+   ev.push({...at(0),run:(anim,sp)=>{const d=(it.dur||1.8)/sp;el.style.transitionDuration=anim?d+'s':'0s';el.classList.add('on');
+    if(anim)for(let i=0;i<=8;i++)timers.push(setTimeout(()=>movePen(it.x+it.w*(i/8),it.y+it.h*(i%2?.62:.38)),d*1000*i/8))}});
+  }else if(it.k==='I'){
+   const el=document.createElement('div');el.className='ico';el.style.left=it.x+'px';el.style.top=it.y+'px';el.style.fontSize=it.sz+'px';el.textContent=it.ch;txtL.appendChild(el);
+   ev.push({...at(0),run:(anim)=>{el.style.transitionDuration=anim?'':'0s';el.classList.add('on')}});
+  }else{
+   let d,w=(it.k==='R'?it.sw:it.w)||3.2,dur=it.dur||.7,fill=false;
+   if(it.k==='A'){d=rArrow(it.x1,it.y1,it.x2,it.y2,r,it.both);dur=it.dur||.6}
+   else if(it.k==='S'){d=rStar(it.x,it.y,it.r,r);w=3;fill=true;dur=.55}
+   else if(it.k==='X'){d=rLine(it.x-it.s,it.y-it.s,it.x+it.s,it.y+it.s,r,3)+' '+rLine(it.x+it.s,it.y-it.s,it.x-it.s,it.y+it.s,r,3);w=4.2;dur=.45}
+   else if(it.k==='O'){d=rEllipse(it.x,it.y,it.s,it.s,r);w=4;dur=.45}
+   else if(it.k==='L'){d=it.pts.slice(1).map((p,i)=>rLine(it.pts[i][0],it.pts[i][1],p[0],p[1],r,2)).join(' ');dur=it.dur||.5}
+   else if(it.k==='E'){d=rEllipse(it.cx,it.cy,it.rx,it.ry,r);fill=!!it.fill;dur=it.dur||.7}
+   else if(it.k==='R'){d=rRect(it.x,it.y,it.w,it.h,r);fill=!!it.fill;dur=it.dur||.9}
+   else if(it.k==='P'){d=it.d;dur=it.dur||1.2}
+   const c=it.k==='X'?'r':it.k==='O'?'g':it.c;
+   const p=mkPath(d,c,w,fill?'fillin':'');
+   if(fill){p.style.fill=COL[c]||c;p.style.fillOpacity=0}
+   p.style.visibility='hidden';
+   ev.push({...at(0),run:(anim,sp)=>{p.style.visibility='';stroke(p,anim,dur/sp);if(fill)timers.push(setTimeout(()=>p.style.fillOpacity=it.k==='S'?.35:.28,anim?dur/sp*1000:0))}});
+  }
+ });
+ // 밑줄 등은 글씨가 나온 뒤에만 그려요
+ ev.forEach(e=>e.done=false);
+ board={si,ev,max:-1};
+ $('tag').textContent=(si+1)+' / '+S.length+' · AI 판서 강의 · '+REVIEW_LABEL;
+}
+function evTime(e){const g=segs[firstOf(board.si)+e.seg];return e.at*g.d+e.extra}
+function schedEv(e,ms){const t=setTimeout(()=>{e.pend=null;e.run(true,speed)},ms);e.pend=t;timers.push(t)}
+function applyBoard(i,anim){
+ const g=segs[i];
+ if(!board||board.si!==g.si||board.max>g.li)buildBoard(g.si);
+ board.ev.forEach(e=>{
+  if(e.done)return;
+  if(e.seg<g.li||(!anim&&e.seg===g.li)){e.done=true;e.run(false,1)}
+ });
+ // 아직 숨은 마크(글씨보다 먼저 오는 것)를 막아요: 위에서 순서대로 실행
+ if(anim){board.ev.filter(e=>!e.done&&e.seg===g.li).forEach(e=>{e.done=true;schedEv(e,evTime(e)/speed*1000)})}
+ board.max=Math.max(board.max,g.li);
+}
+/* 마크는 위치를 재야 하니 빈 path만 숨겨 두고, 글씨가 숨겨져 있어도 레이아웃은 있어요 */
+
+/* ---------- 칠판 크기 ---------- */
+const fit=()=>{const w=$('bw').clientWidth;stage.style.transform='scale('+(w/1000)+')'};
+new ResizeObserver(fit).observe($('bw'));fit();
+
+/* ---------- 학습 기록(이 브라우저에 저장) ---------- */
+const KEY='kjg-ai-lecture:'+META.id+':v1';
+const store=(()=>{try{const k='__kjg';localStorage.setItem(k,'1');localStorage.removeItem(k);return localStorage}catch(e){return null}})();
+/* 사이트 전체 복습 기록: 강의마다 따로 저장한 기록을 'kjg-ai:srs:v1' 한 곳에도 모아 둬요.
+   사이트의 '오늘 복습' 화면이 여러 강의를 섞어 물을 때 이걸 써요. 양쪽에서 같은 개념을 풀었으면 마지막에 푼 쪽을 따라요.
+   일정 계산(sched)은 lib/srs.ts 와 같아야 해요. 한쪽을 고치면 다른 쪽도 고쳐 주세요. */
+const GKEY='kjg-ai:srs:v1';
+function gLoad(){try{const g=JSON.parse(store&&store.getItem(GKEY)||'null');if(g&&g.items){g.days=g.days||[];g.lectures=g.lectures||{};return g}}catch(e){}return {v:1,items:{},days:[],lectures:{}}}
+function gPull(){const g=gLoad(),p=META.id+':';let ch=false;
+ for(const k in g.items){if(k.indexOf(p)!==0)continue;const id=k.slice(p.length),it=g.items[k],l=DB.sr[id];
+  if(!l||(it.last||0)>(l.last||0)){DB.sr[id]={box:it.box,due:it.due,last:it.last};if((it.miss||0)>(DB.miss[id]||0))DB.miss[id]=it.miss;ch=true}}
+ g.days.forEach(d=>{if(!DB.days.includes(d)){DB.days.push(d);ch=true}});
+ if(ch){DB.days.sort();DB.days=DB.days.slice(-60)}return ch}
+function gPush(){const g=gLoad(),p=META.id+':';
+ for(const id in DB.sr){const s=DB.sr[id],k=p+id,o=g.items[k];if(!o||(s.last||0)>=(o.last||0))g.items[k]={box:s.box,due:s.due,last:s.last,miss:DB.miss[id]||0}}
+ g.days=[...new Set([...g.days,...DB.days])].sort().slice(-60);
+ g.lectures[META.id]={title:META.title,num:META.num,subject:META.subject,seen:DB.seen.length,total:S.length,idx:DB.idx,at:Date.now()};
+ try{store&&store.setItem(GKEY,JSON.stringify(g))}catch(e){}}
+let DB={idx:0,seen:[],ans:{},miss:{},cards:{},note:'',noteAt:0,days:[],speed:1,sr:{},cap:null,preDone:0,preG:{},pace:true};
+try{const raw=store&&store.getItem(KEY);if(raw)Object.assign(DB,JSON.parse(raw))}catch(e){}
+const save=()=>{try{store&&store.setItem(KEY,JSON.stringify(DB))}catch(e){}gPush()};
+gPull();
+const dayKey=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*60000);return z.toISOString().slice(0,10)};
+(()=>{const t=dayKey(new Date());if(!DB.days.includes(t)){DB.days.push(t);DB.days=DB.days.slice(-60);save()}})();
+function streak(){let n=0;const d=new Date();for(;;){if(DB.days.includes(dayKey(d))){n++;d.setDate(d.getDate()-1)}else break}return n}
+const QALL=[...CHK,...FIN];
+/* 간격 복습 일정(Leitner 상자 방식): 틀림 → 상자 0, 내일 다시 / 맞았지만 확신 없음 → 내일 다시 /
+   확신하고 맞힘 → 날을 달리해 맞힐 때마다 한 칸씩, 복습 간격 1·3·7·14·30일. 상자 2 이상이면 숙달. */
+const DAY=864e5,OFF=(()=>{const m=/[?&]day=(\d{1,3})/.exec(location.search);return m?+m[1]*DAY:0})(); // ?day=3 → 사흘 뒤 화면 시연
+const now=()=>Date.now()+OFF;
+const dnum=t=>Math.floor((t-new Date(t).getTimezoneOffset()*60000)/DAY);
+const dueAt=n=>{const d=new Date(now());d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return d.getTime()};
+const IV=[1,1,3,7,14,30];
+function sched(key,res){
+ const t=now(),s=DB.sr[key]||{box:-1,due:0,last:0},first=s.box<0,newDay=!first&&dnum(t)>dnum(s.last||0);
+ if(res==='wrong'){s.box=0;s.due=dueAt(1)}
+ else if(res==='unsure'){s.box=Math.max(0,s.box);s.due=dueAt(1)}
+ else{if(s.box<1)s.box=1;else if(newDay)s.box=Math.min(5,s.box+1);s.due=dueAt(IV[s.box])}
+ s.last=t;DB.sr[key]=s;save();
+}
+const cKey=i=>'k'+i;
+const box=k=>DB.sr[k]?DB.sr[k].box:-1;
+if(!Object.keys(DB.sr).length){ // 이전 버전 기록 옮기기
+ QALL.forEach(q=>{const a=DB.ans[q.id];if(a)DB.sr[q.id]=a.ok?{box:2,due:dueAt(3),last:a.at}:{box:0,due:dueAt(0),last:a.at}});
+ Object.keys(DB.cards).forEach(i=>{const v=DB.cards[i];if(v)DB.sr[cKey(i)]=v==='know'?{box:2,due:dueAt(3),last:now()}:{box:0,due:dueAt(0),last:now()}});save()}
+const weakQs=()=>QALL.filter(q=>DB.ans[q.id]&&box(q.id)<2);
+const hardCards=()=>CARDS.map((c,i)=>i).filter(i=>DB.cards[i]==='hard');
+const dueQs=()=>QALL.filter(q=>DB.sr[q.id]&&DB.sr[q.id].due<=now());
+const dueCards=()=>CARDS.map((c,i)=>i).filter(i=>DB.sr[cKey(i)]&&DB.sr[cKey(i)].due<=now());
+const mastered=()=>QALL.filter(q=>box(q.id)>=2).length;
+const whenTxt=t=>{const d=dnum(t)-dnum(now());return d<=0?'오늘':d===1?'내일':d+'일 뒤'};
+function record(q,ok,conf){DB.ans[q.id]={ok,conf,at:now()};if(!ok)DB.miss[q.id]=(DB.miss[q.id]||0)+1;sched(q.id,!ok?'wrong':conf==='sure'?'sure':'unsure');renderAll()}
+
+/* ---------- 재생 ---------- */
+let idx=0,playing=false,speed=DB.speed||1,voiceOn=true,koVoice=null,token=0,timer=null,segStart=0,asked=[],reviewQ=null;
+const synth='speechSynthesis' in window?window.speechSynthesis:null;
+const speeds=[0.8,1,1.25,1.5,1.75,2];
+if(!speeds.includes(speed))speed=1;
+const spLabel=v=>(v%1?String(v):v.toFixed(1))+'×';
+let AUD=null;const audio=new Audio();audio.preload='auto';
+function pickVoice(){if(!synth)return;const v=synth.getVoices().filter(x=>/^ko/i.test(x.lang));koVoice=v.find(x=>/google|yuna|heami|sunhi|injoon/i.test(x.name))||v[0]||null;renderVoice()}
+function voiceMode(){if(!voiceOn)return 'off';if(AUD)return 'ai';if(synth&&koVoice)return 'tts';return 'off'}
+function renderVoice(){const b=$('voice'),m=voiceMode();
+ b.textContent=m==='ai'?'🔊 AI 음성':m==='tts'?'🔊 브라우저 음성':'🔇 자막만';
+ $('vnote').innerHTML=AUD?'<b>음성:</b> '+(META.audio&&META.audio.voice?esc(META.audio.voice)+'. ':'')+'AI 음성(기본 제공 목소리)으로 미리 만들어 둔 파일을 재생해요. 판서는 문장마다 실제 음성 길이에 맞춰 그려져요. 선생님 목소리 복제는 동의서를 받은 뒤에만 해요.'
+ :'<b>음성:</b> 지금은 브라우저에 들어 있는 무료 음성으로 읽어요. 자연스러운 AI 음성 파일이 준비되면 같은 화면에서 그 음성으로 바뀌고, 판서도 음성 길이에 맞춰 그려져요.';renderCapBtn();$('vnote').insertAdjacentHTML('beforeend',' <button class="btn mini" id="paceBtn" style="margin-left:4px">장면 끝에서 멈춤: '+(DB.pace!==false?'켬':'끔')+'</button>');$('paceBtn').onclick=()=>{DB.pace=DB.pace===false;save();renderVoice()}}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
+/* AI 음성: META.audio 가 있으면 장면 파일 하나에 문장별 시작·끝 시각(초)으로 재생해요.
+   판서는 문장 길이(d)에 비례해 그려지므로, 실제 음성 길이로 d를 바꾸면 판서가 음성에 맞춰져요. */
+let SEGA=null; // 문장마다 {src,a,b}
+if(META.audio&&Array.isArray(META.audio.scenes)&&META.audio.scenes.length===S.length&&META.audio.scenes.every((sc,si)=>sc.t&&sc.t.length===S[si].s.length)){
+ SEGA=[];META.audio.scenes.forEach(sc=>sc.t.forEach(([a,b])=>SEGA.push({src:(META.audio.base||'')+sc.f,a,b})));
+ AUD=SEGA.map(x=>x.src);segs.forEach((g,i)=>{g.d=Math.max(0.5,SEGA[i].b-SEGA[i].a)+(i===lastOf(g.si)?0.25:0)});retime();
+ setTimeout(()=>{drawTrack();renderVoice()},0);
+}else fetch('audio/dev-principles/manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m&&Array.isArray(m.files)&&m.files.length===segs.length){AUD=m.files.map(f=>'audio/dev-principles/'+f.src);m.files.forEach((f,i)=>{if(f.d)segs[i].d=f.d+0.35});retime();drawTrack();renderVoice()}}).catch(()=>{}).finally(renderVoice);
+const preAud={};function preload(src){if(!src||preAud[src])return;const a=new Audio();a.preload='auto';a.src=src;preAud[src]=a}
+
+function capOn(){return voiceMode()==='off'?true:DB.cap===null?!AUD:DB.cap}
+function renderCapBtn(){const b=$('capBtn');if(!b)return;b.setAttribute('aria-pressed',String(capOn()));b.textContent=capOn()?'자막 켬':'자막 끔'}
+function drawCap(){const c=$('cap');c.classList.toggle('off',!capOn());c.textContent=capOn()?segs[idx].t:'자막을 껐어요. 판서와 목소리에 집중해 보세요.';renderCapBtn();document.querySelectorAll('.line').forEach(l=>l.classList.toggle('cur',+l.dataset.i===idx))}
+function tick(){const g=segs[idx];let el=g.st;if(playing)el+=Math.min(g.d,(Date.now()-segStart)/1000*speed);
+ $('bar').style.width=(el/TOTAL*100)+'%';$('time').textContent=fmt(el)+' / '+fmt(TOTAL)}
+setInterval(tick,250);
+let curDone=null;
+function stopAudio(){token++;curDone=null;clearTimeout(timer);clearTimers();if(synth)synth.cancel();try{audio.ontimeupdate=null;audio.pause()}catch(e){}}
+function playSeg(i){
+ stopAudio();const prevSi=segs[idx].si;idx=i;drawCap();segStart=Date.now();
+ if(DB.idx!==i){DB.idx=i;save()}
+ if(segs[i].si!==prevSi)renderChap();
+ applyBoard(i,playing);
+ if(!playing){tick();return}
+ const my=token,g=segs[i],mode=voiceMode();
+ const done=()=>{if(my!==token)return;clearTimeout(timer);advance()};curDone=done;
+ if(mode==='ai'){
+  if(SEGA){const x=SEGA[i],last=i===lastOf(g.si),same=audio.src===x.src;
+   if(!same)audio.src=x.src;
+   const seek=()=>{if(Math.abs(audio.currentTime-x.a)>0.6)audio.currentTime=x.a};
+   if(same&&audio.readyState>=1)seek();else audio.addEventListener('loadedmetadata',seek,{once:true});
+   audio.playbackRate=speed;audio.ontimeupdate=()=>{if(my!==token)return;if(!last&&audio.currentTime>=x.b-0.04){audio.ontimeupdate=null;done()}};
+   audio.onended=()=>{if(my!==token)return;timer=setTimeout(done,250/speed)};
+   audio.play().catch(()=>{timer=setTimeout(done,g.d*1000/speed)});
+   const nx=SEGA[firstOf(g.si+1)];if(nx)preload(nx.src);
+   timer=setTimeout(()=>{if(my===token&&audio.paused)done()},(g.d*1.6/speed+4)*1000);
+  }else{
+  audio.src=AUD[i];audio.playbackRate=speed;audio.onended=()=>{timer=setTimeout(done,250/speed)};
+  audio.play().catch(()=>{timer=setTimeout(done,g.d*1000/speed)});
+  timer=setTimeout(()=>{if(my===token&&audio.paused)done()},(g.d*1.6/speed+3)*1000);}
+ }else if(mode==='tts'){
+  setTimeout(()=>{if(my!==token)return;
+   const u=new SpeechSynthesisUtterance(g.t);u.lang='ko-KR';u.voice=koVoice;u.rate=Math.min(speed,2);u.onend=done;u.onerror=done;synth.speak(u);
+   const guard=()=>{if(my!==token)return;if(synth.speaking){timer=setTimeout(guard,1000)}else done()};
+   timer=setTimeout(guard,(g.d*2.2/speed+2)*1000)},60);
+ }else timer=setTimeout(done,g.d*1000/speed);
+}
+function markSeen(si){if(!DB.seen.includes(si)){DB.seen.push(si);save();renderAll()}}
+function advance(){
+ const g=segs[idx];
+ if(idx===lastOf(g.si)){
+  markSeen(g.si);
+  // 복습 모드: 그 장면만 다시 듣고 문제를 다시 풀어요
+  if(reviewQ&&reviewQ.si===g.si){const q=reviewQ;reviewQ=null;pause();showQ(q,'다시 풀기 · '+q.tag,ok=>{openTab('review');$('cap').textContent=!ok?'아직 헷갈리면 카드로 한 번 더 보고 다시 풀어 보세요.':box(q.id)>=2?'숙달했어요. 이 개념은 목록에서 빠졌어요.':'맞았어요. 하루 지나 확신하고 한 번 더 맞히면 숙달로 바뀌어요.'},'복습 목록으로');return}
+  const k=CHK.findIndex(m=>m.si===g.si&&!asked.includes(m.id));
+  if(k>=0){const q=CHK[k];asked.push(q.id);pause();
+   showQ(q,'확인 문제 '+(k+1)+' / '+CHK.length,ok=>{play();playSeg(idx+1)},'이어서 듣기',true);return}
+  // 학습자 주도 분절(Rey 외 2019): 확인 문제가 없는 장면도 끝에서 멈추고, 학습자가 눌러서 넘어가요
+  if(g.si<S.length-1&&DB.pace!==false){pause();sceneBreak(g.si);return}
+ }
+ if(idx+1>=segs.length){pause();finalQuiz(0,0);return}
+ playSeg(idx+1);
+}
+function play(){playing=true;$('play').textContent='❚❚';$('play').setAttribute('aria-label','일시정지')}
+function pause(){playing=false;stopAudio();$('play').textContent='▶';$('play').setAttribute('aria-label','재생')}
+
+function showQ(m,label,cont,btnText,skippable){
+ $('ov').hidden=false;
+ $('box').innerHTML='<span class="chip warn" style="align-self:flex-start">'+esc(label)+'</span><div class="q">'+esc(m.q)+'</div>'+m.o.map((o,i)=>'<button class="opt" data-i="'+i+'">'+(i+1)+'. '+esc(o)+'</button>').join('')+'<div id="qr">'+(skippable?'<button class="btn mini" id="qskip" style="margin-top:4px">건너뛰고 이어서 듣기</button>':'')+'</div>';
+ let picked=-1,done=false;
+ if(skippable)$('qskip').onclick=()=>{$('ov').hidden=true;play();playSeg(Math.min(segs.length-1,idx+1))};
+ const opts=$('box').querySelectorAll('.opt');
+ // 1단계: 답 고르기 → 2단계: 확신 정도 고르기 → 3단계: 정답과 해설, "왜" 질문
+ opts.forEach(b=>b.onclick=()=>{if(done)return;picked=+b.dataset.i;opts.forEach(x=>x.classList.toggle('pick',+x.dataset.i===picked));
+  $('qr').innerHTML='<div class="conf"><span>'+(picked+1)+'번을 골랐어요. 얼마나 확신해요?</span><div class="row"><button class="btn mini" data-cf="sure">확실해요</button><button class="btn mini" data-cf="half">반쯤</button><button class="btn mini" data-cf="guess">찍었어요</button></div></div>';
+  $('qr').querySelectorAll('[data-cf]').forEach(c=>c.onclick=()=>reveal(c.dataset.cf));
+  $('qr').querySelector('[data-cf]').focus();
+ });
+ function reveal(cf){done=true;const ok=picked===m.a,sure=cf==='sure';record(m,ok,cf);
+  opts.forEach(x=>{x.classList.remove('pick');const j=+x.dataset.i;if(j===m.a)x.classList.add('ok');else if(j===picked)x.classList.add('no')});
+  const pg=label.indexOf('확인 문제')===0&&DB.preG&&DB.preG[m.id]!=null?'강의 전에는 '+(DB.preG[m.id]+1)+'번이라고 추측했어요. ':'';
+  const lead=pg+(ok&&sure?'맞아요. ':ok?'맞아요. 다만 확신이 없었으니 내일 한 번 더 물어볼게요. ':sure?'정답은 '+(m.a+1)+'번이에요. 확신했는데 틀린 답은 해설을 읽고 나면 오히려 더 잘 고쳐져요. ':'정답은 '+(m.a+1)+'번이에요. ');
+  $('qr').innerHTML='<div class="exp">'+lead+esc(m.e)+(ok?'':'<br><b>오늘 복습 탭에 넣었어요. 내일 다시 물어볼게요.</b>')+'</div>'+
+   (m.wq?'<div class="why"><b>한 걸음 더 · 왜 그럴까요?</b><span>'+esc(m.wq)+'</span><button class="btn mini" id="wb" style="align-self:flex-start">생각해 봤어요, 예시 답 보기</button><span id="wa" hidden>'+esc(m.wa)+'</span></div>':'')+
+   '<button class="btn pri" id="qn" style="margin-top:8px">'+(btnText||'이어서 듣기')+'</button>';
+  if(m.wq)$('wb').onclick=()=>{$('wa').hidden=false;$('wb').remove();$('qn').focus()};
+  $('qn').onclick=()=>{$('ov').hidden=true;cont(ok)};$('qn').focus();
+ }
+ opts[0].focus();
+}
+function finalQuiz(k,score){if(k>=FIN.length){markSeen(S.length-1);if(META.summary)summaryStep(score);else endScreen(score);return}
+ showQ(FIN[k],'마무리 퀴즈 '+(k+1)+' / '+FIN.length,ok=>{finalQuiz(k+1,score+(ok?1:0))},k===FIN.length-1?'결과 보기':'다음 문제')}
+/* 강의 전 추측(사전질문, St. Hilaire 외 2023 메타분석): 정답은 바로 보여주지 않고, 해당 장면 확인 문제에서 알려줘요 */
+function preIds(){return (META.pre||[]).filter(id=>QALL.some(q=>q.id===id))}
+function needPre(){return idx===0&&!DB.preDone&&!DB.seen.length&&preIds().length>0}
+function preQuiz(k){const ids=preIds(),fin=()=>{DB.preDone=1;save();$('ov').hidden=true;play();playSeg(idx)};
+ if(k>=ids.length){fin();return}
+ const q=QALL.find(x=>x.id===ids[k]);$('ov').hidden=false;
+ $('box').innerHTML='<span class="chip" style="align-self:flex-start">강의 전에 추측해 보기 '+(k+1)+' / '+ids.length+'</span><p class="sub">아직 배우기 전이라 몰라도 괜찮아요. 먼저 추측해 두면 강의에서 그 답을 더 잘 기억해요. 정답은 강의 중 확인 문제에서 알려 드려요.</p><div class="q">'+esc(q.q)+'</div>'+q.o.map((o,i)=>'<button class="opt" data-i="'+i+'">'+(i+1)+'. '+esc(o)+'</button>').join('')+'<div class="row" style="margin-top:4px"><button class="btn mini" id="preSkip">건너뛰고 바로 듣기</button></div>';
+ $('box').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{DB.preG[q.id]=+b.dataset.i;save();preQuiz(k+1)});
+ $('preSkip').onclick=fin;$('box').querySelector('.opt').focus();
+}
+/* 장면 끝 멈춤 */
+function sceneBreak(si){$('ov').hidden=false;
+ $('box').innerHTML='<span class="chip" style="align-self:flex-start">'+(si+1)+'장면 끝 · '+esc(SHORT[si])+'</span><div class="exp">잠깐 멈췄어요. 방금 들은 내용을 머릿속으로 한 번 떠올려 보고, 준비되면 다음 장면으로 넘어가세요.</div><div class="row"><button class="btn pri" id="sbNext">다음 장면 듣기</button><button class="btn" id="sbAgain">이 장면 다시 듣기</button></div><button class="btn mini" id="sbOff" style="align-self:flex-start">앞으로는 멈추지 않고 이어서 듣기</button>';
+ $('sbNext').onclick=()=>{$('ov').hidden=true;play();playSeg(Math.min(segs.length-1,idx+1))};
+ $('sbAgain').onclick=()=>{$('ov').hidden=true;board=null;play();playSeg(firstOf(si))};
+ $('sbOff').onclick=()=>{DB.pace=false;save();renderVoice();$('sbNext').click()};
+ $('sbNext').focus();
+}
+/* 강의 끝 내 말로 요약하기(생성 학습, Fiorella & Mayer 2016) */
+function summaryStep(score){$('ov').hidden=false;
+ $('box').innerHTML='<span class="chip" style="align-self:flex-start">마지막 1분 · 내 말로 요약하기</span><p class="sub">화면을 보지 않고 오늘 내용을 한두 문장으로 써 보세요. 스스로 정리해 보면 더 오래 기억돼요. 쓴 요약은 노트에 저장돼요.</p><textarea class="nt" id="smTxt" style="min-height:110px" placeholder="예: 발달은 순서는 같지만 속도는…"></textarea><div class="row"><button class="btn pri" id="smGo">다 썼어요, 모범 요약과 비교</button><button class="btn mini" id="smSkip">건너뛰기</button></div>';
+ $('smSkip').onclick=()=>endScreen(score);
+ $('smGo').onclick=()=>{const t=$('smTxt').value.trim();
+  if(t){const d=new Date(),tag='[내 요약 · '+(d.getMonth()+1)+'/'+d.getDate()+'] ';noteEl.value=(noteEl.value?noteEl.value.replace(/\s*$/,'')+'\n\n':'')+tag+t;noteEl.oninput()}
+  $('box').innerHTML='<span class="chip" style="align-self:flex-start">모범 요약과 비교하기</span>'+(t?'<div class="exp"><b>내 요약</b><br>'+esc(t)+'</div>':'')+'<div class="exp"><b>모범 요약</b><br>'+esc(META.summary)+'</div><p class="sub">빠진 내용이 있으면 노트 탭에서 내 요약에 더해 두세요.</p><button class="btn pri" id="smEnd">결과 보기</button>';
+  $('smEnd').onclick=()=>endScreen(score);$('smEnd').focus()};
+ $('smTxt').focus();
+}
+function endScreen(score){
+ const w=weakQs().length;
+ $('ov').hidden=false;
+ $('box').innerHTML='<div style="font-size:34px;text-align:center">✓</div><div class="q" style="text-align:center">'+META.num+'강을 다 들었어요 · 마무리 퀴즈 '+score+' / '+FIN.length+'</div><div class="exp">'+(w?'숙달 전 개념 '+w+'개를 오늘 복습 탭에 모아 두었어요. 그 장면만 다시 듣고 풀 수 있고, 내일부터 간격을 두고 섞어서 다시 물어봐요.':'모두 확신하고 맞혔어요. 며칠 뒤 섞어서 다시 물어볼게요. 간격을 두고 다시 떠올릴 때 오래 기억돼요.')+'</div><div class="row" style="justify-content:center">'+(w?'<button class="btn pri" id="eRv">오늘 복습 탭</button>':'')+'<button class="btn'+(w?'':' pri')+'" id="eCards">카드 보기</button><button class="btn" id="eAgain">처음부터 다시</button></div>';
+ if(w)$('eRv').onclick=()=>{$('ov').hidden=true;openTab('review',true)};
+ $('eCards').onclick=()=>{$('ov').hidden=true;openTab('cards',true)};
+ $('eAgain').onclick=()=>{$('ov').hidden=true;asked=[];board=null;play();playSeg(0)};
+}
+
+/* ---------- 장면 카드(강의 중에 뒤집어 보기) ---------- */
+function flipHTML(i){const c=CARDS[i],st=DB.cards[i]||'';
+ return '<div class="fwrap"><button class="flip" data-c="'+i+'" aria-label="카드 뒤집기: '+esc(c[0])+'"><div class="in"><div class="face f"><small>질문 · 눌러서 뒤집기</small><span>'+esc(c[0])+'</span></div><div class="face b"><small>답</small><span>'+esc(c[1])+'</span></div></div></button>'+
+  '<div class="knows"><button class="kb k'+(st==='know'?' on':'')+'" data-k="know" data-c="'+i+'">알아요</button><button class="kb h'+(st==='hard'?' on':'')+'" data-k="hard" data-c="'+i+'">헷갈려요</button></div></div>'}
+function wireCards(root){
+ root.querySelectorAll('.flip').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+ root.querySelectorAll('.kb').forEach(b=>b.onclick=()=>{const i=+b.dataset.c,k=b.dataset.k;DB.cards[i]=DB.cards[i]===k?'':k;if(DB.cards[i])sched(cKey(i),DB.cards[i]==='know'?'sure':'wrong');save();
+  root.querySelectorAll('.kb[data-c="'+i+'"]').forEach(x=>x.classList.toggle('on',DB.cards[i]===x.dataset.k));renderAll(root);
+  const hb=$('tp-cards').querySelector('.filt button[data-f="hard"]');if(hb)hb.textContent='헷갈린 것 '+hardCards().length});
+}
+$('sceneCards').onclick=()=>{
+ if(!$('ov').hidden)return;
+ const si=segs[idx].si,list=SCENE_CARDS[si].length?SCENE_CARDS[si]:SCENE_CARDS[S.length-1],was=playing;
+ if(playing)pause();
+ $('ov').hidden=false;
+ $('box').style.width='min(760px,100%)';
+ $('box').innerHTML='<span class="chip" style="align-self:flex-start">이 장면 카드 · '+esc(SHORT[si])+'</span><p class="sub">눌러서 뒤집고, 헷갈리면 표시해 두세요. 오늘 복습에 들어가 간격을 두고 다시 물어봐요.</p><div class="ovcards">'+list.map(flipHTML).join('')+'</div><button class="btn pri" id="ovClose" style="margin-top:6px">'+(was?'이어서 듣기':'닫기')+'</button>';
+ wireCards($('box'));
+ $('ovClose').onclick=()=>{$('ov').hidden=true;$('box').style.width='';renderCards();if(was){play();playSeg(idx)}};
+ $('box').querySelector('.flip').focus();
+};
+
+/* ---------- 탭 ---------- */
+function openTab(t,scroll){document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));
+ ['cards','review','note','script'].forEach(k=>$('tp-'+k).hidden=k!==t);
+ if(scroll)$('tp-'+t).scrollIntoView({behavior:'smooth',block:'start'})}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>openTab(b.dataset.t));
+
+let cardFilter='all';
+function renderCards(){
+ const list=CARDS.map((c,i)=>i).filter(i=>cardFilter==='all'||(cardFilter==='hard'?DB.cards[i]==='hard':DB.cards[i]!=='know'));
+ const f=(k,l)=>'<button data-f="'+k+'" aria-pressed="'+(cardFilter===k)+'">'+l+'</button>';
+ $('tp-cards').innerHTML='<div class="panel"><div class="row" style="justify-content:space-between"><h3>이 강의 카드 '+CARDS.length+'장</h3><div class="filt">'+f('all','전체')+f('todo','아직 못 외운 것')+f('hard','헷갈린 것 '+hardCards().length)+'</div></div>'+
+  (list.length?'<div class="cardgrid">'+list.map(flipHTML).join('')+'</div>':'<div class="empty">'+(cardFilter==='hard'?'헷갈린다고 표시한 카드가 없어요.':'모두 외웠다고 표시했어요. 잘했어요.')+'</div>')+'</div>';
+ $('tp-cards').querySelectorAll('.filt button').forEach(b=>b.onclick=()=>{cardFilter=b.dataset.f;renderCards()});
+ wireCards($('tp-cards'));
+}
+function renderReview(){
+ const qs=weakQs(),hc=hardCards(),dq=dueQs(),dc=dueCards(),nd=dq.length+dc.length;
+ let h='<div class="panel"><h3>오늘 복습</h3>';
+ if(nd)h+='<div class="rv today"><b>오늘 복습할 것 '+nd+'개</b><span class="meta">문제 '+dq.length+'개 · 카드 '+dc.length+'장 · 여러 장면을 섞어서 물어봐요</span><div class="row"><button class="btn pri mini" id="sess">섞어서 복습 시작</button></div></div>';
+ else{const fut=Object.values(DB.sr).map(x=>x.due).filter(t=>t>now()).sort((a,b)=>a-b)[0];
+  h+='<div class="empty">'+(fut?'오늘 복습할 것은 다 했어요.<br>다음 복습은 '+whenTxt(fut)+'이에요.':'아직 복습할 것이 없어요.<br>확인 문제를 풀면 틀리거나 확신이 없던 것을 하루 뒤, 사흘 뒤처럼 간격을 두고 다시 물어봐요.')+'</div>'}
+ if(qs.length){h+='<h3 style="margin-top:6px">숙달 전 개념 '+qs.length+'개</h3>';
+  qs.forEach(q=>{const sr=DB.sr[q.id]||{},a=DB.ans[q.id]||{};
+   h+='<div class="rv"><b>'+esc(q.tag)+'</b><span class="meta">'+(q.si+1)+'장면 · '+esc(SHORT[q.si])+' · '+(DB.miss[q.id]?DB.miss[q.id]+'번 틀렸어요':'확신 없이 맞혔어요')+' · '+(box(q.id)===1?'하루 뒤 한 번 더 맞히면 숙달':'확신하고 날을 달리해 두 번 맞히면 숙달')+' · 다음 복습 '+whenTxt(sr.due||now())+'</span><div class="row"><button class="btn pri mini" data-rs="'+q.id+'">이 장면만 다시 듣고 풀기</button><button class="btn mini" data-rq="'+q.id+'">문제만 다시 풀기</button>'+(q.cards.length?'<button class="btn mini" data-rc="'+q.id+'">관련 카드</button>':'')+'</div></div>'})}
+ if(hc.length)h+='<div class="rv"><b>헷갈린 카드 '+hc.length+'장</b><span class="meta">'+hc.map(i=>esc(CARDS[i][0])).join(' · ')+'</span><div class="row"><button class="btn mini" id="rvCards">헷갈린 카드만 넘겨 보기</button></div></div>';
+ h+='<p class="sub" style="margin:2px 0 0">바로 다시 읽는 것보다, 간격을 두고 여러 개념을 섞어 다시 떠올릴 때 오래 기억돼요. 그래서 복습 날짜를 정해 섞어서 물어봐요.</p>';
+ $('tp-review').innerHTML=h+'</div>';
+ const byId=id=>QALL.find(q=>q.id===id);
+ if($('sess'))$('sess').onclick=startSession;
+ $('tp-review').querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{const q=byId(b.dataset.rs);reviewQ=q;$('ov').hidden=true;play();playSeg(firstOf(q.si));$('player').scrollIntoView({behavior:'smooth',block:'start'})});
+ $('tp-review').querySelectorAll('[data-rq]').forEach(b=>b.onclick=()=>{const q=byId(b.dataset.rq);if(playing)pause();showQ(q,'다시 풀기 · '+q.tag,()=>{},'닫기');$('player').scrollIntoView({behavior:'smooth',block:'start'})});
+ $('tp-review').querySelectorAll('[data-rc]').forEach(b=>b.onclick=()=>{const q=byId(b.dataset.rc);if(playing)pause();$('ov').hidden=false;$('box').style.width='min(760px,100%)';
+  $('box').innerHTML='<span class="chip" style="align-self:flex-start">'+esc(q.tag)+'</span><div class="ovcards">'+q.cards.map(flipHTML).join('')+'</div><button class="btn pri" id="ovClose">닫기</button>';wireCards($('box'));
+  $('ovClose').onclick=()=>{$('ov').hidden=true;$('box').style.width='';renderAll()};$('player').scrollIntoView({behavior:'smooth',block:'start'})});
+ if($('rvCards'))$('rvCards').onclick=()=>{cardFilter='hard';renderCards();openTab('cards')};
+}
+/* ---------- 섞어 복습: 오늘 날짜가 된 문제와 카드를 장면이 겹치지 않게 번갈아 ---------- */
+const cardSi=i=>{const k=SCENE_CARDS.findIndex((a,si)=>si<S.length-1&&a.includes(i));return k<0?0:k};
+function interleave(items){const g={};items.forEach(it=>{(g[it.si]=g[it.si]||[]).push(it)});
+ Object.values(g).forEach(a=>a.sort(()=>Math.random()-.5));const ks=Object.keys(g).sort(()=>Math.random()-.5),out=[];
+ while(out.length<items.length)ks.forEach(k=>{if(g[k].length)out.push(g[k].shift())});return out}
+function startSession(){
+ const items=[...dueQs().map(q=>({t:'q',q,si:q.si})),...dueCards().map(i=>({t:'c',i,si:cardSi(i)}))];if(!items.length)return;
+ if(playing)pause();reviewQ=null;runSession(interleave(items).slice(0,12),0,{ok:0,nq:0});$('player').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function runSession(list,k,st){
+ if(k>=list.length){sessionEnd(st);return}
+ const it=list[k],lab='섞어 복습 '+(k+1)+' / '+list.length,last=k===list.length-1;
+ if(it.t==='q'){st.nq++;showQ(it.q,lab,ok=>{if(ok)st.ok++;runSession(list,k+1,st)},last?'결과 보기':'다음')}
+ else cardStep(it.i,lab,()=>runSession(list,k+1,st));
+}
+function cardStep(i,lab,next){
+ const c=CARDS[i];$('ov').hidden=false;
+ $('box').innerHTML='<span class="chip warn" style="align-self:flex-start">'+esc(lab)+' · 카드</span><div class="q">'+esc(c[0])+'</div><div class="exp">답을 먼저 머릿속으로 떠올린 다음 열어 보세요.</div><div id="cr" class="row"><button class="btn pri" id="cOpen">떠올려 봤어요, 답 보기</button></div>';
+ $('cOpen').onclick=()=>{$('cr').outerHTML='<div class="exp" style="color:var(--ink)">'+esc(c[1])+'</div><div class="row"><button class="btn" id="cK">맞게 떠올렸어요</button><button class="btn" id="cH">헷갈렸어요</button></div>';
+  $('cK').onclick=()=>{DB.cards[i]='know';sched(cKey(i),'sure');renderAll();next()};
+  $('cH').onclick=()=>{DB.cards[i]='hard';sched(cKey(i),'wrong');renderAll();next()};$('cK').focus()};
+ $('cOpen').focus();
+}
+function sessionEnd(st){
+ const tm=dueAt(1),nx=Object.values(DB.sr).filter(x=>x.due>now()&&x.due<=tm).length;
+ $('ov').hidden=false;
+ $('box').innerHTML='<div style="font-size:34px;text-align:center">✓</div><div class="q" style="text-align:center">오늘 복습을 마쳤어요</div><div class="exp">'+(st.nq?'문제 '+st.ok+' / '+st.nq+' 맞혔어요. ':'')+'숙달한 개념은 '+mastered()+' / '+QALL.length+'개예요. '+(nx?'내일 다시 볼 것이 '+nx+'개 있어요.':'내일은 복습할 것이 없어요.')+'</div><button class="btn pri" id="sClose" style="align-self:center">닫기</button>';
+ $('sClose').onclick=()=>{$('ov').hidden=true;renderAll()};$('sClose').focus();
+}
+function renderStats(){
+ const seen=DB.seen.length,tot=S.length,nd=dueQs().length+dueCards().length,sk=streak();
+ $('stats').innerHTML=
+  '<div class="stat"><small>진도</small><strong>'+seen+' / '+tot+' 장면</strong><div class="mbar"><span style="width:'+(seen/tot*100)+'%"></span></div></div>'+
+  '<div class="stat"><small>숙달한 개념</small><strong>'+mastered()+' / '+QALL.length+'</strong><div class="mbar"><span style="width:'+(mastered()/QALL.length*100)+'%"></span></div></div>'+
+  '<div class="stat"><small>오늘 복습</small><strong>'+(nd?nd+'개 남음':'다 했어요')+'</strong></div>'+
+  '<div class="stat"><small>연속 학습</small><strong>'+sk+'일째 🔥</strong></div>';
+ $('rvCnt').textContent=nd?String(nd):'';
+}
+function renderChap(){
+ const cur=segs[idx].si,weakSi=new Set(weakQs().map(q=>q.si));
+ $('chap').innerHTML=S.map((sl,si)=>'<button class="cp'+(DB.seen.includes(si)?' done':'')+(si===cur?' cur':'')+(weakSi.has(si)?' weak':'')+'" data-s="'+si+'" title="'+esc(sl.t)+'"'+(si===cur?' aria-current="step"':'')+'><i>'+(weakSi.has(si)?'!':DB.seen.includes(si)?'✓':si+1)+'</i>'+esc(SHORT[si])+'</button>').join('');
+ $('chap').querySelectorAll('.cp').forEach(b=>b.onclick=()=>{if(!$('ov').hidden)return;reviewQ=null;playSeg(firstOf(+b.dataset.s))});
+ const c=$('chap').querySelector('.cur');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function renderAll(skipCards){renderStats();renderChap();renderReview();if(!skipCards)renderCards()}
+
+/* ---------- 노트 ---------- */
+const noteEl=$('note');noteEl.value=DB.note||'';
+const showSaved=()=>{$('noteSaved').textContent=DB.noteAt?'저장됨 · '+new Date(DB.noteAt).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}):(store?'쓰는 대로 이 브라우저에 저장돼요.':'이 브라우저에서는 저장이 막혀 있어 창을 닫으면 사라져요.')};
+let noteT=null;noteEl.oninput=()=>{clearTimeout(noteT);noteT=setTimeout(()=>{DB.note=noteEl.value;DB.noteAt=Date.now();save();showSaved()},400)};
+$('noteMark').onclick=()=>{const g=segs[idx],tag='['+(g.si+1)+'장면 '+SHORT[g.si]+' · '+fmt(g.st)+'] ',p=noteEl.selectionStart??noteEl.value.length;
+ const pre=noteEl.value.slice(0,p),add=(pre&&!pre.endsWith('\n')?'\n':'')+tag;noteEl.value=pre+add+noteEl.value.slice(p);noteEl.focus();noteEl.selectionStart=noteEl.selectionEnd=(pre+add).length;noteEl.oninput()};
+$('noteDl').onclick=()=>{const b=new Blob([META.noteName+'\n\n'+noteEl.value],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=META.noteFile||(META.id+'-노트.txt');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+showSaved();
+
+/* ---------- 조작 ---------- */
+$('play').onclick=()=>{if(!$('ov').hidden)return;if(playing){pause()}else if(needPre()){preQuiz(0)}else{play();playSeg(idx)}};
+$('prev').onclick=()=>{if($('ov').hidden)playSeg(Math.max(0,idx-1))};
+$('next').onclick=()=>{if(!$('ov').hidden)return;if(idx+1>=segs.length){pause();finalQuiz(0,0)}else playSeg(idx+1)}; // 마지막 문장에서 '다음'은 같은 문장을 다시 틀지 않고 마무리 퀴즈로
+$('speed').textContent=spLabel(speed);
+$('speed').onclick=()=>{const old=speed;speed=speeds[(speeds.indexOf(speed)+1)%speeds.length];DB.speed=speed;save();$('speed').textContent=spLabel(speed);if(playing)retimeSpeed(old)};
+/* 재생 중 속도 바꾸기: 지금 위치와 판서를 그대로 두고 남은 시간만 새 속도로 다시 잡아요 */
+function retimeSpeed(old){const g=segs[idx],mode=voiceMode();
+ if(mode==='tts'||!curDone){playSeg(idx);return} // 브라우저 음성은 말하는 도중 속도를 못 바꿔서 그 문장만 다시 읽어요
+ let el;
+ if(mode==='ai'){audio.playbackRate=speed;el=SEGA?audio.currentTime-SEGA[idx].a:audio.currentTime}
+ else el=(Date.now()-segStart)/1000*old;
+ el=Math.max(0,Math.min(g.d,el));
+ segStart=Date.now()-el/speed*1000;
+ if(board)board.ev.forEach(e=>{if(e.pend){clearTimeout(e.pend);schedEv(e,Math.max(0,evTime(e)-el)/speed*1000)}});
+ const done=curDone,my=token;clearTimeout(timer);
+ if(mode==='ai')timer=setTimeout(()=>{if(my===token&&audio.paused)done()},((g.d-el)*1.6/speed+4)*1000);
+ else timer=setTimeout(done,(g.d-el)*1000/speed);
+}
+$('capBtn').onclick=()=>{DB.cap=!capOn();save();drawCap()};
+$('voice').onclick=()=>{if(!AUD&&(!synth||!koVoice)){$('cap').textContent='이 브라우저에는 한국어 음성이 없어 자막으로만 재생해요. 크롬이나 사파리, 휴대폰 기본 브라우저에서는 대부분 음성이 나와요.';return}voiceOn=!voiceOn;renderVoice();if(playing)playSeg(idx)};
+$('track').onclick=e=>{if(!$('ov').hidden)return;const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*TOTAL;let k=0;segs.forEach((g,i)=>{if(g.st<=x)k=i});playSeg(k)};
+function drawTrack(){$('track').querySelectorAll('i').forEach(n=>n.remove());$('track').insertAdjacentHTML('beforeend',CHK.map(m=>{const l=lastOf(m.si);return '<i style="left:'+(segs[l].st+segs[l].d)/TOTAL*100+'%" title="확인 문제"></i>'}).join(''));renderScript()}
+function renderScript(){
+ $('scriptPanel').innerHTML='<h3>대본 <span class="chip warn" style="font-size:12px;margin-left:6px">초안 · 기본서 반영 전</span></h3>'+S.map((sl,si)=>'<div class="sh">'+(si+1)+'. '+esc(sl.t)+'</div>'+segs.map((g,i)=>g.si===si?'<button class="line" data-i="'+i+'">'+fmt(g.st)+'  '+esc(g.t)+'</button>':'').join('')).join('');
+ $('scriptPanel').querySelectorAll('.line').forEach(l=>l.onclick=()=>{if(!$('ov').hidden)return;playSeg(+l.dataset.i);$('player').scrollIntoView({behavior:'smooth',block:'nearest'})});
+}
+drawTrack();
+
+document.addEventListener('keydown',e=>{const tg=e.target.tagName;if(tg==='TEXTAREA'||tg==='INPUT')return;if(tg==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;if(!$('ov').hidden)return;
+ if(e.key===' '){e.preventDefault();$('play').click()}else if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click()});
+window.addEventListener('pagehide',()=>{if(synth)synth.cancel();audio.pause()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&gPull()){save();renderAll()}});
+const post=()=>{try{parent.postMessage({type:'lecture-height',h:Math.ceil(document.body.getBoundingClientRect().height)},'*')}catch(e){}};
+new ResizeObserver(post).observe(document.body);
+
+/* ---------- 시작: 지난번 멈춘 곳부터 ---------- */
+if(DB.idx>0&&DB.idx<segs.length)idx=DB.idx;
+// ?board=3 → 3장면 판서를 끝까지 그린 모습(제작할 때 글자 위치 확인용, 기록은 안 바뀜)
+const PV=(()=>{const m=/[?&]board=(\d{1,2})/.exec(location.search);return m?Math.min(S.length,Math.max(1,+m[1]))-1:-1})();
+if(PV>=0)idx=lastOf(PV);
+renderAll();
+// 글꼴이 다 오면 장면을 그려요(밑줄 위치가 글꼴에 따라 달라져서)
+const start=()=>{board=null;applyBoard(idx,false);drawCap();tick();
+ if(idx>0&&PV<0){$('cap').innerHTML='';const w=document.createElement('div');w.className='resume';w.innerHTML='<span>지난번 '+(segs[idx].si+1)+'장면 '+esc(SHORT[segs[idx].si])+'('+fmt(segs[idx].st)+')에서 멈췄어요.</span><button class="btn mini" id="resGo" style="background:var(--brand);border-color:var(--brand);color:#fff">이어서 듣기</button><button class="btn mini" id="resTop">처음부터</button>';$('cap').appendChild(w);
+  $('resGo').onclick=()=>{play();playSeg(idx)};$('resTop').onclick=()=>{asked=[];playSeg(0)}}};
+start();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!playing)start()});
+
+}</script></body></html>
