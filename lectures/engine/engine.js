@@ -13,7 +13,7 @@ const NS='http://www.w3.org/2000/svg';
    사례 적용 문제 추가(사례 기반 학습 g=0.68). 데이터에서 tier:50 이 붙은 문제·판서는 이 화면에서만 보여요. */
 const TIER=(()=>{const m=/[?&]tier=(\d{2,3})/.exec(location.search);if(m)return +m[1]>=50?+m[1]:10;return META.tier>=50?META.tier:10})();
 {const keep=q=>!q.tier||q.tier<=TIER;const f=FIN.filter(keep);FIN.length=0;FIN.push(...f);S.forEach(sc=>{if(sc.B)sc.B=sc.B.filter(keep)})}
-if(TIER>=50){document.body.classList.add('t50');const bd=document.querySelector('.badges');if(bd)bd.insertAdjacentHTML('beforeend','<span class="chip tier">제작 수준 '+TIER+(META.tier>=50?' · 손 판서 + 개념 그림 + 사례 문제':' 미리보기 · 손 판서 + 사례 문제')+'</span>')}
+if(TIER>=50){document.body.classList.add('t50');const bd=document.querySelector('.badges');if(bd)bd.insertAdjacentHTML('beforeend','<span class="chip tier">제작 수준 '+TIER+(TIER>=100?' · 손 판서 + 개념 그림 + 사례 영상 + 장면 전환 + 사례 문제':META.tier>=50?' · 손 판서 + 개념 그림 + 사례 문제':' 미리보기 · 손 판서 + 사례 문제')+'</span>')}
 
 /* ---------- 문장 시간표 ---------- */
 const segs=[];
@@ -62,6 +62,8 @@ function parseMarks(txt){const marks=[];let n=0;
  return {html,marks}}
 
 function buildBoard(si){
+ /* 제작 수준 100: 장면이 바뀔 때 칠판을 지우개로 닦는 전환 */
+ if(TIER>=100&&board&&board.si!==si){stage.classList.remove('sx');void stage.offsetWidth;stage.classList.add('sx')}
  txtL.innerHTML='';inkG.innerHTML='';
  const ev=[];let seed=si*1000+7;
  S[si].B.forEach((it,ii)=>{
@@ -98,6 +100,16 @@ function buildBoard(si){
    el.style.left=it.x+'px';el.style.top=it.y+'px';el.style.width=it.w+'px';el.style.height=it.h+'px';txtL.appendChild(el);
    ev.push({...at(0),run:(anim,sp)=>{const d=(it.dur||1.8)/sp;el.style.transitionDuration=anim?d+'s':'0s';el.classList.add('on');
     if(anim)for(let i=0;i<=8;i++)timers.push(setTimeout(()=>movePen(it.x+it.w*(i/8),it.y+it.h*(i%2?.62:.38)),d*1000*i/8))}});
+  }else if(it.k==='V'){
+   /* 사례 영상(제작 수준 100). 소리 없이 재생하고, 설명 목소리는 그대로 이어져요. 다시 보기 버튼이 있어요 */
+   const el=document.createElement('div');el.className='bvid';
+   el.style.left=it.x+'px';el.style.top=it.y+'px';el.style.width=it.w+'px';el.style.height=it.h+'px';
+   el.innerHTML='<video muted playsinline preload="auto"></video><span class="vl"></span><button class="vr" type="button" aria-label="영상 다시 보기">↻ 다시 보기</button>';
+   const v=el.querySelector('video');v.src=it.src;v.setAttribute('aria-label',it.alt||'사례 영상');el.querySelector('.vl').textContent=it.label||'사례 영상';
+   const go=(sp)=>{try{v.currentTime=0;v.playbackRate=Math.min(2,Math.max(.5,sp||1));const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}};
+   el.querySelector('.vr').onclick=(e)=>{e.stopPropagation();go(speed)};
+   txtL.appendChild(el);
+   ev.push({...at(0),run:(anim,sp)=>{el.style.transitionDuration=anim?'':'0s';el.classList.add('on');if(anim)go(sp);else{try{v.pause()}catch(e){}}}});
   }else if(it.k==='I'){
    const el=document.createElement('div');el.className='ico';el.style.left=it.x+'px';el.style.top=it.y+'px';el.style.fontSize=it.sz+'px';el.textContent=it.ch;txtL.appendChild(el);
    ev.push({...at(0),run:(anim)=>{el.style.transitionDuration=anim?'':'0s';el.classList.add('on')}});
@@ -273,7 +285,7 @@ function advance(){
  playSeg(idx+1);
 }
 function play(){playing=true;$('play').textContent='❚❚';$('play').setAttribute('aria-label','일시정지')}
-function pause(){playing=false;stopAudio();$('play').textContent='▶';$('play').setAttribute('aria-label','재생')}
+function pause(){playing=false;stopAudio();txtL.querySelectorAll('.bvid video').forEach(v=>{try{v.pause()}catch(e){}});$('play').textContent='▶';$('play').setAttribute('aria-label','재생')}
 
 function showQ(m,label,cont,btnText,skippable){
  $('ov').hidden=false;

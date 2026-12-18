@@ -48,6 +48,17 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;margin:2px 0 0;font-weight:
 .ico.on{transform:scale(1);opacity:1}
 .bimg{position:absolute;z-index:1;object-fit:contain;mix-blend-mode:screen;opacity:0;clip-path:inset(0 100% 0 0);transition-property:clip-path,opacity;transition-timing-function:linear;pointer-events:none}
 .bimg.on{opacity:.95;clip-path:inset(0 0 0 0)}
+.bvid{position:absolute;z-index:2;opacity:0;transform:scale(.96);transition:opacity .5s,transform .5s;border:3px solid rgba(240,230,200,.75);border-radius:10px;overflow:hidden;background:#000;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.bvid.on{opacity:1;transform:none}
+.bvid video{width:100%;height:100%;object-fit:cover;display:block}
+.bvid .vl{position:absolute;left:8px;top:8px;background:rgba(20,30,28,.78);color:#f3e9c6;font-size:17px;padding:3px 9px;border-radius:6px}
+.bvid .vr{position:absolute;right:8px;bottom:8px;background:rgba(20,30,28,.82);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;font-size:17px;padding:5px 10px;cursor:pointer}
+.bvid .vr:hover,.bvid .vr:focus-visible{background:#2f5d52}
+.stage.sx #txt,.stage.sx svg{animation:sceneIn .75s ease-out}
+.stage.sx::before{content:'';position:absolute;top:0;bottom:0;left:-30%;width:30%;z-index:6;pointer-events:none;
+ background:linear-gradient(90deg,transparent,rgba(230,236,228,.16) 40%,rgba(230,236,228,.22) 50%,rgba(230,236,228,.16) 60%,transparent);animation:wipe .75s ease-in-out forwards}
+@keyframes sceneIn{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
+@keyframes wipe{from{left:-30%}to{left:100%}}
 .ink{position:absolute;inset:0;width:1000px;height:620px;z-index:2;pointer-events:none;overflow:visible}
 .ink path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .ink .fillin{transition:fill-opacity .5s}
@@ -94,7 +105,7 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;margin:2px 0 0;font-weight:
 .note{font-size:13.5px;color:var(--ink2);background:var(--soft);border-radius:12px;padding:11px 14px;line-height:1.6}
 .note b{color:var(--ink)}
 @media (max-width:640px){.time{min-width:0}.ctrl button{padding:8px 7px}}
-@media (prefers-reduced-motion:reduce){.bt,.sticky,.ico,.bimg{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.bt,.sticky,.ico,.bimg,.bvid{transition:none!important}.stage.sx #txt,.stage.sx svg,.stage.sx::before{animation:none!important}}
 
 /* ---- 학습 화면(2차) ---- */
 .top{display:flex;flex-direction:column;gap:8px}
@@ -247,6 +258,8 @@ const N=(x,y,txt,cue,o={})=>({k:'N',x,y,txt,cue,...o});
 const I=(x,y,ch,cue,sz=40)=>({k:'I',x,y,ch,cue,sz});
 /* 개념 그림: G(x,y,너비,높이,그림 주소,cue,{alt:'설명'}). 검은 바탕 분필 그림을 쓰면 칠판에 자연스럽게 얹혀요 */
 const G=(x,y,w,h,src,cue,o={})=>({k:'G',x,y,w,h,src,cue,...o});
+/* 사례 영상(제작 수준 100): V(x,y,너비,높이,영상 주소,cue,{alt:'설명',label:'사례 영상 · 개념'}). 소리 없이 재생되고 다시 보기 버튼이 있어요 */
+const V=(x,y,w,h,src,cue,o={})=>({k:'V',x,y,w,h,src,cue,...o});
 
 /* 강의 03 · 발달의 주요 쟁점: 유전·환경, 연속·불연속, 능동·수동, 결정적 시기
    제작 수준 50 시범 강의예요(판서하는 손, 개념 그림, 상담 사례 문제가 기본으로 켜져요).
@@ -496,7 +509,7 @@ const NS='http://www.w3.org/2000/svg';
    사례 적용 문제 추가(사례 기반 학습 g=0.68). 데이터에서 tier:50 이 붙은 문제·판서는 이 화면에서만 보여요. */
 const TIER=(()=>{const m=/[?&]tier=(\d{2,3})/.exec(location.search);if(m)return +m[1]>=50?+m[1]:10;return META.tier>=50?META.tier:10})();
 {const keep=q=>!q.tier||q.tier<=TIER;const f=FIN.filter(keep);FIN.length=0;FIN.push(...f);S.forEach(sc=>{if(sc.B)sc.B=sc.B.filter(keep)})}
-if(TIER>=50){document.body.classList.add('t50');const bd=document.querySelector('.badges');if(bd)bd.insertAdjacentHTML('beforeend','<span class="chip tier">제작 수준 '+TIER+(META.tier>=50?' · 손 판서 + 개념 그림 + 사례 문제':' 미리보기 · 손 판서 + 사례 문제')+'</span>')}
+if(TIER>=50){document.body.classList.add('t50');const bd=document.querySelector('.badges');if(bd)bd.insertAdjacentHTML('beforeend','<span class="chip tier">제작 수준 '+TIER+(TIER>=100?' · 손 판서 + 개념 그림 + 사례 영상 + 장면 전환 + 사례 문제':META.tier>=50?' · 손 판서 + 개념 그림 + 사례 문제':' 미리보기 · 손 판서 + 사례 문제')+'</span>')}
 
 /* ---------- 문장 시간표 ---------- */
 const segs=[];
@@ -545,6 +558,8 @@ function parseMarks(txt){const marks=[];let n=0;
  return {html,marks}}
 
 function buildBoard(si){
+ /* 제작 수준 100: 장면이 바뀔 때 칠판을 지우개로 닦는 전환 */
+ if(TIER>=100&&board&&board.si!==si){stage.classList.remove('sx');void stage.offsetWidth;stage.classList.add('sx')}
  txtL.innerHTML='';inkG.innerHTML='';
  const ev=[];let seed=si*1000+7;
  S[si].B.forEach((it,ii)=>{
@@ -581,6 +596,16 @@ function buildBoard(si){
    el.style.left=it.x+'px';el.style.top=it.y+'px';el.style.width=it.w+'px';el.style.height=it.h+'px';txtL.appendChild(el);
    ev.push({...at(0),run:(anim,sp)=>{const d=(it.dur||1.8)/sp;el.style.transitionDuration=anim?d+'s':'0s';el.classList.add('on');
     if(anim)for(let i=0;i<=8;i++)timers.push(setTimeout(()=>movePen(it.x+it.w*(i/8),it.y+it.h*(i%2?.62:.38)),d*1000*i/8))}});
+  }else if(it.k==='V'){
+   /* 사례 영상(제작 수준 100). 소리 없이 재생하고, 설명 목소리는 그대로 이어져요. 다시 보기 버튼이 있어요 */
+   const el=document.createElement('div');el.className='bvid';
+   el.style.left=it.x+'px';el.style.top=it.y+'px';el.style.width=it.w+'px';el.style.height=it.h+'px';
+   el.innerHTML='<video muted playsinline preload="auto"></video><span class="vl"></span><button class="vr" type="button" aria-label="영상 다시 보기">↻ 다시 보기</button>';
+   const v=el.querySelector('video');v.src=it.src;v.setAttribute('aria-label',it.alt||'사례 영상');el.querySelector('.vl').textContent=it.label||'사례 영상';
+   const go=(sp)=>{try{v.currentTime=0;v.playbackRate=Math.min(2,Math.max(.5,sp||1));const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}};
+   el.querySelector('.vr').onclick=(e)=>{e.stopPropagation();go(speed)};
+   txtL.appendChild(el);
+   ev.push({...at(0),run:(anim,sp)=>{el.style.transitionDuration=anim?'':'0s';el.classList.add('on');if(anim)go(sp);else{try{v.pause()}catch(e){}}}});
   }else if(it.k==='I'){
    const el=document.createElement('div');el.className='ico';el.style.left=it.x+'px';el.style.top=it.y+'px';el.style.fontSize=it.sz+'px';el.textContent=it.ch;txtL.appendChild(el);
    ev.push({...at(0),run:(anim)=>{el.style.transitionDuration=anim?'':'0s';el.classList.add('on')}});
@@ -756,7 +781,7 @@ function advance(){
  playSeg(idx+1);
 }
 function play(){playing=true;$('play').textContent='❚❚';$('play').setAttribute('aria-label','일시정지')}
-function pause(){playing=false;stopAudio();$('play').textContent='▶';$('play').setAttribute('aria-label','재생')}
+function pause(){playing=false;stopAudio();txtL.querySelectorAll('.bvid video').forEach(v=>{try{v.pause()}catch(e){}});$('play').textContent='▶';$('play').setAttribute('aria-label','재생')}
 
 function showQ(m,label,cont,btnText,skippable){
  $('ov').hidden=false;

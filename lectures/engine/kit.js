@@ -14,3 +14,5 @@ const N=(x,y,txt,cue,o={})=>({k:'N',x,y,txt,cue,...o});
 const I=(x,y,ch,cue,sz=40)=>({k:'I',x,y,ch,cue,sz});
 /* 개념 그림: G(x,y,너비,높이,그림 주소,cue,{alt:'설명'}). 검은 바탕 분필 그림을 쓰면 칠판에 자연스럽게 얹혀요 */
 const G=(x,y,w,h,src,cue,o={})=>({k:'G',x,y,w,h,src,cue,...o});
+/* 사례 영상(제작 수준 100): V(x,y,너비,높이,영상 주소,cue,{alt:'설명',label:'사례 영상 · 개념'}). 소리 없이 재생되고 다시 보기 버튼이 있어요 */
+const V=(x,y,w,h,src,cue,o={})=>({k:'V',x,y,w,h,src,cue,...o});
