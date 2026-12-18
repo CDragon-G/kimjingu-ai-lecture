@@ -152,14 +152,25 @@ if (await ensure()) {
   }
 }
 
-// 뒤로 가기 버튼(안드로이드 하드웨어 키)
-adb('shell', 'input', 'keyevent', '4');
+// 뒤로 가기 버튼(안드로이드 하드웨어 키): 강의 재생에서 누르면 이전 화면으로, '오늘의 학습'에서 누르면 앱을 내려 둬요.
+try { adb('shell', 'input', 'keyevent', '4'); } catch (e) { note('뒤로 키 실패: ' + e.message); }
 await sleep(3000);
 if (await ensure()) {
   report.afterBack = await evalJs('location.href');
   await webShot('08-after-back');
 }
 deviceShot('08-after-back');
+if (await ensure()) {
+  await evalJs(`(() => { const a = document.querySelector('a[href="/study/"]'); if (a) a.click(); return true })()`);
+  await sleep(4000);
+  report.beforeHomeBack = await evalJs('location.href');
+  try { adb('shell', 'input', 'keyevent', '4'); } catch (e) { note('뒤로 키 실패: ' + e.message); }
+  await sleep(3000);
+  report.pidAfterHomeBack = appPid();
+  try { report.focusAfterHomeBack = adb('shell', 'dumpsys', 'window').toString().split('\n').filter((l) => l.includes('mCurrentFocus')).join(' ').trim(); } catch {}
+  deviceShot('10-after-home-back');
+  note('홈에서 뒤로 키 점검 끝');
+}
 report.pidAtEnd = appPid();
 note('끝');
 save();
