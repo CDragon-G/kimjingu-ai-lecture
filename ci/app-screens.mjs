@@ -7,10 +7,12 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 const out = process.argv[2] || 'app-screens';
 mkdirSync(out, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const adb = (...args) => execFileSync('adb', args, { maxBuffer: 64 * 1024 * 1024 });
+const adb = (...args) => execFileSync('adb', args, { maxBuffer: 64 * 1024 * 1024, timeout: 30000 });
 const report = { steps: [], log: [] };
 const save = () => writeFileSync(`${out}/report.json`, JSON.stringify(report, null, 2));
 const note = (s) => { report.steps.push(`${new Date().toISOString().slice(11, 19)} ${s}`); save(); console.log(s); };
+// 전체 시간 제한: 어디서 막혀도 9분 뒤에는 지금까지의 결과를 남기고 끝내요.
+setTimeout(() => { note('전체 시간 제한으로 끝냄'); process.exit(0); }, 9 * 60 * 1000).unref();
 
 // 기기 전체 화면(상태 표시줄 포함)
 const deviceShot = (name) => {
@@ -40,14 +42,14 @@ async function connect() {
   let page = null;
   for (let i = 0; i < 20 && !page; i++) {
     try {
-      const list = await (await fetch('http://127.0.0.1:9222/json')).json();
+      const list = await (await fetch('http://127.0.0.1:9222/json', { signal: AbortSignal.timeout(5000) })).json();
       page = list.find((t) => t.type === 'page' && t.url.startsWith('https://localhost')) || list.find((t) => t.type === 'page');
     } catch {}
     if (!page) await sleep(1500);
   }
   if (!page) throw new Error('WebView 화면을 찾지 못했어요');
   ws = new WebSocket(page.webSocketDebuggerUrl);
-  await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
+  await new Promise((r, j) => { ws.onopen = r; ws.onerror = () => j(new Error('연결 오류')); setTimeout(() => j(new Error('연결 시간 초과')), 8000); }).catch((e) => { try { ws.close(); } catch {} ws = null; throw e; });
   ws.onclose = () => { note('원격 디버깅 연결 끊김'); for (const [, r] of pending) r({ error: 'closed' }); pending.clear(); ws = null; };
   ws.onmessage = (ev) => {
     const m = JSON.parse(ev.data);
@@ -124,6 +126,18 @@ for (const [name, path] of pages) {
   save();
   await webShot(name);
   note(`${name} 완료 (${typeof nav === 'string' ? nav : JSON.stringify(nav)})`);
+}
+
+// 앱 안에서 주소를 새로 불러올 때(로그인 뒤 이동 등) 맞는 화면이 열리는지
+if (await ensure()) {
+  await evalJs(`location.href = '/lectures/'; true`);
+  await sleep(12000);
+  if (await ensure()) {
+    report['09-reload-lectures'] = await evalJs(`({ href: location.href, text: document.body.innerText.replace(/\\s+/g, ' ').slice(0, 160) })`);
+    save();
+    await webShot('09-reload-lectures');
+    note('09-reload-lectures 완료');
+  }
 }
 
 // 강의 재생 화면: iframe 안 강의 파일이 열리는지
