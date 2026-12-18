@@ -1,10 +1,24 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import { studentNav, studentBottom, isActive } from '@/lib/nav';
+import { useAccount } from '@/components/AccountProvider';
+import AccountChip from '@/components/AccountChip';
 
 export default function StudentShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || '/';
+  const { on, profile } = useAccount();
+  const showAdmin = !on || profile?.role === 'admin' || profile?.role === 'reviewer';
+  // 다른 기기에서 한 학습을 받아오면 화면을 새로 그려요. 강의를 듣는 중(재생 화면)에는 건드리지 않아요.
+  const [ver, setVer] = useState(0);
+  useEffect(() => {
+    const onSynced = () => {
+      if (!/\/lectures\/play/.test(window.location.pathname)) setVer((v) => v + 1);
+    };
+    window.addEventListener('kjg-synced', onSynced);
+    return () => window.removeEventListener('kjg-synced', onSynced);
+  }, []);
   return (
     <div className="s-shell">
       <aside className="s-side">
@@ -27,9 +41,12 @@ export default function StudentShell({ children }: { children: React.ReactNode }
           </div>
         ))}
         <div style={{ flex: 1 }} />
-        <Link href="/admin" className="nav-link" style={{ border: '1px dashed var(--line)' }}>
-          <span className="nav-icon">⇄</span>관리자 화면으로
-        </Link>
+        <AccountChip />
+        {showAdmin && (
+          <Link href="/admin" className="nav-link" style={{ border: '1px dashed var(--line)' }}>
+            <span className="nav-icon">⇄</span>관리자 화면으로
+          </Link>
+        )}
       </aside>
       <div>
         <header className="s-topbar">
@@ -38,12 +55,12 @@ export default function StudentShell({ children }: { children: React.ReactNode }
             <span className="bold">김진구 AI 강의</span>
           </Link>
           <div className="row" style={{ gap: 6 }}>
-            <Link href="/review" className="btn sm ghost">약점</Link>
-            <Link href="/lectures/play" className="btn sm ghost">시범 강의</Link>
-            <Link href="/admin" className="btn sm soft">관리자</Link>
+            <Link href="/review" className="btn sm ghost">복습</Link>
+            <AccountChip compact />
+            {showAdmin && <Link href="/admin" className="btn sm soft">관리자</Link>}
           </div>
         </header>
-        <main className="s-main fade-in" key={pathname}>{children}</main>
+        <main className="s-main fade-in" key={pathname + ':' + ver}>{children}</main>
       </div>
       <nav className="s-bottom" aria-label="하단 메뉴">
         {studentBottom.map((it) => (

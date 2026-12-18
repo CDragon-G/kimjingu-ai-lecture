@@ -1,7 +1,7 @@
 // 사이트 전체 간격 복습 기록.
 // 강의 파일(public/lec/<id>.html)도 같은 저장소('kjg-ai:srs:v1')를 읽고 써요.
 // 일정 계산(sched)은 lectures/engine/engine.js 의 sched 와 같아야 해요. 한쪽을 고치면 다른 쪽도 고쳐 주세요.
-// 지금은 이 브라우저에만 저장해요. 정식 서비스에서는 로그인 계정(DB)에 같은 모양으로 저장하면 돼요.
+// 브라우저에 저장하고, 로그인했으면 lib/sync.ts 가 같은 모양 그대로 계정(user_state 표)과 맞춰요.
 
 export type SrItem = { box: number; due: number; last: number; miss?: number };
 export type LecProgress = { title: string; num: string; subject: string; seen: number; total: number; idx: number; at: number };
@@ -54,6 +54,7 @@ export function saveStore(s: Store) {
     const t = dayKey(new Date());
     if (!s.days.includes(t)) s.days = [...s.days, t].sort().slice(-60);
     window.localStorage.setItem(GKEY, JSON.stringify(s));
+    window.dispatchEvent(new Event('kjg-local-change')); // 로그인했으면 계정에도 저장(lib/sync.ts)
   } catch {
     /* 저장소를 못 쓰는 브라우저 */
   }

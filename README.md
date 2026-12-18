@@ -1,4 +1,6 @@
-# 김진구 청소년상담사 3급 AI 강의 프로토타입
+# 김진구 청소년상담사 3급 AI 강의
+
+최종 빌드 진행 상황과 계정 저장소 연결 방법은 `docs/FINAL_BUILD.md` 에 있어요.
 
 2026-12-16 1차 회의 결과에 맞춰 청소년상담사 3급 요점 정리 과정 중심으로 바꾼 웹 프로토타입이에요. 임용 암기카드는 보조 메뉴(`/cards/imyong`)로 남겼어요. 모든 데이터는 예시이고, AI·결제·로그인은 연결되어 있지 않아요.
 
@@ -9,6 +11,7 @@
 - 시연용이라 브라우저에 들어 있는 음성(Web Speech API)을 써요. 실제 서비스에서는 ElevenLabs 같은 음성 생성 서비스나 선생님 목소리 복제로 바꿔요.
 - 내용은 일반적인 발달심리 지식으로 만든 틀 시연용 초안이에요. 선생님 기본서와 기출 5년 치를 받으면 요점 정리 교재부터 만들고 강의를 다시 만들어요.
 
+- 계정: `/login` `/account` `/terms` `/privacy`
 - 수험생: `/study` `/lectures` `/lectures/play` `/cards` `/review` `/ask` `/counsel` `/plans`
 - 임용 보조: `/cards/imyong` `/essay`
 - 관리자: `/admin` `/admin/pipeline` `/admin/reports` `/admin/members`

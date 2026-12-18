@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { type Lecture, loadCatalog } from '@/lib/srs';
+import ReportBox from '@/components/ReportBox';
 
 // /lectures/play?id=dev02 처럼 강의 id를 받아 public/lec/<id>.html 을 띄워요. id가 없으면 01강.
 export default function Player() {
@@ -54,6 +55,7 @@ export default function Player() {
           allow="autoplay"
         />
       ) : null}
+      {lec && <ReportBox lectureId={lec.id} scenes={lec.scenes} />}
     </div>
   );
 }

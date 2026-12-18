@@ -21,7 +21,10 @@ export const studentNav: { group: string; items: NavItem[] }[] = [
   },
   {
     group: '내 계정',
-    items: [{ href: '/plans', label: '이용권', icon: '₩' }],
+    items: [
+      { href: '/account', label: '내 계정 · 학습 기록', icon: '◍' },
+      { href: '/plans', label: '이용권', icon: '₩' },
+    ],
   },
 ];
 
