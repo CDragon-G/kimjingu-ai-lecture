@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import StudyToday from '@/components/StudyToday';
+import AccountStatusChip from '@/components/AccountStatusChip';
 
 // 청소년상담사 3급 필기: 필수 5과목 + 선택 1과목, 과목별 25문항
 const subjects = [
-  { name: '발달심리', pct: 12, note: '시범 강의 2편' },
+  { name: '발달심리', pct: 12, note: '시범 강의 4편' },
   { name: '집단상담의 기초', pct: 0, note: '제작 예정' },
   { name: '심리측정 및 평가', pct: 0, note: '제작 예정' },
   { name: '상담이론', pct: 0, note: '제작 예정' },
@@ -21,7 +22,7 @@ export default function StudyHome() {
         </div>
         <div className="row wrap" style={{ gap: 8 }}>
           <span className="chip amber">필기까지 D-284 <span className="ex" style={{ marginLeft: 2 }}>예시</span></span>
-          <span className="chip">수강생 인증 완료</span>
+          <AccountStatusChip />
         </div>
       </div>
 

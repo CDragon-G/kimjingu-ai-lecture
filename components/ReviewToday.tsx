@@ -217,7 +217,7 @@ export default function ReviewToday() {
               </div>
             );
           })}
-          <span className="xs muted">숙달은 다른 날에 다시 확신하고 맞힌 문제예요. 이 브라우저에 저장된 기록으로 계산해요.</span>
+          <span className="xs muted">숙달은 다른 날에 다시 확신하고 맞힌 문제예요. 이 기기에 저장된 기록으로 계산하고, 로그인하면 계정과 맞춰요.</span>
         </div>
       )}
     </div>

@@ -7,9 +7,8 @@ on:
     branches: [main]
   workflow_dispatch:
 
-concurrency:
-  group: app-build-${{ github.ref }}
-  cancel-in-progress: true
+permissions:
+  contents: write
 
 jobs:
   android:
@@ -40,6 +39,43 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
 
+  # 안드로이드 에뮬레이터에서 앱을 켜서 화면을 찍고, 결과를 ci-app-screens 브랜치에 올려요(확인용, 앱 코드와 무관).
+  android-check:
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-debug-apk
+          path: apk
+      - name: KVM 켜기
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: 에뮬레이터에서 앱 화면 찍기
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          script: bash ci/emulator-run.sh
+      - name: 화면을 ci-app-screens 브랜치에 올리기
+        run: |
+          cd app-screens
+          git init -q -b ci-app-screens
+          git config user.name "app-build bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "앱 화면 점검 ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-app-screens
+
   ios:
     runs-on: macos-latest
     timeout-minutes: 50
@@ -69,3 +105,23 @@ jobs:
           name: ios-simulator-app
           path: ios/ios-simulator-app.zip
           retention-days: 30
+      - name: iOS 시뮬레이터에서 앱 화면 찍기(확인용)
+        continue-on-error: true
+        run: |
+          mkdir -p ios-screens
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; c=[x for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')]; print(c[-1]['udid'] if c else '')")
+          echo "udid=$UDID"
+          test -n "$UDID"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" ios/build/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl launch "$UDID" com.kimjingu.ailecture
+          sleep 25
+          xcrun simctl io "$UDID" screenshot ios-screens/01-start.png
+          xcrun simctl list devices | grep Booted > ios-screens/device.txt
+          cd ios-screens
+          git init -q -b ci-app-screens-ios
+          git config user.name "app-build bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "iOS 화면 점검 ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-app-screens-ios
