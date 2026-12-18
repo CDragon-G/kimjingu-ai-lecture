@@ -21,8 +21,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko">
+    <html lang="ko" suppressHydrationWarning>
       <head>
+        {/* 앱 안이면 그리기 전에 is-app 표시를 붙여요(첫 소개 화면이 잠깐 보이지 않게). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform())document.documentElement.classList.add('is-app')}catch(e){}",
+          }}
+        />
         <link
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"

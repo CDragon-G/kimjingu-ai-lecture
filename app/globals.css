@@ -298,3 +298,5 @@ body::before {
 .is-app .web-only { display: none !important; }
 .app-only { display: none; }
 .is-app .app-only { display: inline; }
+/* 앱에서는 첫 소개 화면(/)을 보여 주지 않고 곧바로 다른 화면으로 넘어가요. */
+.is-app .hub-page { visibility: hidden; }

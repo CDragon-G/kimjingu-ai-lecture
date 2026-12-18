@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import NativeHubRedirect from '@/components/NativeHubRedirect';
 
 const tour = [
   { href: '/lectures/play', who: '수험생', title: '시범 강의: 발달의 원리', desc: '칠판 판서 AI 강의. 장면별 확인 문제, 틀린 개념만 다시 보는 복습, 뒤집는 카드, 진도·노트 저장' },
@@ -21,7 +22,8 @@ const plan = [
 
 export default function Home() {
   return (
-    <div style={{ maxWidth: 1040, margin: '0 auto', padding: '40px 20px 80px' }} className="stack-lg">
+    <div style={{ maxWidth: 1040, margin: '0 auto', padding: '40px 20px 80px' }} className="stack-lg hub-page">
+      <NativeHubRedirect />
       <div className="stack" style={{ gap: 10 }}>
         <div className="row" style={{ gap: 12 }}>
           <span className="brand-mark" style={{ width: 44, height: 44, fontSize: 19 }}>김</span>
