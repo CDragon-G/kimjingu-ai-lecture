@@ -47,7 +47,7 @@ export default function Player() {
         <div className="row wrap" style={{ gap: 6 }}>
           <Link href="/lectures" className="btn sm ghost">← 강의 목록</Link>
           <Link href="/review" className="btn sm">오늘 복습</Link>
-          {src && !closed && <a href={src} target="_blank" rel="noreferrer" className="btn sm">새 창으로 크게 보기</a>}
+          {src && !closed && <a href={src} target="_blank" rel="noreferrer" className="btn sm web-only">새 창으로 크게 보기</a>}
         </div>
       </div>
       {missing ? (

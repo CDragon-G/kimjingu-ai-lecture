@@ -5,6 +5,14 @@
 
 export const SB_URL = (process.env.NEXT_PUBLIC_SUPABASE_URL || '').replace(/\/$/, '');
 export const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kimjingu-ai-lecture.vercel.app').replace(/\/$/, '');
+
+// 안드로이드·iOS 앱(Capacitor) 안에서 돌고 있는지
+export function isNativeApp(): boolean {
+  if (typeof window === 'undefined') return false;
+  const cap = (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor;
+  return !!cap?.isNativePlatform?.();
+}
 export const backendOn = () => !!(SB_URL && SB_KEY);
 
 export type Session = {
@@ -86,7 +94,8 @@ function authMessage(status: number, msg: string): string {
 
 // 1단계: 이메일로 로그인 코드(와 링크)를 보내요. 처음이면 계정이 만들어져요.
 export async function sendCode(email: string) {
-  const redirect = typeof window !== 'undefined' ? window.location.origin + '/login/' : '';
+  // 앱(Capacitor) 안에서는 주소가 https://localhost 라서, 메일 링크는 웹사이트 로그인 화면으로 보내요. 앱에서는 6자리 코드를 넣으면 돼요.
+  const redirect = typeof window === 'undefined' ? '' : isNativeApp() ? SITE_URL + '/login/' : window.location.origin + '/login/';
   await fetch(SB_URL + '/auth/v1/otp?redirect_to=' + encodeURIComponent(redirect), {
     method: 'POST',
     headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },

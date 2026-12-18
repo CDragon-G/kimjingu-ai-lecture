@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">김진구 AI 강의</string>
+    <string name="title_activity_main">김진구 AI 강의</string>
+    <string name="package_name">com.kimjingu.ailecture</string>
+    <string name="custom_url_scheme">com.kimjingu.ailecture</string>
+</resources>

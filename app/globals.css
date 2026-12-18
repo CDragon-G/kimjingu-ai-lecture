@@ -283,3 +283,16 @@ table.tbl tr:last-child td { border-bottom: 0; }
 
 .spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin 0.8s linear infinite; display: inline-block; }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- 휴대폰 화면 가장자리(노치·상태 표시줄·홈 막대) ----------
+   viewport-fit=cover 라서 env(safe-area-inset-*) 만큼 비켜 놓아요. 웹 브라우저에서는 대부분 0이라 달라지는 게 없어요. */
+body { padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+body::before {
+  content: ''; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top);
+  background: var(--surface); z-index: 60; pointer-events: none;
+}
+@media (max-width: 860px) {
+  .s-topbar, .a-topbar { top: env(safe-area-inset-top); }
+}
+.is-app .s-main { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+.is-app .web-only { display: none !important; }

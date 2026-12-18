@@ -1,0 +1,71 @@
+# 앱 시험 빌드: main에 올릴 때마다(또는 Actions 화면에서 직접) 안드로이드 시험용 APK와 iOS 시뮬레이터용 앱을 만들어요.
+# 결과 파일은 이 저장소의 Actions → 해당 실행 → Artifacts 에서 내려받아요(서명·스토어 제출은 하지 않아요).
+name: app-build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: app-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: 웹 정적 빌드
+        run: |
+          npm ci
+          npm run build:web-export
+      - name: 앱에 웹 파일 넣기
+        run: npx cap sync android
+      - name: 안드로이드 시험용 APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
+
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: 웹 정적 빌드
+        run: |
+          npm ci
+          npm run build:web-export
+      - name: 앱에 웹 파일 넣기
+        run: npx cap sync ios
+      - name: Xcode 버전
+        run: xcodebuild -version
+      - name: iOS 시뮬레이터용 빌드(서명 없음)
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App \
+            -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath ios/build CODE_SIGNING_ALLOWED=NO build
+          cd ios/build/Build/Products/Debug-iphonesimulator && zip -qry ../../../../ios-simulator-app.zip App.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-simulator-app
+          path: ios/ios-simulator-app.zip
+          retention-days: 30

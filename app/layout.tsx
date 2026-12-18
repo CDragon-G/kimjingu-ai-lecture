@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import AccountProvider from '@/components/AccountProvider';
 import TopRibbon from '@/components/TopRibbon';
+import NativeBridge from '@/components/NativeBridge';
 
 export const metadata: Metadata = {
   title: '김진구 청소년상담사 3급 AI 강의',
@@ -15,6 +16,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: '#0f5f59',
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -27,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <NativeBridge />
         <AccountProvider>
           <TopRibbon />
           {children}

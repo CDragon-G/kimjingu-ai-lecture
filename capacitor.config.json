@@ -1,0 +1,15 @@
+{
+  "appId": "com.kimjingu.ailecture",
+  "appName": "김진구 AI 강의",
+  "webDir": "out",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 800,
+      "backgroundColor": "#0f5f59",
+      "showSpinner": false
+    }
+  }
+}
