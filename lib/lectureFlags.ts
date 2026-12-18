@@ -10,7 +10,7 @@ export function lectureFlags(): Promise<Record<string, LectureFlag> | null> {
   if (!backendOn()) return Promise.resolve(null);
   if (!cache) {
     cache = fetch(SB_URL + '/rest/v1/lectures?select=id,review,published,free_preview', {
-      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY },
+      headers: { apikey: SB_KEY },
     })
       .then((r) => (r.ok ? r.json() : []))
       .then((rows: LectureFlag[]) => {
