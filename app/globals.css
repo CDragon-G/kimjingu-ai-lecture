@@ -296,3 +296,5 @@ body::before {
 }
 .is-app .s-main { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 .is-app .web-only { display: none !important; }
+.app-only { display: none; }
+.is-app .app-only { display: inline; }

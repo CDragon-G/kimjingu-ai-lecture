@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { useAccount } from '@/components/AccountProvider';
-import { rpc } from '@/lib/backend';
+import { isNativeApp, rpc } from '@/lib/backend';
 import { clearLocalLearning, isSyncKey } from '@/lib/sync';
 
 const PLAN_NAME: Record<string, string> = { free: '무료 체험', beta: '런칭 · 베타', standard: '표준', premium: '합격 보장형' };
@@ -19,7 +19,16 @@ function exportLocal() {
       }
     }
   }
-  const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), data: out }, null, 2)], { type: 'application/json' });
+  const text = JSON.stringify({ exportedAt: new Date().toISOString(), data: out }, null, 2);
+  if (isNativeApp()) {
+    // 앱 안에서는 파일 내려받기가 안 돼서 복사로 대신해요.
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(
+      () => window.alert('학습 기록을 복사했어요. 메모 앱이나 메일에 붙여 넣어 보관하세요.'),
+      () => window.alert('복사하지 못했어요. 웹사이트에서 내려받아 주세요.'),
+    );
+    return;
+  }
+  const blob = new Blob([text], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = '김진구AI강의-학습기록.json';
@@ -57,25 +66,25 @@ export default function Account() {
           <h1 className="page-title">학습 기록</h1>
         </div>
         <div className="card stack">
-          <span className="bold">{on ? '로그인하면 어느 기기에서나 이어서 공부할 수 있어요' : '학습 기록은 이 브라우저에 저장돼요'}</span>
+          <span className="bold">{on ? '로그인하면 어느 기기에서나 이어서 공부할 수 있어요' : '학습 기록은 이 기기에 저장돼요'}</span>
           <span className="small muted">
             {on
-              ? '지금까지 이 브라우저에서 한 진도·복습·노트는 로그인하면 계정으로 옮겨져요.'
+              ? '지금까지 이 기기에서 한 진도·복습·노트는 로그인하면 계정으로 옮겨져요.'
               : '다른 기기나 다른 브라우저에서는 보이지 않아요. 브라우저 기록을 지우면 함께 지워져요.'}
           </span>
           <div className="row wrap" style={{ gap: 8 }}>
             {on && <Link href="/login?next=/account/" className="btn primary">로그인 · 가입</Link>}
-            <button className="btn" onClick={exportLocal}>학습 기록 내려받기</button>
+            <button className="btn" onClick={exportLocal}>학습 기록 <span className="web-only">내려받기</span><span className="app-only">복사</span></button>
             <button
               className="btn ghost"
               onClick={() => {
-                if (window.confirm('이 브라우저의 진도·복습·노트를 모두 지울까요? 되돌릴 수 없어요.')) {
+                if (window.confirm('이 기기의 진도·복습·노트를 모두 지울까요? 되돌릴 수 없어요.')) {
                   clearLocalLearning();
                   window.location.reload();
                 }
               }}
             >
-              이 브라우저 기록 지우기
+              이 기기 기록 지우기
             </button>
           </div>
         </div>
@@ -114,7 +123,7 @@ export default function Account() {
               : '저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'}
           </span>
         )}
-        <button className="btn ghost sm" style={{ alignSelf: 'flex-start' }} onClick={exportLocal}>학습 기록 내려받기</button>
+        <button className="btn ghost sm" style={{ alignSelf: 'flex-start' }} onClick={exportLocal}>학습 기록 <span className="web-only">내려받기</span><span className="app-only">복사</span></button>
       </div>
 
       <div className="card stack">

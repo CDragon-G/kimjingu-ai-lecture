@@ -990,7 +990,9 @@ const showSaved=()=>{$('noteSaved').textContent=DB.noteAt?'저장됨 · '+new Da
 let noteT=null;noteEl.oninput=()=>{clearTimeout(noteT);noteT=setTimeout(()=>{DB.note=noteEl.value;DB.noteAt=Date.now();save();showSaved()},400)};
 $('noteMark').onclick=()=>{const g=segs[idx],tag='['+(g.si+1)+'장면 '+SHORT[g.si]+' · '+fmt(g.st)+'] ',p=noteEl.selectionStart??noteEl.value.length;
  const pre=noteEl.value.slice(0,p),add=(pre&&!pre.endsWith('\n')?'\n':'')+tag;noteEl.value=pre+add+noteEl.value.slice(p);noteEl.focus();noteEl.selectionStart=noteEl.selectionEnd=(pre+add).length;noteEl.oninput()};
-$('noteDl').onclick=()=>{const b=new Blob([META.noteName+'\n\n'+noteEl.value],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=META.noteFile||(META.id+'-노트.txt');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+const inApp=(()=>{try{const C=window.parent.Capacitor;return !!(C&&C.isNativePlatform&&C.isNativePlatform())}catch(e){return false}})();
+if(inApp)$('noteDl').textContent='노트 복사';
+$('noteDl').onclick=()=>{if(inApp){const t=META.noteName+'\n\n'+noteEl.value;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert('노트를 복사했어요. 메모 앱에 붙여 넣어 보관하세요.'),()=>alert('복사하지 못했어요. 노트 글을 길게 눌러 직접 복사해 주세요.'));return}const b=new Blob([META.noteName+'\n\n'+noteEl.value],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=META.noteFile||(META.id+'-노트.txt');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 showSaved();
 
 /* ---------- 조작 ---------- */

@@ -113,7 +113,7 @@ export default function Login() {
           </div>
         </form>
       )}
-      <span className="xs muted">로그인하지 않아도 무료 체험 강의는 들을 수 있어요. 그때 기록은 이 브라우저에만 남고, 나중에 로그인하면 계정으로 옮겨져요.</span>
+      <span className="xs muted">로그인하지 않아도 무료 체험 강의는 들을 수 있어요. 그때 기록은 이 기기에만 남고, 나중에 로그인하면 계정으로 옮겨져요.</span>
     </div>
   );
 }
