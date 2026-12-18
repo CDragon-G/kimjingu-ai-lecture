@@ -1,4 +1,4 @@
-export type NavItem = { href: string; label: string; icon: string; short?: string };
+export type NavItem = { href: string; label: string; icon: string; short?: string; adminOnly?: boolean };
 
 export const studentNav: { group: string; items: NavItem[] }[] = [
   {
@@ -41,10 +41,14 @@ export const adminNav: { group: string; items: NavItem[] }[] = [
     group: '운영',
     items: [
       { href: '/admin', label: '대시보드', icon: '▦' },
-      { href: '/admin/pipeline', label: '강의 자동 제작', icon: '⚙' },
-      { href: '/admin/reports', label: '오류 신고 검수', icon: '!' },
-      { href: '/admin/members', label: '수강생 · 매출', icon: '₩' },
+      { href: '/admin/lectures', label: '강의 검수 · 공개', icon: '▶' },
+      { href: '/admin/reports', label: '오류 신고 처리', icon: '!' },
+      { href: '/admin/members', label: '수강생 · 이용권', icon: '₩', adminOnly: true },
     ],
+  },
+  {
+    group: '참고',
+    items: [{ href: '/admin/pipeline', label: '강의 제작 흐름 (예시)', icon: '⚙' }],
   },
 ];
 

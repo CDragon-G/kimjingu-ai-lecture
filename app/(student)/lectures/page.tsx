@@ -2,6 +2,8 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { type Store, loadStore } from '@/lib/srs';
+import { useAccount } from '@/components/AccountProvider';
+import { type LectureFlag, lectureFlags, lectureOpen } from '@/lib/lectureFlags';
 
 type Lec = { id?: string; no: string; title: string; min: number; state: 'done' | 'play' | 'open' | 'review' | 'soon'; free?: boolean };
 
@@ -48,6 +50,14 @@ export default function Lectures() {
   const [exam, setExam] = useState(names[0]);
   const [store, setStore] = useState<Store | null>(null);
   useEffect(() => setStore(loadStore()), []);
+  const { profile } = useAccount();
+  const staff = profile?.role === 'admin' || profile?.role === 'reviewer';
+  const [flags, setFlags] = useState<Record<string, LectureFlag> | null>(null);
+  useEffect(() => {
+    lectureFlags().then(setFlags);
+  }, []);
+  // 관리자 웹에서 공개하지 않은 강의는 '선생님 검수 중'으로 보여 줘요
+  const view = (l: Lec): Lec => (l.id && !lectureOpen(flags, l.id, staff) ? { ...l, state: 'review' } : l);
   const progress = (l: Lec) => {
     const id = l.id;
     const st = store;
@@ -82,14 +92,14 @@ export default function Lectures() {
           {s.units.map((u) => (
             <div key={u.name} className="stack" style={{ gap: 0 }}>
               <div className="small bold muted" style={{ paddingBottom: 6 }}>{u.name}</div>
-              {u.lectures.map((l) => {
+              {u.lectures.map(view).map((l) => {
                 const playable = l.state === 'play' || l.state === 'done';
                 const inner = (
                   <div className="row" style={{ padding: '12px 2px', borderTop: '1px solid var(--line-2)', opacity: l.state === 'soon' ? 0.6 : 1 }}>
                     <span style={{ width: 36, height: 36, borderRadius: 10, background: playable ? 'var(--brand)' : 'var(--line-2)', color: playable ? '#fff' : 'var(--ink-3)', display: 'grid', placeItems: 'center', fontSize: 13, fontWeight: 700, flexShrink: 0 }}>{playable ? '▶' : l.no}</span>
                     <span style={{ flex: 1, minWidth: 0 }}>
                       <span className="bold" style={{ fontSize: 14.5 }}>{l.no}강 · {l.title}</span>
-                      <div className="xs muted">{l.min}분 · AI 음성 · {l.state === 'play' ? '시범 초안 · 검수 전' : l.state === 'soon' ? '교재 완성 뒤 제작' : '저자 검수 완료'}{progress(l) && <b style={{ color: 'var(--brand)' }}> · {progress(l)}</b>}</div>
+                      <div className="xs muted">{l.min}분 · AI 음성 · {l.state === 'play' ? (flags?.[l.id || ''] ? (flags[l.id || ''].review === 'approved' ? '선생님 검수 완료' : '검수 전 초안') : '시범 초안 · 검수 전') : l.state === 'soon' ? '교재 완성 뒤 제작' : l.state === 'review' ? '선생님 검수가 끝나면 열려요' : '저자 검수 완료'}{progress(l) && <b style={{ color: 'var(--brand)' }}> · {progress(l)}</b>}</div>
                     </span>
                     {l.free && <span className="chip blue">무료</span>}
                     <span className={'chip ' + stateChip[l.state].cls}>{stateChip[l.state].label}</span>

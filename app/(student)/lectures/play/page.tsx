@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { type Lecture, loadCatalog } from '@/lib/srs';
 import ReportBox from '@/components/ReportBox';
+import { useAccount } from '@/components/AccountProvider';
+import { type LectureFlag, lectureFlags, lectureOpen } from '@/lib/lectureFlags';
 
 // /lectures/play?id=dev02 처럼 강의 id를 받아 public/lec/<id>.html 을 띄워요. id가 없으면 01강.
 export default function Player() {
@@ -10,6 +12,13 @@ export default function Player() {
   const [id, setId] = useState<string | null>(null);
   const [lec, setLec] = useState<Lecture | null>(null);
   const [missing, setMissing] = useState(false);
+  const { profile } = useAccount();
+  const staff = profile?.role === 'admin' || profile?.role === 'reviewer';
+  const [flags, setFlags] = useState<Record<string, LectureFlag> | null | undefined>(undefined);
+  useEffect(() => {
+    lectureFlags().then(setFlags);
+  }, []);
+  const closed = !!id && !lectureOpen(flags ?? null, id, staff);
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get('id') || 'dev01';
@@ -38,7 +47,7 @@ export default function Player() {
         <div className="row wrap" style={{ gap: 6 }}>
           <Link href="/lectures" className="btn sm ghost">← 강의 목록</Link>
           <Link href="/review" className="btn sm">오늘 복습</Link>
-          {src && <a href={src} target="_blank" rel="noreferrer" className="btn sm">새 창으로 크게 보기</a>}
+          {src && !closed && <a href={src} target="_blank" rel="noreferrer" className="btn sm">새 창으로 크게 보기</a>}
         </div>
       </div>
       {missing ? (
@@ -46,7 +55,12 @@ export default function Player() {
           <span className="bold">이 강의는 아직 없어요</span>
           <Link href="/lectures" className="btn primary" style={{ alignSelf: 'flex-start' }}>강의 목록으로</Link>
         </div>
-      ) : src ? (
+      ) : closed ? (
+        <div className="card stack">
+          <span className="bold">이 강의는 선생님 검수가 끝나면 열려요</span>
+          <Link href="/lectures" className="btn primary" style={{ alignSelf: 'flex-start' }}>강의 목록으로</Link>
+        </div>
+      ) : src && flags !== undefined ? (
         <iframe
           key={src}
           src={src}
@@ -55,7 +69,7 @@ export default function Player() {
           allow="autoplay"
         />
       ) : null}
-      {lec && <ReportBox lectureId={lec.id} scenes={lec.scenes} />}
+      {lec && !closed && <ReportBox lectureId={lec.id} scenes={lec.scenes} />}
     </div>
   );
 }
