@@ -11,7 +11,9 @@
 | 안드로이드 프로젝트 | `android/` (최소 Android 8.0, 대상 SDK 37) |
 | iOS 프로젝트 | `ios/` (최소 iOS 16, Swift Package Manager) |
 | 아이콘·첫 화면 | `public/icon-1024.png`, `icon-maskable-512.png` 로 만들었어요. 바꾸려면 두 파일을 바꾸고 다시 만들면 돼요 |
-| 앱 전용 처리 | 상태 표시줄, 노치·홈 막대 여백, 안드로이드 뒤로 가기, 앱 안에서 새 창 링크 열기 (`components/NativeBridge.tsx`) |
+| 앱 전용 처리 | '오늘의 학습'에서 시작, 상태 표시줄, 노치·홈 막대 여백, 안드로이드 뒤로 가기, 앱 안에서 새 창 링크 열기 (`components/NativeBridge.tsx`), 노트·학습 기록은 파일 대신 복사, 웹 화면 프로세스가 죽어도 앱을 닫지 않고 다시 그리기 (`MainActivity.java`) |
+| 화면 점검 결과 | 안드로이드 에뮬레이터: 홈·오늘의 학습·강의 목록·강의 재생(칠판 판서) 정상, 가로 넘침 없음. iOS 시뮬레이터(iPhone 16e): 켜짐·상단 여백 정상 |
+| 출시용 안드로이드 파일 | Actions `app-release`를 손으로 실행하면 AAB(스토어용)와 APK를 만들어요. 서명 열쇠를 Secrets에 넣기 전에는 서명 없는 시험용이에요(0.9.0-test로 빌드 성공) |
 | 자동 시험 빌드 | `main`에 올릴 때마다 GitHub Actions `app-build`가 안드로이드 APK와 iOS 시뮬레이터 앱을 만들고, 에뮬레이터에서 화면을 찍어 `ci-app-screens` 브랜치에 올려요 |
 
 ## 시험 파일 받기
@@ -20,6 +22,19 @@
 2. `android-debug-apk`: 압축을 풀면 `app-debug.apk`. 안드로이드 휴대폰에 옮겨 설치해요(설치할 때 '출처를 알 수 없는 앱' 허용이 필요해요).
    시험용 서명이라 스토어에는 못 올려요.
 3. `ios-simulator-app`: 맥의 Xcode 시뮬레이터에서만 열려요. 실제 아이폰 설치는 애플 개발자 계정이 있어야 해요.
+
+## 출시용 안드로이드 파일(AAB) 만들기
+
+1. 서명 열쇠(keystore)를 한 번 만들어요. 이 열쇠는 창용 님(또는 운영자)이 보관하고, 잃어버리면 같은 앱을 업데이트하기 어려워요.
+   Play 앱 서명을 쓰면 이 열쇠는 '업로드 키'가 되고, 잃어버려도 Google에 재설정을 요청할 수 있어요.
+   ```
+   keytool -genkeypair -v -keystore upload.keystore -alias upload -keyalg RSA -keysize 2048 -validity 10000
+   base64 -i upload.keystore | pbcopy   # 맥. 윈도우는 certutil -encode 사용
+   ```
+2. GitHub 저장소 → Settings → Secrets and variables → Actions 에 네 개를 넣어요:
+   `ANDROID_KEYSTORE_BASE64`(위에서 복사한 글자), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`(예: upload), `ANDROID_KEY_PASSWORD`.
+3. Actions → `app-release` → Run workflow → 버전(예: 1.0.0) 입력. 끝나면 Artifacts에 서명된 `.aab`가 생겨요.
+   버전 번호(versionCode)는 실행 번호로 자동으로 올라가요.
 
 ## 직접 만들기 (맥·PC에서)
 

@@ -5,6 +5,7 @@ name: app-build
 on:
   push:
     branches: [main]
+    paths-ignore: ['docs/**', '**/*.md']
   workflow_dispatch:
 
 permissions:
@@ -118,9 +119,14 @@ jobs:
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install "$UDID" ios/build/Build/Products/Debug-iphonesimulator/App.app
-          xcrun simctl launch "$UDID" com.kimjingu.ailecture
-          sleep 25
+          # 앱이 남기는 기록(웹 화면의 console 포함)을 같이 받아요.
+          ( xcrun simctl launch --console-pty "$UDID" com.kimjingu.ailecture > ios-screens/console.txt 2>&1 & )
+          sleep 30
           xcrun simctl io "$UDID" screenshot ios-screens/01-start.png
+          sleep 10
+          xcrun simctl io "$UDID" screenshot ios-screens/02-later.png
+          xcrun simctl terminate "$UDID" com.kimjingu.ailecture || true
+          sleep 2
           xcrun simctl list devices | grep Booted > ios-screens/device.txt
           cd ios-screens
           git init -q -b ci-app-screens-ios

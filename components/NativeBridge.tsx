@@ -17,6 +17,7 @@ export default function NativeBridge() {
   }, [pathname, router]);
   useEffect(() => {
     if (!isNativeApp()) return;
+    console.info('[앱] 시작', window.location.pathname);
     document.documentElement.classList.add('is-app');
     let removeBack: (() => void) | undefined;
     (async () => {
