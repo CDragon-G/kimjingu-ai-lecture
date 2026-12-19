@@ -265,8 +265,8 @@ const V=(x,y,w,h,src,cue,o={})=>({k:'V',x,y,w,h,src,cue,...o});
    제작 수준 100 시범 강의예요(50 수준에 더해 사례 장면 영상 2개, 장면 전환 연출, 개념 그림 6장).
    일반 발달심리 지식으로 쓴 초안이라 선생님 검수가 필요해요. 만드는 법은 lectures/README.md 를 보세요. */
 /* 개념 그림과 사례 영상은 Higgsfield로 만들었어요(글자 없음). 출시 전에 우리 저장소로 옮겨야 해요 */
-const IMGB='https://d2ol7oe51mr4n9.cloudfront.net/user_3HtNzSUJIYOwMTx8OnwFFnD6w6b/';
-const VIDB='https://d8j0ntlcm91z4.cloudfront.net/user_3HtNzSUJIYOwMTx8OnwFFnD6w6b/';
+const IMGB='/lec/media/';
+const VIDB='/lec/media/';
 const IMG={
  cover:IMGB+'ead16d45-d846-4615-b497-0ce142ef4056.jpg',    // 돋보기로 블록을 보는 아이
  cowdog:IMGB+'e66e7db2-434f-48e4-8376-05ed3b6fcbef.jpg',   // 강아지 도식으로 소를 가리키는 아이(동화)
@@ -293,7 +293,7 @@ const META={
  review:'draft',
  reviewer:'', reviewedAt:'',
  basis:'기본서 반영 전',
- audio:{voice:'AI 음성 · ElevenLabs Hana',base:'https://d8j0ntlcm91z4.cloudfront.net/user_3HtNzSUJIYOwMTx8OnwFFnD6w6b/',scenes:[
+ audio:{voice:'AI 음성 · ElevenLabs Hana',base:'/lec/media/',scenes:[
   {f:'hf_20261218_043427_01a7cfb8-4a7f-40f5-97d7-50ac090b8d67.mp3',t:[[0,7.25],[7.25,21.92],[21.92,33.17],[33.17,48.04]]},
   {f:'hf_20261218_043427_016cad55-8336-47a8-bb68-32393300eca9.mp3',t:[[0,8.1],[8.1,22.16],[22.16,39.12],[39.12,52.96],[52.96,60.92]]},
   {f:'hf_20261218_043427_ce486882-e81d-4894-a248-1baa50ab0eb6.mp3',t:[[0,13.38],[13.38,25.02],[25.02,37.32],[37.32,49.71]]},
