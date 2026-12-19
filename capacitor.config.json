@@ -1,6 +1,6 @@
 {
   "appId": "com.plannedhappenstance.app",
-  "appName": "김진구 AI 강의",
+  "appName": "계획된 우연 AI 강의",
   "webDir": "out",
   "android": {
     "allowMixedContent": false

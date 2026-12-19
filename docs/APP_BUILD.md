@@ -7,7 +7,7 @@
 
 | 항목 | 상태 |
 | --- | --- |
-| 앱 이름 / 앱 ID | 김진구 AI 강의 / `com.plannedhappenstance.app` (2026-12-19 확정, 출판사 '계획된 우연' 이름. 스토어에 올린 뒤에는 못 바꿔요) |
+| 앱 이름 / 앱 ID | 계획된 우연 AI 강의 (2026-12-19 확정, 출시 뒤에도 바꿀 수 있어요) / `com.plannedhappenstance.app` (2026-12-19 확정, 출판사 '계획된 우연' 이름. 스토어에 올린 뒤에는 못 바꿔요) |
 | 안드로이드 프로젝트 | `android/` (최소 Android 8.0, 대상 SDK 37) |
 | iOS 프로젝트 | `ios/` (최소 iOS 16, Swift Package Manager) |
 | 아이콘·첫 화면 | `public/icon-1024.png`, `icon-maskable-512.png` 로 만들었어요. 바꾸려면 두 파일을 바꾸고 다시 만들면 돼요 |
