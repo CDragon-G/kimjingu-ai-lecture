@@ -126,14 +126,24 @@ jobs:
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install "$UDID" ios/build/Build/Products/Debug-iphonesimulator/App.app
+          date > ios-screens/device-start.txt
           # 앱이 남기는 기록(웹 화면의 console 포함)을 같이 받아요.
           ( xcrun simctl launch --console-pty "$UDID" com.plannedhappenstance.app > ios-screens/console.txt 2>&1 & )
           # 느린 맥에서는 앱이 늦게 떠요. 첫 화면 이동 기록이 나올 때까지(최대 3분) 기다린 뒤 찍어요.
           for i in $(seq 1 90); do grep -q "\[앱\] 화면 /study/" ios-screens/console.txt 2>/dev/null && break; sleep 2; done
           sleep 8
           xcrun simctl io "$UDID" screenshot ios-screens/01-start.png
+          # 앱이 안 보이면 원인을 알 수 있게 실행 여부·기록·충돌 보고서를 남기고 한 번 더 띄워요.
+          xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -i plannedhappenstance > ios-screens/running.txt || echo "실행 중 아님" > ios-screens/running.txt
+          if ! grep -q "\[앱\] 화면 /study/" ios-screens/console.txt; then
+            xcrun simctl launch "$UDID" com.plannedhappenstance.app >> ios-screens/relaunch.txt 2>&1 || true
+            sleep 30
+          fi
           sleep 20
           xcrun simctl io "$UDID" screenshot ios-screens/02-later.png
+          xcrun simctl spawn "$UDID" log show --last 6m --style compact --predicate 'process == "App" OR eventMessage CONTAINS "plannedhappenstance"' 2>/dev/null | tail -400 > ios-screens/app-log.txt || true
+          mkdir -p ios-screens/crash
+          find ~/Library/Logs/DiagnosticReports -newer ios-screens/device-start.txt \( -name 'App*' -o -name '*plannedhappenstance*' \) -exec cp {} ios-screens/crash/ \; 2>/dev/null || true
           xcrun simctl terminate "$UDID" com.plannedhappenstance.app || true
           sleep 2
           xcrun simctl list devices | grep Booted > ios-screens/device.txt
