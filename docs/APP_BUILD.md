@@ -10,7 +10,7 @@
 | 앱 이름 / 앱 ID | 계획된 우연 AI 강의 (2026-12-19 확정, 출시 뒤에도 바꿀 수 있어요) / `com.plannedhappenstance.app` (2026-12-19 확정, 출판사 '계획된 우연' 이름. 스토어에 올린 뒤에는 못 바꿔요) |
 | 안드로이드 프로젝트 | `android/` (최소 Android 8.0, 대상 SDK 37) |
 | iOS 프로젝트 | `ios/` (최소 iOS 16, Swift Package Manager) |
-| 아이콘·첫 화면 | `public/icon-1024.png`, `icon-maskable-512.png` 로 만들었어요. 바꾸려면 두 파일을 바꾸고 다시 만들면 돼요 |
+| 아이콘·첫 화면 | '우연' 글자 아이콘(2026-12-19, 머리글과 함께 '계획된 우연'으로 바꿈). `python3 store/make_icons.py <Pretendard 글꼴 폴더>` 한 번으로 웹·안드로이드·iOS 아이콘과 첫 화면 그림을 모두 다시 만들어요 |
 | 앱 전용 처리 | '오늘의 학습'에서 시작(앱은 주소를 새로 불러오면 늘 소개 화면을 보내서, 소개 화면이 가려던 화면으로 넘겨 줘요: `components/NativeHubRedirect.tsx`), 상태 표시줄, 노치·홈 막대 여백, 안드로이드 뒤로 가기('오늘의 학습'에서는 앱을 내려 두고 다른 화면에서는 이전 화면으로), 앱 안에서 새 창 링크 열기 (`components/NativeBridge.tsx`), 노트·학습 기록은 파일 대신 복사, 웹 화면 프로세스가 죽어도 앱을 닫지 않고 다시 그리기 (`MainActivity.java`) |
 | 화면 점검 결과 | 안드로이드 에뮬레이터(Android 14, 7c2ac02): '오늘의 학습'으로 시작, 강의 목록·강의 재생(칠판 판서)·복습·로그인·내 계정 정상, 주소 새로 불러오기 정상, 뒤로 가기 정상, 가로 넘침·화면 오류 없음. iOS 시뮬레이터(iPhone SE 3세대, e14af39): '오늘의 학습'으로 시작, 상단 여백·아래 탭 정상. GitHub 기본 맥 실행기가 밀리면 Actions → `app-build` → Run workflow에서 `ios_runner`에 `macos-15-intel`을 넣어 돌려요 |
 | 출시용 안드로이드 파일 | Actions `app-release`를 손으로 실행하면 AAB(스토어용)와 APK를 만들어요. 서명 열쇠를 Secrets에 넣기 전에는 서명 없는 시험용이에요(최신 코드로 1.0.0 빌드 성공) |
@@ -29,8 +29,11 @@
    Play 앱 서명을 쓰면 이 열쇠는 '업로드 키'가 되고, 잃어버려도 Google에 재설정을 요청할 수 있어요.
    ```
    keytool -genkeypair -v -keystore upload.keystore -alias upload -keyalg RSA -keysize 2048 -validity 10000
-   base64 -i upload.keystore | pbcopy   # 맥. 윈도우는 certutil -encode 사용
+   base64 -i upload.keystore | pbcopy   # 맥
    ```
+   윈도우 PowerShell에서는 `keytool`이 Android Studio 안에 있어요(`& "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" ...`).
+   글자로 바꿔 복사: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("upload.keystore")) | Set-Clipboard`
+   (`certutil -encode`는 앞뒤에 머리글 줄을 붙여서 그대로 넣으면 빌드가 실패해요.)
 2. GitHub 저장소 → Settings → Secrets and variables → Actions 에 네 개를 넣어요:
    `ANDROID_KEYSTORE_BASE64`(위에서 복사한 글자), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`(예: upload), `ANDROID_KEY_PASSWORD`.
 3. Actions → `app-release` → Run workflow → 버전(예: 1.0.0) 입력. 끝나면 Artifacts에 서명된 `.aab`가 생겨요.
@@ -67,7 +70,7 @@ Capacitor 명령은 Node 24 이상이 필요해요.
 - 개발자 계정 등록비 25달러(한 번). 본인 확인이 필요해요.
 - 2023년 11월 13일 이후 만든 **개인** 계정은, 정식 출시 전에 **테스터 12명 이상이 14일 연속** 참여한 비공개 테스트를 거쳐야 해요
   ([Google 안내](https://support.google.com/googleplay/android-developer/answer/14151465)). 조직(사업자) 계정은 이 조건이 없지만 D-U-N-S 번호 등 서류가 필요해요.
-- 서명 키(업로드 키)는 창용 님이 만들고 보관해요. 잃어버리면 업데이트가 어려워져요. 만들면 `app-build`에 출시용(AAB) 빌드 단계를 붙일게요.
+- 서명 키(업로드 키)는 창용 님이 만들고 보관해요. 잃어버리면 업데이트가 어려워져요. 출시용(AAB)은 Actions `app-release`가 만들어요.
 
 ### Apple App Store
 - Apple Developer Program 연 99달러. 실제 아이폰 설치·TestFlight·심사 제출에 필요해요.
