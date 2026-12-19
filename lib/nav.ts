@@ -1,4 +1,5 @@
-export type NavItem = { href: string; label: string; icon: string; short?: string; adminOnly?: boolean };
+// webOnly: 웹에서만 보이는 메뉴(앱 스토어 규칙상 앱 안에는 가격·결제 안내를 두지 않아요). appOnly: 앱에서만 보이는 메뉴.
+export type NavItem = { href: string; label: string; icon: string; short?: string; adminOnly?: boolean; webOnly?: boolean; appOnly?: boolean };
 
 export const studentNav: { group: string; items: NavItem[] }[] = [
   {
@@ -23,7 +24,7 @@ export const studentNav: { group: string; items: NavItem[] }[] = [
     group: '내 계정',
     items: [
       { href: '/account', label: '내 계정 · 학습 기록', icon: '◍' },
-      { href: '/plans', label: '이용권', icon: '₩' },
+      { href: '/plans', label: '이용권', icon: '₩', webOnly: true },
     ],
   },
 ];
@@ -33,7 +34,8 @@ export const studentBottom: NavItem[] = [
   { href: '/lectures', label: '강의', icon: '▶' },
   { href: '/cards', label: '카드', icon: '❏' },
   { href: '/ask', label: 'AI 질문', icon: '?' },
-  { href: '/plans', label: '이용권', icon: '₩' },
+  { href: '/plans', label: '이용권', icon: '₩', webOnly: true },
+  { href: '/account', label: '내 계정', icon: '◍', appOnly: true },
 ];
 
 export const adminNav: { group: string; items: NavItem[] }[] = [

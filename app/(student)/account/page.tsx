@@ -101,7 +101,7 @@ export default function Account() {
       </div>
 
       <div className="card stack">
-        <div className="row-between"><span className="bold">이용권</span><Link href="/plans" className="btn sm">이용권 보기</Link></div>
+        <div className="row-between"><span className="bold">이용권</span><Link href="/plans" className="btn sm web-only">이용권 보기</Link></div>
         <span className="small">
           {profile ? PLAN_NAME[profile.plan] || profile.plan : '불러오는 중…'}
           {until ? ' · ' + until + '까지' : ''}
