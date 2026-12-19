@@ -6,7 +6,7 @@ export type Section = { h: string; p: string[] };
 export default function LegalPage({ title, version, sections }: { title: string; version: string; sections: Section[] }) {
   return (
     <div style={{ maxWidth: 760, margin: '0 auto', padding: '40px 20px 80px' }} className="stack-lg">
-      <Link href="/" className="small muted">← 김진구 AI 강의</Link>
+      <Link href="/" className="small muted">← 계획된 우연 AI 강의</Link>
       <div>
         <h1 className="page-title">{title}</h1>
         <div className="xs muted">판: {version}</div>

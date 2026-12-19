@@ -63,9 +63,9 @@ export default function Login() {
   return (
     <div style={{ maxWidth: 420, margin: '0 auto', padding: '56px 20px 80px' }} className="stack-lg">
       <Link href="/" className="row" style={{ gap: 10 }}>
-        <span className="brand-mark" style={{ width: 40, height: 40, fontSize: 18 }}>김</span>
+        <span className="brand-mark" style={{ width: 40, height: 40, fontSize: 14 }}>우연</span>
         <span>
-          <div className="bold">김진구 AI 강의</div>
+          <div className="bold">계획된 우연 AI 강의</div>
           <div className="xs muted">청소년상담사 3급 · 요점 정리</div>
         </span>
       </Link>

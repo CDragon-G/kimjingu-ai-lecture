@@ -31,7 +31,7 @@ function exportLocal() {
   const blob = new Blob([text], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = '김진구AI강의-학습기록.json';
+  a.download = '계획된우연AI강의-학습기록.json';
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }

@@ -1,7 +1,7 @@
 import LegalPage from '@/components/LegalPage';
 import { OPERATOR, TERMS_VERSION, blank } from '@/lib/legal';
 
-export const metadata = { title: '개인정보 처리방침 · 김진구 AI 강의' };
+export const metadata = { title: '개인정보 처리방침 · 계획된 우연 AI 강의' };
 
 export default function Privacy() {
   return (

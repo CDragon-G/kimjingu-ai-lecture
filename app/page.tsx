@@ -26,7 +26,7 @@ export default function Home() {
       <NativeHubRedirect />
       <div className="stack" style={{ gap: 10 }}>
         <div className="row" style={{ gap: 12 }}>
-          <span className="brand-mark" style={{ width: 44, height: 44, fontSize: 19 }}>김</span>
+          <span className="brand-mark" style={{ width: 44, height: 44, fontSize: 15 }}>우연</span>
           <div>
             <div className="eyebrow">김진구 × AI 강의 · 1차 회의(12/16) 반영</div>
             <h1 style={{ fontSize: 28, fontWeight: 800 }}>청소년상담사 3급, AI가 강의하는 요점 정리 과정</h1>
