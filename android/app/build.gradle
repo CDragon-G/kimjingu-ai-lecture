@@ -8,10 +8,10 @@ def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 android {
-    namespace = "com.kimjingu.ailecture"
+    namespace = "com.plannedhappenstance.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.kimjingu.ailecture"
+        applicationId "com.plannedhappenstance.app"
         minSdkVersion rootProject.ext.minSdkVersion
         // 스토어에 올릴 때마다 숫자가 커져야 해요. 자동 빌드는 실행 번호를 써요.
         versionCode = Integer.parseInt(System.getenv("APP_VERSION_CODE") ?: "1")

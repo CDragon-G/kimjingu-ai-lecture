@@ -18,7 +18,7 @@ setTimeout(() => { note('전체 시간 제한으로 끝냄'); process.exit(0); }
 const deviceShot = (name) => {
   try { writeFileSync(`${out}/${name}-device.png`, adb('exec-out', 'screencap', '-p')); } catch (e) { note(`기기 화면 실패 ${name}: ${e.message}`); }
 };
-const appPid = () => { try { return adb('shell', 'pidof', 'com.kimjingu.ailecture').toString().trim(); } catch { return ''; } };
+const appPid = () => { try { return adb('shell', 'pidof', 'com.plannedhappenstance.app').toString().trim(); } catch { return ''; } };
 
 let ws = null;
 let id = 0;
@@ -85,7 +85,7 @@ async function ensure() {
       // 앱이 닫혔으면 기록을 남기고 다시 켜서 다음 화면을 계속 봐요.
       report.relaunched = (report.relaunched || 0) + 1;
       note('앱이 닫혀 있어 다시 켜요');
-      try { adb('shell', 'am', 'start', '-n', 'com.kimjingu.ailecture/.MainActivity'); } catch {}
+      try { adb('shell', 'am', 'start', '-n', 'com.plannedhappenstance.app/.MainActivity'); } catch {}
       await sleep(12000);
     }
     try { await sleep(3000); await connect(); return true; } catch (e) { note('다시 연결 실패: ' + e.message); }

@@ -1,4 +1,4 @@
-package com.kimjingu.ailecture;
+package com.plannedhappenstance.app;
 
 import android.os.Bundle;
 import android.util.Log;
