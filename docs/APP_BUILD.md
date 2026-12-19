@@ -56,7 +56,12 @@ Capacitor 명령은 Node 24 이상이 필요해요.
   스토어 계정은 선생님 이름으로 열고(본인 확인은 선생님이 직접), 창용 님은 그 계정에 관리자로 초대받는 방식을 추천해요.
 - **앱 ID: `com.plannedhappenstance.app`로 확정 (2026-12-19)**. 교육학 등 다른 과목도 같은 앱에 넣을 수 있게 과목·사람 이름을 뺐어요.
 - **약관·개인정보 처리방침 확정**: 지금은 초안이에요(`lib/legal.ts` 운영자 정보 비어 있음). 두 스토어 모두 개인정보 처리방침 주소가 필요해요.
-- **로그인 메일 발송(SMTP)**: Supabase 기본 메일은 시간당 몇 통이라 심사·출시 전에 메일 발송 업체를 연결해야 해요.
+- **서비스 주소: `planned-happenstance.com` (2026-12-19 창용 님이 Vercel에서 구입)**. `plannedhappenstance.com`은 이미 주인이 있어서 하이픈 넣은 주소로 했어요. 앱 ID는 그대로 `com.plannedhappenstance.app`이에요.
+- **로그인 메일 발송(SMTP)**: Supabase 기본 메일은 시간당 몇 통이라 메일 발송 업체를 붙여요. 추천은 Resend(무료: 월 3,000통·하루 100통, 다음 단계 월 20달러에 5만 통).
+  1. resend.com 가입 → Domains → `planned-happenstance.com` 추가 → 나오는 DNS 기록을 Vercel → Domains → planned-happenstance.com → DNS Records에 그대로 넣고 Verify.
+  2. Resend → API Keys → 'Sending access' 키 만들기(이 키는 비밀번호라 다른 곳에 붙여 넣지 말기).
+  3. Supabase → Authentication → Emails → SMTP Settings: 켜기, Host `smtp.resend.com`, Port `465`, Username `resend`, Password = 위 키, Sender `noreply@planned-happenstance.com`.
+  4. Supabase → Authentication → Rate Limits에서 시간당 메일 수를 필요한 만큼 올리기.
 
 ### Google Play
 - 개발자 계정 등록비 25달러(한 번). 본인 확인이 필요해요.

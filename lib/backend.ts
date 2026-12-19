@@ -5,7 +5,7 @@
 
 export const SB_URL = (process.env.NEXT_PUBLIC_SUPABASE_URL || '').replace(/\/$/, '');
 export const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kimjingu-ai-lecture.vercel.app').replace(/\/$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.planned-happenstance.com').replace(/\/$/, '');
 
 // 안드로이드·iOS 앱(Capacitor) 안에서 돌고 있는지
 export function isNativeApp(): boolean {

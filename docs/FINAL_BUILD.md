@@ -28,7 +28,7 @@
 1. 이 서비스 전용 Supabase 프로젝트 만들기(서울 지역). 자람·클뮤 프로젝트와 섞지 않아요.
 2. `supabase/migrations/0001_init.sql`, `0002_admin.sql` 차례로 적용.
 3. Authentication → Email: 로그인 메일 템플릿(Magic Link)에 6자리 코드 `{{ .Token }}` 넣기. 앱에서는 링크보다 코드가 편해요.
-4. Authentication → URL Configuration: Site URL과 Redirect URL에 사이트 주소(`https://…/login/`) 넣기.
+4. Authentication → URL Configuration: Site URL은 `https://www.planned-happenstance.com`, Redirect URLs에 `https://www.planned-happenstance.com/**`, `https://planned-happenstance.com/**`, `https://kimjingu-ai-lecture.vercel.app/**` 넣기(2026-12-19 도메인 구입).
 5. 기본 메일 발송은 시간당 몇 통으로 제한돼 있어서, 출시 전에는 메일 발송 업체(SMTP)를 연결해요.
 6. Vercel 환경 변수 두 개 넣고 다시 배포.
 7. 창용 님 계정으로 로그인한 뒤 SQL 편집기에서 `update public.profiles set role = 'admin' where email = '…';`
