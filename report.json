@@ -1,0 +1,75 @@
+{
+  "steps": [
+    "02:46:16 연결됨 pid=2118 url=https://localhost/study/",
+    "02:46:22 02-study 완료 (link)",
+    "02:46:29 03-lectures 완료 (link)",
+    "02:46:35 04-play-dev01 완료 (link)",
+    "02:46:41 05-review 완료 (link)",
+    "02:46:47 06-login 완료 (link)",
+    "02:46:53 07-account 완료 (href)",
+    "02:47:06 09-reload-lectures 완료",
+    "02:47:25 홈에서 뒤로 키 점검 끝",
+    "02:47:25 끝"
+  ],
+  "log": [],
+  "start": {
+    "href": "https://localhost/study/",
+    "isApp": true,
+    "ua": "Mozilla/5.0 (Linux; Android 14; Android SDK built for x86_64 Build/UE1A.230829.036.A1; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36",
+    "w": 412,
+    "h": 818,
+    "dpr": 2.625,
+    "safeTop": "0px",
+    "text": "우연 계획된 우연 AI 강의 복습 로그인 청소년상담사 3급 · 요점 정리 과정 · 목표 80점 오늘의 학습 필기까지 D-284 예시 로그인하면 어느 기기에서나 이어져요 다음 강의 · 발달심리 01강 발달의 원리: 시험에 나오는 7가지 약 5~6분 · 칠판 판서 강의 · 장면 8개 · 검"
+  },
+  "02-study": {
+    "nav": "link",
+    "href": "https://localhost/study/",
+    "overflowX": 0,
+    "text": "우연 계획된 우연 AI 강의 복습 로그인 청소년상담사 3급 · 요점 정리 과정 · 목표 80점 오늘의 학습 필기까지 D-284 예시 로그인하면 어느 기기에서나 이어져요 다음 강의 · 발달심리 01강 발달의 원리: 시험에 나오는 7가지 약 5~6분 · 칠판 판서 강의 · 장면 8개 · 검수 전 초안 지금 들어 보기 오늘 복습 0개 강의를 들으며 확인 문제를 "
+  },
+  "03-lectures": {
+    "nav": "link",
+    "href": "https://localhost/lectures/",
+    "overflowX": 0,
+    "text": "우연 계획된 우연 AI 강의 복습 로그인 청소년상담사 3급 · 6과목 · 과목 → 단원 → 6분 요점 강의 AI 강의 청소년상담사 3급 전문상담교사 임용 (보조) 모든 강의는 선생님 기본서와 기출 5년 치로 만든 요점 정리 교재를 바탕으로 AI 음성으로 만들고, 선생님이 검수한 뒤에만 열려요. 지금 열린 01~04강은 선생님 검수 전, 틀을 보여 주는 시범"
+  },
+  "04-play-dev01": {
+    "nav": "link",
+    "href": "https://localhost/lectures/play/?id=dev01",
+    "overflowX": 0,
+    "text": "우연 계획된 우연 AI 강의 복습 로그인 청소년상담사 3급 · 발달심리 · 01강 · 검수 전 초안 ← 강의 목록 오늘 복습 ! 강의 오류 신고 ⌂ 홈 ▶ 강의 ❏ 카드 ? AI 질문 ◍ 내 계정"
+  },
+  "05-review": {
+    "nav": "link",
+    "href": "https://localhost/review/",
+    "overflowX": 0,
+    "text": "우연 계획된 우연 AI 강의 복습 로그인 AI 기능 4 · 간격 복습 · 섞어 복습 오늘 복습 오늘 복습 오늘 할 복습은 다 했어요 새 강의를 들으면 확인 문제가 여기 쌓여요. 강의별 숙달 발달심리 01강 · 발달의 원리: 시험에 나오는 7가지 숙달 0/9 숙달은 다른 날에 다시 확신하고 맞힌 문제예요. 이 기기에 저장된 기록으로 계산하고, 로그인하면 계정"
+  },
+  "06-login": {
+    "nav": "link",
+    "href": "https://localhost/login/",
+    "overflowX": 0,
+    "text": "우연 계획된 우연 AI 강의 청소년상담사 3급 · 요점 정리 로그인 · 가입 이메일로 6자리 코드를 보내 드려요. 처음이면 계정이 바로 만들어지고, 진도와 복습 기록이 어느 기기에서나 이어져요. 이용약관과 개인정보 처리방침을 읽었고 동의해요. (필수) 코드 받기 로그인하지 않아도 무료 체험 강의는 들을 수 있어요. 그때 기록은 이 기기에만 남고, 나중에 로"
+  },
+  "07-account": {
+    "nav": "href",
+    "href": "https://localhost/account/",
+    "overflowX": 0,
+    "text": "우연 계획된 우연 AI 강의 복습 로그인 내 계정 학습 기록 로그인하면 어느 기기에서나 이어서 공부할 수 있어요 지금까지 이 기기에서 한 진도·복습·노트는 로그인하면 계정으로 옮겨져요. 로그인 · 가입 학습 기록 복사 이 기기 기록 지우기 ⌂ 홈 ▶ 강의 ❏ 카드 ? AI 질문 ◍ 내 계정"
+  },
+  "09-reload-lectures": {
+    "href": "https://localhost/lectures/",
+    "text": "우연 계획된 우연 AI 강의 복습 로그인 청소년상담사 3급 · 6과목 · 과목 → 단원 → 6분 요점 강의 AI 강의 청소년상담사 3급 전문상담교사 임용 (보조) 모든 강의는 선생님 기본서와 기출 5년 치로 만든 요점 정리 교재를 바탕으로 AI 음성으로 만들고, 선생님이 검수한 뒤에만 "
+  },
+  "iframe": {
+    "src": "/lec/dev01.html",
+    "h": 2984,
+    "inner": "청소년상담사 3급 › 발달심리 › 01강 · 약 5~6분 발달의 원리: 시험에 나오는 7가지 칠판 판서 강의 + 장면별 확인 문제 + 간격 복습 검수 전 초안 · 기본서 반영 전 진도 0 / 8 장면 숙달한 개념 0 / 9 오늘 복습 다 했어요 연속 학습 1일째 🔥 1 / 8 · AI"
+  },
+  "afterBack": "https://localhost/lectures/",
+  "beforeHomeBack": "https://localhost/study/",
+  "pidAfterHomeBack": "2118",
+  "focusAfterHomeBack": "mCurrentFocus=Window{991e600 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}",
+  "pidAtEnd": "2118"
+}
