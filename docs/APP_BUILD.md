@@ -79,7 +79,7 @@ Capacitor 명령은 Node 24 이상이 필요해요.
   2. App Store Connect → 앱 → + 신규 앱: 플랫폼 iOS, 이름 '계획된 우연 AI 강의', 기본 언어 한국어, 번들 ID 위에서 등록한 것, SKU 예 `planned-ai-lecture`.
   3. App Store Connect → 사용자 및 액세스 → 통합 → App Store Connect API → 팀 키 만들기(권한 '관리자'). `.p8` 파일은 한 번만 받을 수 있어요.
   4. GitHub Secrets 4개: `APPSTORE_KEY_ID`(키 ID), `APPSTORE_ISSUER_ID`(발급자 ID), `APPSTORE_API_KEY_P8`(.p8 파일을 메모장으로 열어 전체 복사), `APPLE_TEAM_ID`(developer.apple.com → 멤버십 세부사항의 팀 ID).
-  5. Actions → `ios-release` → Run workflow. 끝나고 10~30분 뒤 TestFlight에 보여요. 암호화 질문은 Info.plist에 '해당 없음'(ITSAppUsesNonExemptEncryption=false)으로 넣어 두었어요.
+  5. Actions → `ios-release` → Run workflow. 끝나고 10~30분 뒤 TestFlight에 보여요. (2026-12-20 1.0.0 업로드 성공. archive는 서명 없이 만들고 export 단계에서 배포용으로 자동 서명해요. 개발용 서명은 등록 기기가 없어 실패해요.) 암호화 질문은 Info.plist에 '해당 없음'(ITSAppUsesNonExemptEncryption=false)으로 넣어 두었어요.
 - 심사에서 볼 것: 앱 안 회원 탈퇴(있음), 개인정보 처리방침, 웹사이트를 그냥 감싼 앱이 아닌지(강의 파일이 앱 안에 들어 있고 기록이 기기에 남는 점을 설명).
 
 ### 결제 (2026-12-19 창용 님 결정)
