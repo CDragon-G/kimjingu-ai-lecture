@@ -101,7 +101,7 @@ try {
   process.exit(1);
 }
 
-report.start = await evalJs(`({ href: location.href, isApp: document.documentElement.classList.contains('is-app'), ua: navigator.userAgent, w: innerWidth, h: innerHeight,
+report.start = await evalJs(`({ bottomNav: [...document.querySelectorAll('.s-bottom a')].map(a => a.textContent.trim()).join(' | '), href: location.href, isApp: document.documentElement.classList.contains('is-app'), ua: navigator.userAgent, w: innerWidth, h: innerHeight,
   dpr: devicePixelRatio, safeTop: getComputedStyle(document.body).paddingTop, text: document.body.innerText.replace(/\\s+/g, ' ').slice(0, 160) })`);
 save();
 await webShot('01-start');

@@ -17,11 +17,11 @@ export default function Review() {
         <h1 className="page-title">오늘 복습</h1>
       </div>
       <ReviewToday />
-      <div className="stack" style={{ gap: 4 }}>
+      <div className="stack app-hide" style={{ gap: 4 }}>
         <h2 className="section-title">정식 서비스에서 더해질 화면 <span className="ex">예시</span></h2>
         <span className="small muted">강의가 늘고 기출 문제가 들어오면 단원별 정답률로 약한 단원을 골라 강의와 카드를 묶어 추천해요. 아래 숫자는 예시예요.</span>
       </div>
-      <div className="grid-2">
+      <div className="grid-2 app-hide">
         <div className="card stack">
           <div className="row-between"><span className="bold">단원별 정답률</span><span className="ex">예시</span></div>
           {units.map((u) => (

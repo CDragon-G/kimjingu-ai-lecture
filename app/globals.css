@@ -311,3 +311,6 @@ body::before {
 @media (max-width: 400px) {
   .topbar-actions .btn.ghost:first-child { display: none; }
 }
+
+/* 앱(스토어 심사)에서는 예시·준비 중인 기능을 숨겨요. 웹에서는 그대로 보여요. */
+.is-app .app-hide { display: none !important; }

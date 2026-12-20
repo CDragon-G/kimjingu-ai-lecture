@@ -45,21 +45,21 @@ export default function CardsView({ initialSet = 'cheong' }: { initialSet?: 'che
           <div className="eyebrow">{set === 'cheong' ? '청소년상담사 3급 · 강의와 연결된 카드' : '전문상담교사 임용 · 보조 메뉴'}</div>
           <h1 className="page-title">{set === 'cheong' ? '암기카드' : '임용 암기카드'}</h1>
         </div>
-        <div className="row wrap" style={{ gap: 6 }}>
+        <div className="row wrap app-hide" style={{ gap: 6 }}>
           <button className={'btn sm ' + (set === 'cheong' ? 'primary' : '')} onClick={() => { setSet('cheong'); setTab('cards'); setI(0); setBack(false); }}>청상 3급</button>
           <button className={'btn sm ' + (set === 'imyong' && tab === 'cards' ? 'primary' : '')} onClick={() => { setSet('imyong'); setTab('cards'); setI(0); setBack(false); }}>임용 카드</button>
           <button className={'btn sm ' + (set === 'imyong' && tab === 'pairs' ? 'primary' : '')} onClick={() => { setSet('imyong'); setTab('pairs'); }}>임용 변별 묶음</button>
         </div>
       </div>
       {set === 'cheong' ? (
-        <div className="notice small">시범 강의 &lsquo;발달의 원리&rsquo;를 다 들으면 이 카드 9장이 복습 목록에 들어가요. 기본서가 오면 문장을 교재에 맞춰 바꿔요.</div>
+        <div className="notice small app-hide">시범 강의 &lsquo;발달의 원리&rsquo;를 다 들으면 이 카드 9장이 복습 목록에 들어가요. 기본서가 오면 문장을 교재에 맞춰 바꿔요.</div>
       ) : (
         <div className="notice amber small">임용 암기카드는 선생님 기본서 PDF를 받으면 바로 시작해요. 가격은 창용 선생님이 정하고 수익을 나눠요(비율은 확인 필요). 아래 카드는 형식 예시예요.</div>
       )}
 
       {tab === 'cards' && (
         <div className="stack" style={{ maxWidth: 640 }}>
-          <div className="row-between small"><span className="muted">{c.tag}</span><span className="muted">오늘 {done} / 42장 <span className="ex">예시</span></span></div>
+          <div className="row-between small"><span className="muted">{c.tag}</span><span className="muted">오늘 {done} / 42장 <span className="ex app-hide">예시</span></span></div>
           <div className="bar"><span style={{ width: (done / 42) * 100 + '%' }} /></div>
           <button className={'flash' + (back ? ' back' : '')} onClick={() => setBack((b) => !b)} aria-label="카드 뒤집기">
             <span className="eyebrow">{back ? '답' : '질문'}</span>

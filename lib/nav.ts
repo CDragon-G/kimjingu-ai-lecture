@@ -9,15 +9,15 @@ export const studentNav: { group: string; items: NavItem[] }[] = [
       { href: '/lectures', label: 'AI 강의', icon: '▶', short: '강의' },
       { href: '/cards', label: '암기카드', icon: '❏', short: '카드' },
       { href: '/review', label: '오늘 복습', icon: '◎', short: '복습' },
-      { href: '/ask', label: '교재 기반 AI 질문', icon: '?', short: 'AI 질문' },
-      { href: '/counsel', label: '2차 면접 연습', icon: '◌' },
+      { href: '/ask', label: '교재 기반 AI 질문', icon: '?', short: 'AI 질문', webOnly: true },
+      { href: '/counsel', label: '2차 면접 연습', icon: '◌', webOnly: true },
     ],
   },
   {
     group: '전문상담교사 임용 (보조)',
     items: [
-      { href: '/cards/imyong', label: '임용 암기카드', icon: '❐' },
-      { href: '/essay', label: '서술형 답안 첨삭', icon: '✎' },
+      { href: '/cards/imyong', label: '임용 암기카드', icon: '❐', webOnly: true },
+      { href: '/essay', label: '서술형 답안 첨삭', icon: '✎', webOnly: true },
     ],
   },
   {
@@ -33,7 +33,8 @@ export const studentBottom: NavItem[] = [
   { href: '/study', label: '홈', icon: '⌂' },
   { href: '/lectures', label: '강의', icon: '▶' },
   { href: '/cards', label: '카드', icon: '❏' },
-  { href: '/ask', label: 'AI 질문', icon: '?' },
+  { href: '/ask', label: 'AI 질문', icon: '?', webOnly: true },
+  { href: '/review', label: '복습', icon: '◎', appOnly: true },
   { href: '/plans', label: '이용권', icon: '₩', webOnly: true },
   { href: '/account', label: '내 계정', icon: '◍', appOnly: true },
 ];

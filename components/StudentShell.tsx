@@ -34,7 +34,7 @@ export default function StudentShell({ children }: { children: React.ReactNode }
             <div className="brand-sub">청소년상담사 3급 · 요점 정리</div>
           </span>
         </Link>
-        {studentNav.map((g) => (
+        {studentNav.filter((g) => g.items.some(shown)).map((g) => (
           <div key={g.group} style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             <div className="nav-group">{g.group}</div>
             {g.items.filter(shown).map((it) => (

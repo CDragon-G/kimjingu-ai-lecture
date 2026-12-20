@@ -21,14 +21,14 @@ export default function StudyHome() {
           <h1 className="page-title">오늘의 학습</h1>
         </div>
         <div className="row wrap" style={{ gap: 8 }}>
-          <span className="chip amber">필기까지 D-284 <span className="ex" style={{ marginLeft: 2 }}>예시</span></span>
+          <span className="chip amber app-hide">필기까지 D-284 <span className="ex" style={{ marginLeft: 2 }}>예시</span></span>
           <AccountStatusChip />
         </div>
       </div>
 
       <StudyToday />
 
-      <div className="card stack" style={{ borderColor: '#cfe4df', background: '#f4faf8' }}>
+      <div className="card stack app-hide" style={{ borderColor: '#cfe4df', background: '#f4faf8' }}>
         <div className="row-between wrap">
           <div className="row"><span className="chip">AI 추천</span><span className="bold">약점 맞춤 묶음</span><span className="ex">예시</span></div>
           <Link href="/review" className="small bold" style={{ color: 'var(--brand)' }}>왜 이걸 추천했나요? →</Link>
@@ -37,7 +37,7 @@ export default function StudyHome() {
       </div>
 
       <div className="grid-2">
-        <div className="card stack">
+        <div className="card stack app-hide">
           <h2 className="section-title">과목별 진도 <span className="ex">예시</span></h2>
           <span className="xs muted">필기는 6과목(필수 5 + 선택 1), 과목마다 25문항이에요. 과목당 40점 이상, 평균 60점 이상이면 합격이에요.</span>
           {subjects.map((s) => (
@@ -48,7 +48,7 @@ export default function StudyHome() {
           ))}
         </div>
         <div className="stack">
-          <div className="card stack">
+          <div className="card stack app-hide">
             <h2 className="section-title">AI 도우미</h2>
             <Link href="/ask" className="row-between" style={{ padding: '6px 0' }}><span><b>교재 기반 AI 질문</b><div className="xs muted">답에 교재 쪽수를 붙여 드려요</div></span><span className="muted">→</span></Link>
             <div className="divider" />
