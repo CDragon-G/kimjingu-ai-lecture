@@ -74,7 +74,12 @@ Capacitor 명령은 Node 24 이상이 필요해요.
 
 ### Apple App Store
 - Apple Developer Program 연 99달러. 실제 아이폰 설치·TestFlight·심사 제출에 필요해요.
-- 서명·업로드는 맥이 있으면 Xcode로, 없으면 GitHub Actions(맥 빌드)에 인증서를 넣어 할 수 있어요. 계정이 생기면 이어서 붙여요.
+- 서명·업로드: GitHub Actions `ios-release`(손으로 실행)가 출시용으로 빌드해 TestFlight에 올려요. 맥이 없어도 돼요.
+  1. developer.apple.com → Certificates, Identifiers & Profiles → Identifiers → + → App IDs → App → Bundle ID `com.plannedhappenstance.app`(Explicit) 등록.
+  2. App Store Connect → 앱 → + 신규 앱: 플랫폼 iOS, 이름 '계획된 우연 AI 강의', 기본 언어 한국어, 번들 ID 위에서 등록한 것, SKU 예 `planned-ai-lecture`.
+  3. App Store Connect → 사용자 및 액세스 → 통합 → App Store Connect API → 팀 키 만들기(권한 '관리자'). `.p8` 파일은 한 번만 받을 수 있어요.
+  4. GitHub Secrets 4개: `APPSTORE_KEY_ID`(키 ID), `APPSTORE_ISSUER_ID`(발급자 ID), `APPSTORE_API_KEY_P8`(.p8 파일을 메모장으로 열어 전체 복사), `APPLE_TEAM_ID`(developer.apple.com → 멤버십 세부사항의 팀 ID).
+  5. Actions → `ios-release` → Run workflow. 끝나고 10~30분 뒤 TestFlight에 보여요. 암호화 질문은 Info.plist에 '해당 없음'(ITSAppUsesNonExemptEncryption=false)으로 넣어 두었어요.
 - 심사에서 볼 것: 앱 안 회원 탈퇴(있음), 개인정보 처리방침, 웹사이트를 그냥 감싼 앱이 아닌지(강의 파일이 앱 안에 들어 있고 기록이 기기에 남는 점을 설명).
 
 ### 결제 (2026-12-19 창용 님 결정)
