@@ -77,7 +77,7 @@ export default function Lectures() {
         <div className="eyebrow">청소년상담사 3급 · 6과목 · 과목 → 단원 → 6분 요점 강의</div>
         <h1 className="page-title">AI 강의</h1>
       </div>
-      <div className="row wrap" style={{ gap: 8 }}>
+      <div className="row wrap app-hide" style={{ gap: 8 }}>
         {names.map((n) => (
           <button key={n} className={'btn sm ' + (n === exam ? 'primary' : '')} onClick={() => setExam(n)}>{n}</button>
         ))}
