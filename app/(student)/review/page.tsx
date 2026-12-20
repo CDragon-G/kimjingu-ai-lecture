@@ -13,7 +13,7 @@ export default function Review() {
   return (
     <div className="stack-lg">
       <div>
-        <div className="eyebrow">AI 기능 4 · 간격 복습 · 섞어 복습</div>
+        <div className="eyebrow">간격 복습 · 섞어 복습</div>
         <h1 className="page-title">오늘 복습</h1>
       </div>
       <ReviewToday />
