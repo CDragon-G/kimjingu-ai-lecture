@@ -498,7 +498,18 @@ document.addEventListener('keydown',e=>{const tg=e.target.tagName;if(tg==='TEXTA
  if(e.key===' '){e.preventDefault();$('play').click()}else if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click()});
 window.addEventListener('pagehide',()=>{if(synth)synth.cancel();audio.pause()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&gPull()){save();renderAll()}});
-const post=()=>{try{parent.postMessage({type:'lecture-height',h:Math.ceil(document.body.getBoundingClientRect().height)},'*')}catch(e){}};
+/* 크게 보기: 사이트·앱 안(iframe)에서는 바깥 화면에 알려 화면 전체로 넓히고, 따로 연 창에서는 브라우저 전체 화면을 써요. */
+const inFrame=(()=>{try{return window.parent!==window}catch(e){return true}})();let fsOn=false;
+function setFs(on){fsOn=on;document.documentElement.classList.toggle('fs',on);const b=$('fsb');b.textContent=on?'✕ 닫기':'⛶ 크게';b.setAttribute('aria-label',on?'전체 화면 닫기':'전체 화면');
+ if(inFrame){try{parent.postMessage({type:'lecture-fs',on},'*')}catch(e){}}
+ else{const d=document.documentElement;try{if(on&&d.requestFullscreen&&!document.fullscreenElement)d.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
+ setTimeout(fit,60);setTimeout(fit,400)}
+$('fsb').onclick=()=>setFs(!fsOn);
+window.addEventListener('message',e=>{const d=e.data;if(d&&d.type==='lecture-fs-exit'&&fsOn)setFs(false)});
+document.addEventListener('fullscreenchange',()=>{if(!inFrame&&!document.fullscreenElement&&fsOn)setFs(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fsOn)setFs(false)});
+window.addEventListener('resize',()=>setTimeout(fit,60));
+const post=()=>{if(fsOn)return;try{parent.postMessage({type:'lecture-height',h:Math.ceil(document.body.getBoundingClientRect().height)},'*')}catch(e){}};
 new ResizeObserver(post).observe(document.body);
 
 /* ---------- 시작: 지난번 멈춘 곳부터 ---------- */

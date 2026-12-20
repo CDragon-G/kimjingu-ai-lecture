@@ -166,6 +166,31 @@ textarea.nt:focus{outline:3px solid var(--brand2);outline-offset:1px}
 .ovcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .resume{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
+
+/* ---- 휴대폰(좁은 화면) ---- */
+@media (max-width:640px){
+ .wrap{padding:12px 10px 32px;gap:12px}
+ .top{order:-2}.player{order:-1}
+ .chip.tier{display:none}
+ .player{border-radius:14px}
+ /* 확인 문제는 칠판을 덮지 않고 칠판 아래에 펼쳐요 */
+ .ov{position:static;background:#101816;padding:10px 8px 12px}
+ .box{max-height:none;width:100%}
+}
+/* ---- 전체 화면(크게 보기): 휴대폰을 세로로 들고 있으면 칠판을 가로로 돌려 꽉 채워요 ---- */
+html.fs,html.fs body{overflow:hidden;height:100%;background:#000}
+html.fs .wrap{padding:0;max-width:none;gap:0}
+html.fs .wrap>:not(#player){display:none!important}
+html.fs #player{--fw:100vw;--fh:100vh;position:fixed;top:0;left:0;width:var(--fw);height:var(--fh);border-radius:0;z-index:50;background:#000;justify-content:center}
+@supports (height:100dvh){html.fs #player{--fh:100dvh}}
+html.fs .boardwrap{width:min(var(--fw),calc((var(--fh) - 112px) * 1000 / 620));margin:0 auto;flex:0 0 auto}
+html.fs .cap,html.fs .ctrl{width:100%}
+html.fs .ov{position:absolute;inset:0;background:rgba(16,24,22,.92);padding:16px}
+html.fs .box{max-height:100%;width:min(560px,100%)}
+@media (orientation:portrait){
+ html.fs #player{--fw:100vh;--fh:100vw;left:100vw;transform:rotate(90deg);transform-origin:top left}
+ @supports (height:100dvh){html.fs #player{--fw:100dvh}}
+}
 </style>
 </head>
 <body>
@@ -204,6 +229,7 @@ textarea.nt:focus{outline:3px solid var(--brand2);outline-offset:1px}
       <button id="sceneCards" class="tool" aria-label="이 장면 카드">🃏 카드</button>
       <button id="capBtn" class="tool" aria-pressed="true">자막 켬</button>
       <button id="voice">🔊 음성</button>
+      <button id="fsb" class="tool" aria-label="전체 화면">⛶ 크게</button>
     </div>
     <div class="ov" id="ov" hidden><div class="box" id="box"></div></div>
   </div>

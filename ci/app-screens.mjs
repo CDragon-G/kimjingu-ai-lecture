@@ -149,6 +149,21 @@ if (await ensure()) {
       try { return { src: f.getAttribute('src'), h: f.clientHeight, inner: (f.contentDocument?.body?.innerText || '').replace(/\\s+/g,' ').slice(0, 160) } } catch (e) { return String(e) } })()`);
     save();
     await webShot('04b-play-loaded');
+    // 크게 보기: 강의 안 '크게' 버튼을 누르면 화면 전체로 넓어지고, 뒤로 키를 누르면 원래대로 돌아와요.
+    report.fsClick = await evalJs(`(() => { const d = document.querySelector('iframe')?.contentDocument; const b = d && d.getElementById('fsb'); if (!b) return 'fsb 없음'; b.click(); return 'clicked' })()`);
+    await sleep(2500);
+    report.fsOn = await evalJs(`(() => { const f = document.querySelector('iframe'); const d = f.contentDocument; const p = d.getElementById('player');
+      return { pos: getComputedStyle(f).position, fw: f.clientWidth, fh: f.clientHeight, htmlFs: d.documentElement.classList.contains('fs'), pw: p.clientWidth, ph: p.clientHeight, bw: d.getElementById('bw').clientWidth, rot: getComputedStyle(p).transform } })()`);
+    save();
+    await webShot('04c-fullscreen');
+    deviceShot('04c-fullscreen');
+    try { adb('shell', 'input', 'keyevent', '4'); } catch (e) { note('뒤로 키 실패: ' + e.message); }
+    await sleep(2500);
+    if (await ensure()) {
+      report.fsAfterBack = await evalJs(`(() => { const f = document.querySelector('iframe'); return { href: location.href, pos: f ? getComputedStyle(f).position : 'no iframe', htmlFs: f ? f.contentDocument.documentElement.classList.contains('fs') : null } })()`);
+      save();
+      await webShot('04d-fs-back');
+    }
   }
 }
 

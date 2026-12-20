@@ -55,11 +55,11 @@ export default function StudentShell({ children }: { children: React.ReactNode }
       </aside>
       <div>
         <header className="s-topbar">
-          <Link href="/study" className="row">
+          <Link href="/study" className="row topbar-brand">
             <span className="brand-mark" style={{ width: 30, height: 30, fontSize: 11 }}>우연</span>
-            <span className="bold">계획된 우연 AI 강의</span>
+            <span className="bold topbar-name">계획된 우연 AI 강의</span>
           </Link>
-          <div className="row" style={{ gap: 6 }}>
+          <div className="row topbar-actions" style={{ gap: 6 }}>
             <Link href="/review" className="btn sm ghost">복습</Link>
             <AccountChip compact />
             {showAdmin && <Link href="/admin" className="btn sm soft">관리자</Link>}

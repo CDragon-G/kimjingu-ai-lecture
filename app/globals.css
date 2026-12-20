@@ -300,3 +300,14 @@ body::before {
 .is-app .app-only { display: inline; }
 /* 앱에서는 첫 소개 화면(/)을 보여 주지 않고 곧바로 다른 화면으로 넘어가요. */
 .is-app .hub-page { visibility: hidden; }
+
+/* 좁은 화면 머리글: 앱 이름은 한 줄로 줄이고, 버튼 글자는 쪼개지지 않게 해요.
+   앱에서는 아래 탭에 같은 메뉴가 있어서 머리글 버튼을 숨겨요. */
+.topbar-brand { min-width: 0; flex: 1 1 auto; flex-wrap: nowrap; }
+.topbar-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.topbar-actions { flex: 0 0 auto; flex-wrap: nowrap; }
+.topbar-actions .btn { white-space: nowrap; }
+.is-app .topbar-actions { display: none; }
+@media (max-width: 400px) {
+  .topbar-actions .btn.ghost:first-child { display: none; }
+}
