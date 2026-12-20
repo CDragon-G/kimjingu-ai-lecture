@@ -15,7 +15,7 @@
 | 개인정보 처리방침 | https://www.planned-happenstance.com/privacy/ |
 | 이용약관 | https://www.planned-happenstance.com/terms/ |
 | 지원(문의) 사이트 | https://www.planned-happenstance.com |
-| 문의 이메일 | 운영자 정보가 정해지면 넣기 (지금은 창용 님 계정 메일로 임시 가능) |
+| 문의 이메일 | plannedhappenstance.ai@gmail.com (2026-12-20, Play 연락처·계정 삭제 안내·약관 문의에 같이 씀) |
 | 대상 연령 | 18세 이상 (청소년상담사 수험생) |
 
 ### 짧은 소개 (구글 80자 / 애플 부제 30자)

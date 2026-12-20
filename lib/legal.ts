@@ -8,7 +8,7 @@ export const OPERATOR = {
   bizNo: '',
   mailOrderNo: '',
   address: '',
-  email: '',
+  email: 'plannedhappenstance.ai@gmail.com', // 문의용(2026-12-20 창용 님이 만든 주소)
   phone: '',
   privacyOfficer: '',
 };
