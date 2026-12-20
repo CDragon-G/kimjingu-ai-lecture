@@ -183,8 +183,12 @@ html.fs .wrap{padding:0;max-width:none;gap:0}
 html.fs .wrap>:not(#player){display:none!important}
 html.fs #player{--fw:100vw;--fh:100vh;position:fixed;top:0;left:0;width:var(--fw);height:var(--fh);border-radius:0;z-index:50;background:#000;justify-content:center}
 @supports (height:100dvh){html.fs #player{--fh:100dvh}}
-html.fs .boardwrap{width:min(var(--fw),calc((var(--fh) - 112px) * 1000 / 620));margin:0 auto;flex:0 0 auto}
-html.fs .cap,html.fs .ctrl{width:100%}
+html.fs .boardwrap{width:min(var(--fw),calc(var(--fh) * 1000 / 620));margin:0 auto;flex:0 0 auto;border-bottom:0}
+/* 크게 보기에서는 칠판을 화면 높이만큼 키우고, 자막·조작 줄은 칠판 위에 반투명으로 겹쳐요. 재생 중 3초 동안 손대지 않으면 조작 줄이 숨고, 화면을 누르면 다시 나와요. */
+html.fs .cap{position:absolute;left:0;right:0;bottom:58px;z-index:8;background:rgba(8,14,12,.72);min-height:0;transition:bottom .25s}
+html.fs .ctrl{position:absolute;left:0;right:0;bottom:0;z-index:8;background:rgba(6,10,9,.86);flex-wrap:nowrap;overflow-x:auto;transition:opacity .25s}
+html.fs #player.idle .ctrl{opacity:0;pointer-events:none}
+html.fs #player.idle .cap{bottom:0}
 html.fs .ov{position:absolute;inset:0;background:rgba(16,24,22,.92);padding:16px}
 html.fs .box{max-height:100%;width:min(560px,100%)}
 @media (orientation:portrait){
@@ -1025,8 +1029,11 @@ const inFrame=(()=>{try{return window.parent!==window}catch(e){return true}})();
 function setFs(on){fsOn=on;document.documentElement.classList.toggle('fs',on);const b=$('fsb');b.textContent=on?'✕ 닫기':'⛶ 크게';b.setAttribute('aria-label',on?'전체 화면 닫기':'전체 화면');
  if(inFrame){try{parent.postMessage({type:'lecture-fs',on},'*')}catch(e){}}
  else{const d=document.documentElement;try{if(on&&d.requestFullscreen&&!document.fullscreenElement)d.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
- setTimeout(fit,60);setTimeout(fit,400)}
+ if(!on)$('player').classList.remove('idle');else wake();setTimeout(fit,60);setTimeout(fit,400)}
 $('fsb').onclick=()=>setFs(!fsOn);
+let idleT=0;const wake=()=>{$('player').classList.remove('idle');clearTimeout(idleT);if(fsOn)idleT=setTimeout(()=>{if(fsOn&&playing&&$('ov').hidden)$('player').classList.add('idle')},3000)};
+['pointerdown','pointermove','keydown'].forEach(ev=>$('player').addEventListener(ev,wake,{passive:true}));
+$('bw').addEventListener('click',()=>{if(fsOn&&$('player').classList.contains('idle'))wake()});
 window.addEventListener('message',e=>{const d=e.data;if(d&&d.type==='lecture-fs-exit'&&fsOn)setFs(false)});
 document.addEventListener('fullscreenchange',()=>{if(!inFrame&&!document.fullscreenElement&&fsOn)setFs(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fsOn)setFs(false)});

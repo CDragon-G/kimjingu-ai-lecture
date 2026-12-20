@@ -503,8 +503,11 @@ const inFrame=(()=>{try{return window.parent!==window}catch(e){return true}})();
 function setFs(on){fsOn=on;document.documentElement.classList.toggle('fs',on);const b=$('fsb');b.textContent=on?'✕ 닫기':'⛶ 크게';b.setAttribute('aria-label',on?'전체 화면 닫기':'전체 화면');
  if(inFrame){try{parent.postMessage({type:'lecture-fs',on},'*')}catch(e){}}
  else{const d=document.documentElement;try{if(on&&d.requestFullscreen&&!document.fullscreenElement)d.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
- setTimeout(fit,60);setTimeout(fit,400)}
+ if(!on)$('player').classList.remove('idle');else wake();setTimeout(fit,60);setTimeout(fit,400)}
 $('fsb').onclick=()=>setFs(!fsOn);
+let idleT=0;const wake=()=>{$('player').classList.remove('idle');clearTimeout(idleT);if(fsOn)idleT=setTimeout(()=>{if(fsOn&&playing&&$('ov').hidden)$('player').classList.add('idle')},3000)};
+['pointerdown','pointermove','keydown'].forEach(ev=>$('player').addEventListener(ev,wake,{passive:true}));
+$('bw').addEventListener('click',()=>{if(fsOn&&$('player').classList.contains('idle'))wake()});
 window.addEventListener('message',e=>{const d=e.data;if(d&&d.type==='lecture-fs-exit'&&fsOn)setFs(false)});
 document.addEventListener('fullscreenchange',()=>{if(!inFrame&&!document.fullscreenElement&&fsOn)setFs(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fsOn)setFs(false)});
