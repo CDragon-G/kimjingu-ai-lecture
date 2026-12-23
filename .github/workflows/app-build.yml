@@ -77,6 +77,8 @@ jobs:
           script: bash ci/emulator-run.sh
       - name: 화면을 ci-app-screens 브랜치에 올리기
         run: |
+          # 캡처 브랜치는 따로 초기화하므로 Vercel 배포 제외 설정도 함께 넣어요.
+          cp vercel.json app-screens/vercel.json
           cd app-screens
           git init -q -b ci-app-screens
           git config user.name "app-build bot"
@@ -147,6 +149,8 @@ jobs:
           xcrun simctl terminate "$UDID" com.plannedhappenstance.app || true
           sleep 2
           xcrun simctl list devices | grep Booted > ios-screens/device.txt
+          # 캡처 브랜치는 따로 초기화하므로 Vercel 배포 제외 설정도 함께 넣어요.
+          cp vercel.json ios-screens/vercel.json
           cd ios-screens
           git init -q -b ci-app-screens-ios
           git config user.name "app-build bot"
