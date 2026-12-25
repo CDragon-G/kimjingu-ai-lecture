@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import StudyToday from '@/components/StudyToday';
 import AccountStatusChip from '@/components/AccountStatusChip';
+import GuideVideo from '@/components/GuideVideo';
 
 // 청소년상담사 3급 필기: 필수 5과목 + 선택 1과목, 과목별 25문항
 const subjects = [
@@ -26,6 +27,7 @@ export default function StudyHome() {
         </div>
       </div>
 
+      <GuideVideo topic="lecture" />
       <StudyToday />
 
       <div className="card stack app-hide" style={{ borderColor: '#cfe4df', background: '#f4faf8' }}>

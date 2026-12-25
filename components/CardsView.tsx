@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import GuideVideo from '@/components/GuideVideo';
 
 const cheongCards = [
   { tag: '발달심리 · 발달의 원리', q: '두미 방향이란?', a: '머리에서 발 쪽으로 발달이 진행됨. 예: 목 가누기 → 앉기 → 걷기' },
@@ -51,6 +52,7 @@ export default function CardsView({ initialSet = 'cheong' }: { initialSet?: 'che
           <button className={'btn sm ' + (set === 'imyong' && tab === 'pairs' ? 'primary' : '')} onClick={() => { setSet('imyong'); setTab('pairs'); }}>임용 변별 묶음</button>
         </div>
       </div>
+      {set === 'imyong' && tab === 'cards' && <GuideVideo topic="imyong" />}
       {set === 'cheong' ? (
         <div className="notice small app-hide">시범 강의 &lsquo;발달의 원리&rsquo;를 다 들으면 이 카드 9장이 복습 목록에 들어가요. 기본서가 오면 문장을 교재에 맞춰 바꿔요.</div>
       ) : (
