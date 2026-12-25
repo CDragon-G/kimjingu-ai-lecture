@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import ImyongCardsLink from '@/components/ImyongCardsLink';
 import GuideVideo from '@/components/GuideVideo';
 
 const cheongCards = [
@@ -52,11 +53,11 @@ export default function CardsView({ initialSet = 'cheong' }: { initialSet?: 'che
           <button className={'btn sm ' + (set === 'imyong' && tab === 'pairs' ? 'primary' : '')} onClick={() => { setSet('imyong'); setTab('pairs'); }}>임용 변별 묶음</button>
         </div>
       </div>
-      {set === 'imyong' && tab === 'cards' && <GuideVideo topic="imyong" />}
+      {set === 'imyong' && tab === 'cards' && <><ImyongCardsLink /><GuideVideo topic="imyong" /></>}
       {set === 'cheong' ? (
         <div className="notice small app-hide">시범 강의 &lsquo;발달의 원리&rsquo;를 다 들으면 이 카드 9장이 복습 목록에 들어가요. 기본서가 오면 문장을 교재에 맞춰 바꿔요.</div>
       ) : (
-        <div className="notice amber small">임용 암기카드는 선생님 기본서 PDF를 받으면 바로 시작해요. 가격은 창용 선생님이 정하고 수익을 나눠요(비율은 확인 필요). 아래 카드는 형식 예시예요.</div>
+        <div className="notice small">{tab === 'cards' ? '아래는 가볍게 넘겨 보는 예시예요. 반복해서 놓친 표현은 위의 집중 복습에서 답을 쓰면 집계돼요.' : '비슷한 개념의 차이를 비교해 보세요.'}</div>
       )}
 
       {tab === 'cards' && (

@@ -1042,14 +1042,17 @@ const post=()=>{if(fsOn)return;try{parent.postMessage({type:'lecture-height',h:M
 new ResizeObserver(post).observe(document.body);
 
 /* ---------- 시작: 지난번 멈춘 곳부터 ---------- */
-if(DB.idx>0&&DB.idx<segs.length)idx=DB.idx;
+const requestedScene=Number(new URLSearchParams(location.search).get('fromScene'));
+const fromQuiz=Number.isInteger(requestedScene)&&requestedScene>=2&&requestedScene<=S.length&&firstOf(requestedScene-1)>=0;
+if(fromQuiz)idx=firstOf(requestedScene-1);
+else if(DB.idx>0&&DB.idx<segs.length)idx=DB.idx;
 // ?board=3 → 3장면 판서를 끝까지 그린 모습(제작할 때 글자 위치 확인용, 기록은 안 바뀜)
 const PV=(()=>{const m=/[?&]board=(\d{1,2})/.exec(location.search);return m?Math.min(S.length,Math.max(1,+m[1]))-1:-1})();
 if(PV>=0)idx=lastOf(PV);
 renderAll();
 // 글꼴이 다 오면 장면을 그려요(밑줄 위치가 글꼴에 따라 달라져서)
 const start=()=>{board=null;applyBoard(idx,false);drawCap();tick();
- if(idx>0&&PV<0){$('cap').innerHTML='';const w=document.createElement('div');w.className='resume';w.innerHTML='<span>지난번 '+(segs[idx].si+1)+'장면 '+esc(SHORT[segs[idx].si])+'('+fmt(segs[idx].st)+')에서 멈췄어요.</span><button class="btn mini" id="resGo" style="background:var(--brand);border-color:var(--brand);color:#fff">이어서 듣기</button><button class="btn mini" id="resTop">처음부터</button>';$('cap').appendChild(w);
+ if(idx>0&&PV<0){$('cap').innerHTML='';const w=document.createElement('div');w.className='resume';w.innerHTML='<span>'+(fromQuiz?'점검에서 선택한 ':'지난번 ')+''+(segs[idx].si+1)+'장면 '+esc(SHORT[segs[idx].si])+'('+fmt(segs[idx].st)+')'+(fromQuiz?'부터 들어 보세요.':'에서 멈췄어요.')+'</span><button class="btn mini" id="resGo" style="background:var(--brand);border-color:var(--brand);color:#fff">'+(fromQuiz?'이 장면 듣기':'이어서 듣기')+'</button><button class="btn mini" id="resTop">처음부터</button>';$('cap').appendChild(w);
   $('resGo').onclick=()=>{play();playSeg(idx)};$('resTop').onclick=()=>{asked=[];playSeg(0)}}};
 start();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!playing)start()});

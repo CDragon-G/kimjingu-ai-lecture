@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import ImyongCardsLink from '@/components/ImyongCardsLink';
 import { isNativeApp } from '@/lib/backend';
 import { useAccount } from '@/components/AccountProvider';
 
@@ -10,7 +11,7 @@ const plans = [
   { name: '표준', price: '199,000원', desc: '6과목 강의·퀴즈·카드 + 요점 정리 교재 PDF + 교재 기반 AI 질문 · 필기 시험일까지', badge: '추천' },
   { name: '합격 보장형', price: '299,000원', desc: '표준 전부 + 2차 AI 면접 연습 · 필기 합격 시 일부 환급(조건은 협의)' },
 ];
-const PLAN_NAME: Record<string, string> = { free: '무료 체험', beta: '런칭 · 베타', standard: '표준', premium: '합격 보장형' };
+const PLAN_NAME: Record<string, string> = { free: '무료 체험', beta: '런칭 · 베타', standard: '표준', premium: '합격 보장형', 'imyong-cards': '임용 암기카드' };
 
 function MyPlan() {
   const { on, session, profile } = useAccount();
@@ -42,6 +43,7 @@ export default function Plans() {
           <h1 className="page-title">이용권</h1>
         </div>
         <MyPlan />
+        <ImyongCardsLink />
       </div>
     );
   }
@@ -67,6 +69,7 @@ export default function Plans() {
           </div>
         ))}
       </div>
+      <ImyongCardsLink />
     </div>
   );
 }

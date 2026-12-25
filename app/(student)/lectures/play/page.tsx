@@ -12,6 +12,7 @@ export default function Player() {
   const [h, setH] = useState(980);
   const [id, setId] = useState<string | null>(null);
   const [lec, setLec] = useState<Lecture | null>(null);
+  const [jump, setJump] = useState<{scene:number; check:number} | null>(null);
   const [missing, setMissing] = useState(false);
   const [fs, setFs] = useState(false);
   const frame = useRef<HTMLIFrameElement | null>(null);
@@ -26,6 +27,12 @@ export default function Player() {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get('id') || 'dev01';
     const safe = /^[a-z0-9-]+$/.test(q) ? q : 'dev01';
+    const params = new URLSearchParams(window.location.search);
+    const check = params.get('check');
+    const scene = Number(params.get('scene'));
+    if (check !== null && /^[0-3]$/.test(check) && ['dev02','dev01','dev03','dev04'][+check] === safe && scene === [2,3,3,2][+check]) {
+      setJump({scene,check:+check});
+    }
     setId(safe);
     loadCatalog()
       .then((all) => {
@@ -70,7 +77,7 @@ export default function Player() {
     };
   }, [fs]);
 
-  const src = id ? '/lec/' + id + '.html' : '';
+  const src = id ? '/lec/' + id + '.html' + (jump ? '?fromScene=' + jump.scene : '') : '';
   return (
     <div className="stack">
       <div className="row-between wrap">
@@ -81,6 +88,7 @@ export default function Player() {
           {src && !closed && <a href={src} target="_blank" rel="noreferrer" className="btn sm web-only">새 창으로 크게 보기</a>}
         </div>
       </div>
+      {jump && <a className="btn soft" href={'/study/confidence/?review='+jump.check}>← 점검 결과로 돌아가 다시 풀기</a>}
       {missing ? (
         <div className="card stack">
           <span className="bold">이 강의는 아직 없어요</span>

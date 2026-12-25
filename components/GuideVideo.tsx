@@ -20,7 +20,7 @@ export default function GuideVideo({ topic }: { topic: keyof typeof guides }) {
       {open && (
         <>
           <p className="small" style={{ color: 'var(--ink-2)' }}>
-            준비 중인 기능의 미리보기입니다. 실제 학습 화면과 다를 수 있어요.
+            {topic === 'lecture' ? '답과 확신을 함께 표시하면 확신한 오답부터 복습할 수 있어요.' : '집중 복습 첫 묶음은 계정당 한 번 무료예요. 신규 구독은 준비 중입니다.'}
           </p>
           <video key={src} src={src} aria-label={title + ' 사용법'} playsInline controls autoPlay
             style={{ width: '100%', aspectRatio: '16 / 9', background: '#101816', borderRadius: 12 }} />

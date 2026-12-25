@@ -5,7 +5,7 @@ import { useAccount } from '@/components/AccountProvider';
 import { isNativeApp, rpc } from '@/lib/backend';
 import { clearLocalLearning, isSyncKey } from '@/lib/sync';
 
-const PLAN_NAME: Record<string, string> = { free: '무료 체험', beta: '런칭 · 베타', standard: '표준', premium: '합격 보장형' };
+const PLAN_NAME: Record<string, string> = { free: '무료 체험', beta: '런칭 · 베타', standard: '표준', premium: '합격 보장형', 'imyong-cards': '임용 암기카드' };
 
 function exportLocal() {
   const out: Record<string, unknown> = {};
@@ -106,6 +106,7 @@ export default function Account() {
           {profile ? PLAN_NAME[profile.plan] || profile.plan : '불러오는 중…'}
           {until ? ' · ' + until + '까지' : ''}
         </span>
+        <Link className="small bold" href="/cards/imyong/">임용 카드 이용권과 무료 복습 확인 →</Link>
       </div>
 
       <div className="card stack">

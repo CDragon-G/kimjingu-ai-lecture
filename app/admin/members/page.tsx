@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
 import { useAccount } from '@/components/AccountProvider';
+import ImyongMemberAccess from '@/components/ImyongMemberAccess';
 import MembersDemo from '@/components/admin/MembersDemo';
 import {
   PLANS, adminMembers, errText, fmtDate, fmtDateTime, grantPlan, planEvents, planLabel, roleLabel, setRole,
@@ -94,12 +95,15 @@ function MemberPanel({ m, self, onChanged }: { m: MemberRow; self: boolean; onCh
   useEffect(loadHist, [loadHist]);
 
   const save = async (p: string, u: string | null) => {
+    if (p !== m.plan && (p === 'imyong-cards' || m.plan === 'imyong-cards') && p !== 'free' && m.plan !== 'free') {
+      if (!confirm(planLabel(m.plan)+' 기본 이용권을 '+planLabel(p)+' 이용권으로 교체할까요? 둘 다 유지하려면 취소 후 카드 추가 이용권을 사용하세요.')) return;
+    }
     setBusy(true);
     setMsg('');
     try {
       // 날짜는 그날 끝(한국 시간 23:59)까지로 저장해요
       await grantPlan(m.id, p, u ? new Date(u + 'T23:59:59+09:00').toISOString() : null, memo);
-      setMsg(p === 'free' ? '무료로 돌렸어요.' : planLabel(p) + ' 이용권을 ' + (u ? u + '까지' : '기간 없이') + ' 지급했어요.');
+      setMsg(p === 'free' ? '기본 이용권을 회수했어요.' : planLabel(p) + ' 이용권을 ' + (u ? u + '까지' : '기간 없이') + ' 지급했어요.');
       setMemo('');
       loadHist();
       onChanged();
@@ -129,9 +133,10 @@ function MemberPanel({ m, self, onChanged }: { m: MemberRow; self: boolean; onCh
     <div className="card stack fade-in">
       <div className="section-title" style={{ wordBreak: 'break-all' }}>{m.email}</div>
       <div className="xs muted">가입 {fmtDate(m.created_at)} · 최근 학습 {m.last_active ? fmtDateTime(m.last_active) : '없음'} · 강의 {m.lectures}편</div>
-      <div className="notice gray small">지금 이용권: <b>{planLabel(m.plan)}</b>{m.plan !== 'free' && (m.plan_until ? ' · ' + fmtDate(m.plan_until) + '까지' : ' · 기간 없음')}</div>
+      <ImyongMemberAccess key={m.id+':'+m.plan+':'+m.plan_until} target={m.id} />
+      <div className="notice gray small">현재 기본 이용권　<b>{planLabel(m.plan)}</b>{m.plan !== 'free' && (m.plan_until ? ' · ' + fmtDate(m.plan_until) + '까지' : ' · 기간 없음')}</div>
 
-      <span className="xs muted bold">이용권 지급 · 연장</span>
+      <span className="xs muted bold">기본 이용권 교체 · 연장</span>
       <div className="row wrap">
         <select className="input" value={plan} onChange={(e) => setPlan(e.target.value)} style={{ width: 'auto', padding: '8px 10px' }}>
           {PLANS.filter((p) => p.id !== 'free').map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
@@ -144,7 +149,7 @@ function MemberPanel({ m, self, onChanged }: { m: MemberRow; self: boolean; onCh
       <input className="input" value={memo} onChange={(e) => setMemo(e.target.value)} placeholder="메모 (예: 블로그 후기 쿠폰, 계좌이체 확인)" maxLength={500} />
       <div className="row wrap">
         <button className="btn primary" disabled={busy || !until} onClick={() => save(plan, until)}>지급하기</button>
-        {m.plan !== 'free' && <button className="btn danger" disabled={busy} onClick={() => confirm('이용권을 회수하고 무료로 돌릴까요?') && save('free', null)}>무료로 돌리기</button>}
+        {m.plan !== 'free' && <button className="btn danger" disabled={busy} onClick={() => confirm('기본 이용권을 회수할까요? 별도로 추가한 카드 이용권은 유지됩니다.') && save('free', null)}>기본 이용권 회수</button>}
       </div>
       {msg && <div className="notice small">{msg}</div>}
 

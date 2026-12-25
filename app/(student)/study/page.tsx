@@ -27,16 +27,18 @@ export default function StudyHome() {
         </div>
       </div>
 
-      <GuideVideo topic="lecture" />
-      <StudyToday />
-
-      <div className="card stack app-hide" style={{ borderColor: '#cfe4df', background: '#f4faf8' }}>
+      <section className="card stack" style={{borderColor:'#cfe4df',background:'#f4faf8'}}>
         <div className="row-between wrap">
-          <div className="row"><span className="chip">AI 추천</span><span className="bold">약점 맞춤 묶음</span><span className="ex">예시</span></div>
-          <Link href="/review" className="small bold" style={{ color: 'var(--brand)' }}>왜 이걸 추천했나요? →</Link>
+          <h2 className="section-title">확신도 점검</h2>
+          <span className="chip">발달심리 1~4강 · 4문제</span>
         </div>
-        <p className="small">강의 속 퀴즈에서 <b>두미 방향과 근원 방향</b>을 헷갈렸다면, 그 부분 1분 요약과 카드 4장을 다시 보여 줘요.</p>
-      </div>
+        <p className="small">정답이라고 확신했는데 틀린 문제부터, 해당 강의 장면에서 다시 확인하세요.</p>
+        <div className="row wrap">
+          <Link className="btn primary" href="/study/confidence/">확신도 점검 열기 →</Link>
+          <GuideVideo topic="lecture" />
+        </div>
+      </section>
+      <StudyToday />
 
       <div className="grid-2">
         <div className="card stack app-hide">
@@ -56,7 +58,7 @@ export default function StudyHome() {
             <div className="divider" />
             <Link href="/counsel" className="row-between" style={{ padding: '6px 0' }}><span><b>2차 면접 연습</b><div className="xs muted">필기 합격 뒤 · 가상 내담자 사례</div></span><span className="muted">→</span></Link>
             <div className="divider" />
-            <Link href="/cards/imyong" className="row-between" style={{ padding: '6px 0' }}><span><b>임용 암기카드</b><div className="xs muted">보조 메뉴 · 선생님 기본서로 먼저 출시</div></span><span className="muted">→</span></Link>
+            <Link href="/cards/imyong" className="row-between" style={{ padding: '6px 0' }}><span><b>임용 암기카드</b><div className="xs muted">자주 놓친 표현 확인 · 첫 묶음 무료</div></span><span className="muted">→</span></Link>
           </div>
           <div className="card stack" style={{ gap: 6 }}>
             <span className="bold">공지</span>
