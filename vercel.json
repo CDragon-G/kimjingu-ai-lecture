@@ -1,0 +1,8 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "ci-app-screens": false,
+      "ci-app-screens-ios": false
+    }
+  }
+}

@@ -1,0 +1,13 @@
+2026-12-26 05:48:15.844 App[17230:52804] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/9BCEBB3C-0C28-41F3-AB47-A863C2F4A483/data/Containers/Data/Application/D831B6C3-D644-4DA1-B929-10379DB68508/Library/Cookies/com.plannedhappenstance.app.binarycookies
+⚡️  Loading app at capacitor://localhost...
+SplashScreen.hideSplash: SplashScreen was automatically hidden after default timeout. You should call `SplashScreen.hide()` as soon as your web app is loaded (or increase the timeout). Read more at https://capacitorjs.com/docs/apis/splash-screen#hiding-the-splash-screen
+⚡️  WebView loaded
+⚡️  [info] - [앱] 시작 /
+⚡️  [info] - [앱] 첫 화면에서 이동 /study/
+⚡️  To Native ->  StatusBar setStyle 117345740
+⚡️  TO JS {}
+⚡️  To Native ->  App addListener 117345741
+⚡️  [info] - [앱] 화면 /study/
+⚡️  To Native ->  SplashScreen hide 117345742
+⚡️  TO JS undefined
+com.plannedhappenstance.app: 17230
