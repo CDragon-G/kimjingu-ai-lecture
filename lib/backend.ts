@@ -87,14 +87,14 @@ async function authFetch(path: string, body: unknown): Promise<unknown> {
 function authMessage(status: number, msg: string): string {
   const m = msg.toLowerCase();
   if (status === 429 || m.includes('rate limit') || m.includes('seconds')) return '잠시 뒤에 다시 시도해 주세요. 메일을 너무 자주 요청했어요.';
-  if (m.includes('expired') || m.includes('invalid')) return '코드가 맞지 않거나 시간이 지났어요. 새 코드를 받아 다시 넣어 주세요.';
+  if (m.includes('expired') || m.includes('invalid')) return '인증번호가 맞지 않거나 시간이 지났어요. 새 인증번호를 받아 다시 입력해 주세요.';
   if (m.includes('email')) return '이메일 주소를 다시 확인해 주세요.';
   return '로그인 서버와 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
 }
 
-// 1단계: 이메일로 로그인 코드(와 링크)를 보내요. 처음이면 계정이 만들어져요.
+// 이메일로 로그인 인증번호와 링크를 보내요. 처음이면 계정이 만들어져요.
 export async function sendCode(email: string) {
-  // 앱(Capacitor) 안에서는 주소가 https://localhost 라서, 메일 링크는 웹사이트 로그인 화면으로 보내요. 앱에서는 6자리 코드를 넣으면 돼요.
+  // 앱에서는 인증번호를 입력하고, 메일의 링크는 웹사이트 로그인 화면으로 보내요.
   const redirect = typeof window === 'undefined' ? '' : isNativeApp() ? SITE_URL + '/login/' : window.location.origin + '/login/';
   await fetch(SB_URL + '/auth/v1/otp?redirect_to=' + encodeURIComponent(redirect), {
     method: 'POST',
@@ -108,7 +108,7 @@ export async function sendCode(email: string) {
   });
 }
 
-// 2단계: 메일로 받은 6자리 코드를 확인해요.
+// 메일로 받은 인증번호를 확인해요.
 export async function verifyCode(email: string, token: string): Promise<Session> {
   const j = (await authFetch('/verify', { type: 'email', email, token: token.trim() })) as TokenReply;
   const s = toSession(j);

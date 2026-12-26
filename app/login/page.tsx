@@ -5,7 +5,7 @@ import { useAccount } from '@/components/AccountProvider';
 import { db, sendCode, verifyCode } from '@/lib/backend';
 import { TERMS_VERSION } from '@/lib/legal';
 
-// 비밀번호 없이 이메일로 받은 6자리 코드로 로그인해요. 처음이면 계정이 바로 만들어져요.
+// 인증번호 길이는 메일 발송 설정에 따라 달라질 수 있어요.
 export default function Login() {
   const { on, ready, session } = useAccount();
   const [email, setEmail] = useState('');
@@ -79,8 +79,8 @@ export default function Login() {
       ) : step === 'email' ? (
         <form className="card stack" onSubmit={(e) => { e.preventDefault(); if (okEmail && agree && !busy) ask(); }}>
           <h1 className="page-title" style={{ fontSize: 22 }}>로그인 · 가입</h1>
-          <span className="small muted">이메일로 6자리 코드를 보내 드려요. 처음이면 계정이 바로 만들어지고, 진도와 복습 기록이 어느 기기에서나 이어져요.</span>
-          <input className="input" type="email" inputMode="email" autoComplete="email" placeholder="이메일 주소" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <span className="small muted">이메일로 로그인 인증번호를 보내 드려요. 처음이면 계정이 만들어지고, 다른 기기에서도 진도와 복습 기록이 이어져요.</span>
+          <input className="input" type="email" inputMode="email" autoComplete="email" aria-label="이메일 주소" placeholder="이메일 주소" value={email} onChange={(e) => setEmail(e.target.value)} />
           <label className="row small" style={{ gap: 8, alignItems: 'flex-start' }}>
             <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} style={{ marginTop: 3 }} />
             <span>
@@ -89,27 +89,31 @@ export default function Login() {
             </span>
           </label>
           {err && <div className="notice red small">{err}</div>}
-          <button className="btn primary block" disabled={!okEmail || !agree || busy}>{busy ? '보내는 중…' : '코드 받기'}</button>
+          <button className="btn primary block" disabled={!okEmail || !agree || busy}>{busy ? '보내는 중…' : '인증번호 받기'}</button>
         </form>
       ) : (
         <form className="card stack" onSubmit={(e) => { e.preventDefault(); if (code.trim().length >= 6 && !busy) check(); }}>
-          <h1 className="page-title" style={{ fontSize: 22 }}>코드 입력</h1>
-          <span className="small muted"><b>{email}</b> 로 보낸 메일의 6자리 코드를 넣어 주세요. 메일의 링크를 눌러도 로그인돼요. 메일이 안 보이면 스팸함도 확인해 주세요.</span>
+          <h1 className="page-title" style={{ fontSize: 22 }}>로그인 인증번호 입력</h1>
+          <span className="small muted" role="status" style={{ overflowWrap: 'anywhere' }}><b>{email}</b> 주소로 메일을 보냈어요.</span>
+          <span id="otp-help" className="small muted">이 화면에서 로그인하려면 메일에 있는 인증번호를 모두 입력해 주세요. 메일의 로그인 링크는 웹에서 열려요.</span>
           <input
             className="input"
             inputMode="numeric"
             autoComplete="one-time-code"
-            placeholder="123456"
+            aria-label="로그인 인증번호"
+            aria-describedby="otp-help"
+            placeholder="인증번호"
             maxLength={10}
             value={code}
             onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
-            style={{ fontSize: 22, letterSpacing: 6, textAlign: 'center' }}
+            style={{ fontSize: 21, letterSpacing: code ? 3 : 0, textAlign: 'center' }}
           />
           {err && <div className="notice red small">{err}</div>}
           <button className="btn primary block" disabled={code.trim().length < 6 || busy}>{busy ? '확인 중…' : '로그인'}</button>
-          <div className="row-between small">
+          <span className="small muted">메일이 보이지 않으면 스팸함도 확인해 주세요.</span>
+          <div className="row-between small" style={{ flexWrap: 'wrap', gap: 8 }}>
             <button type="button" className="btn sm ghost" onClick={() => { setStep('email'); setCode(''); setErr(''); }}>이메일 바꾸기</button>
-            <button type="button" className="btn sm ghost" disabled={wait > 0 || busy} onClick={ask}>{wait > 0 ? wait + '초 뒤 다시 받기' : '코드 다시 받기'}</button>
+            <button type="button" className="btn sm ghost" disabled={wait > 0 || busy} onClick={ask}>{wait > 0 ? wait + '초 뒤 다시 받기' : '인증번호 다시 받기'}</button>
           </div>
         </form>
       )}
