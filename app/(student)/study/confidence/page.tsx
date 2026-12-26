@@ -1,10 +1,17 @@
 'use client';
 import {useState} from 'react';
-import {StudentActivity,useProgress} from '@/components/StudentActivity';
+import {StudentActivity,useProgress,useStepFocus} from '@/components/StudentActivity';
+import ConfirmErase from '@/components/ConfirmErase';
 import {bank} from '@/lib/confidenceQuestions';
 
 type RecordData={revision:number;answers:[number,boolean][];retries:number[]};
-const labels=['확신한 오답','헷갈린 오답','헷갈린 정답','확신한 정답'];
+const labels=['확신했지만 틀림','헷갈리고 틀림','헷갈렸지만 맞음','확신하고 맞음'];
+const explanations=[
+  [['횡단 설계','한 시점에 여러 연령 집단을 비교하는 방법이에요.'],['코호트','비슷한 시기에 태어나 비슷한 사회적 환경을 겪은 사람들의 집단이에요.']],
+  [['두미 방향','머리에서 발 쪽으로 발달해요. 목을 가누고 나중에 걷는 것이 예입니다.'],['근원 방향','몸의 중심에서 손끝과 발끝으로 발달해요. 팔 전체를 쓰다가 나중에 손가락을 정교하게 써요.']],
+  [['연속적 변화','기억하는 단어 수가 늘어나는 것처럼 조금씩 양이 달라져요.'],['불연속적 변화','새로운 방식으로 추론하는 것처럼 사고방식 자체가 달라져요.']],
+  [['도식','세상을 이해하는 데 쓰는 생각의 틀이에요.'],['동화','새 경험을 원래의 생각 틀에 맞춰 이해해요.'],['조절','새 경험에 맞게 생각의 틀을 바꾸거나 새로 만들어요.']],
+];
 
 export default function Confidence(){
   return <StudentActivity title="확신도 점검" path="/study/confidence/">{id=><Quiz key={id} member={id}/>}</StudentActivity>;
@@ -18,16 +25,18 @@ function Quiz({member}:{member:string}){
     return v&&/^[0-3]$/.test(v)?Number(v):null;
   });
   const [retrying,retry]=useState(false);
+  const step=useStepFocus([data?.revision,active,retrying].join('/'));
   if(!data)return status;
   const {answers,retries}=data;
   const count=answers.length;
   const rank=(i:number)=>answers[i][0]===bank[i].a?(answers[i][1]?3:2):(answers[i][1]?0:1);
-  const order=bank.map((_,i)=>i).sort((a,b)=>count===4?rank(a)-rank(b):0);
-  const idx=count<4?count:active??order.find(i=>rank(i)<3&&retries[i]!==bank[i].a)??order[0];
+  const done=count===bank.length;
+  const order=bank.map((_,i)=>i).sort((a,b)=>done?rank(a)-rank(b):0);
+  const idx=!done?count:active??order.find(i=>rank(i)<3&&retries[i]!==bank[i].a)??order[0];
   const q=bank[idx];
-  const done=count===4;
   const recheck=done&&retries[idx]>=0;
   const verifying=done&&!retrying;
+  const sureWrong=done?order.filter(i=>rank(i)===0).length:0;
   const choose=(i:number)=>{open(i);retry(false);pick(-1);};
   async function submit(sure?:boolean){
     if(choice<0||busy)return;
@@ -37,37 +46,46 @@ function Quiz({member}:{member:string}){
   }
   return <>
     {status}
-    {done?<section className="card stack">
-      <div className="row-between wrap"><h2 className="section-title">첫 답 {order.filter(i=>rank(i)>1).length} / 4 정답</h2>
-        <span className="chip amber">확신한 오답 {order.filter(i=>rank(i)===0).length}개</span></div>
-      <p className="small">확신한 오답부터 살펴보세요. 다시 풀어도 첫 답은 유지돼요.</p>
-      {order.map(i=><button className={'btn '+(idx===i?'soft':'')} key={i} style={{justifyContent:'space-between',textAlign:'left',padding:'10px 12px',flexWrap:'wrap'}}
-        aria-pressed={i===idx} onClick={()=>choose(i)} disabled={busy}>
-        <span>{i+1}. {bank[i].scene}</span><span>{labels[rank(i)]}{retries[i]===bank[i].a?' · 해결 ✓':retries[i]>=0?' · 재도전':''}</span></button>)}
-    </section>:<><div className="row-between"><span className="eyebrow">발달심리 · 첫 답</span><b>{idx+1} / 4</b></div>
-      <div className="bar"><span style={{width:count*25+'%'}}/></div></>}
-    <section className="card stack" key={idx}>
-      <h2 style={{fontSize:19,lineHeight:1.6}}>{q.q}</h2>
-      {verifying?<><p className="small">첫 답　{q.o[answers[idx][0]]}</p>
+    {verifying?<section className="card stack">
+      <div className="row-between wrap"><h2 className="section-title" tabIndex={-1} ref={active===null&&!recheck?step:undefined}>
+        처음에 4문제 중 {order.filter(i=>rank(i)>1).length}개 맞혔어요
+      </h2></div>
+      <p className="small">{sureWrong?'확신했지만 틀린 '+sureWrong+'문제를 위에 모았어요. ':'문제를 눌러 해설을 확인하세요. '}다시 풀어도 처음 점수는 유지돼요.</p>
+      <div className="learn-score" role="group" aria-label="처음 답과 다시 푼 결과">
+        {order.map(i=><button className="btn" key={i}
+          aria-pressed={i===idx} onClick={()=>{choose(i);if(idx===i)document.getElementById('answer-detail')?.focus();}} disabled={busy}>
+          <span>{i+1}. {bank[i].scene}</span><span>{labels[rank(i)]}{rank(i)===0&&retries[i]<0?' · 먼저 복습':''}{retries[i]===bank[i].a?' · 다시 풀어 맞음':retries[i]>=0?' · 다시 풀어 틀림':''}</span>
+        </button>)}
+      </div>
+    </section>:!done?<><div className="row-between"><span className="eyebrow">발달심리 · {Number(q.lecture.slice(-2))}강</span><b>{idx+1} / 4</b></div>
+      <div className="bar" role="progressbar" aria-label="저장한 답" aria-valuenow={count} aria-valuemin={0} aria-valuemax={4}><span style={{width:count*25+'%'}}/></div>
+      <p className="learn-note">답을 고르고 얼마나 확신하는지 눌러 주세요. 네 문제를 다 풀면 해설과 용어 풀이를 볼 수 있어요.</p></>:<b className="learn-kicker">다시 풀기 · {idx+1}번</b>}
+    <section className="card stack" key={idx+'-'+retrying}>
+      <h2 className="learn-question" id="answer-detail" tabIndex={-1} ref={!verifying||active!==null||recheck?step:undefined}>{q.q}</h2>
+      {verifying?<><p className="small">처음 고른 답　{q.o[answers[idx][0]]}</p>
         {recheck&&<div role="status" className="notice">{retries[idx]===q.a?'이번엔 맞혔어요!':'한 번 더 확인해 보세요.'}　{q.o[retries[idx]]}</div>}
         <div className="notice stack"><b>정답　{q.o[q.a]}</b><p>{q.e}</p></div>
-        <details><summary>{q.wq}</summary><p className="small">{q.wa}</p></details>
-        <a className="btn soft" href={'/lectures/play/?id='+q.lecture+'&scene='+(q.si+1)+'&check='+idx}>{Number(q.lecture.slice(-2))}강 · {q.scene} 장면 다시 보기 →</a>
+        <details className="learn-help"><summary>시험 용어 쉽게 보기</summary><ul>{explanations[idx].map(([name,desc])=><li key={name}><b>{name}</b>　{desc}</li>)}</ul></details>
+        <details className="learn-help"><summary>{q.wq}</summary><p className="small">{q.wa}</p></details>
+        <a className="btn soft" href={'/lectures/play/?id='+q.lecture+'&scene='+(q.si+1)+'&check='+idx}>{Number(q.lecture.slice(-2))}강 · {q.scene} 강의 장면 다시 보기 →</a>
         <button className="btn primary" disabled={busy} onClick={()=>retry(true)}>다시 풀기</button>
+        {order.indexOf(idx)<order.length-1&&<button className="btn" disabled={busy} onClick={()=>choose(order[order.indexOf(idx)+1])}>다음 문제 해설 보기</button>}
       </>:<>
         {(done?[1,3,0,2]:[0,1,2,3]).map((i,k)=><button className={'btn '+(choice===i?'soft':'')} key={i} disabled={busy} aria-pressed={choice===i}
-          style={{textAlign:'left',justifyContent:'flex-start',padding:'12px 14px',lineHeight:1.55,borderColor:choice===i?'var(--brand)':undefined}}
-          onClick={()=>pick(i)}>{k+1}. {q.o[i]}</button>)}
-        {done?<button className="btn primary" disabled={choice<0||busy} onClick={()=>submit()}>다시 채점하기</button>:
-          <><p className="small">{choice<0?'답을 먼저 고르세요.':'이 답에 얼마나 확신하나요? 선택하면 답이 저장돼요.'}</p>
-          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:8}}>
-            <button className="btn" disabled={choice<0||busy} onClick={()=>submit(false)}>헷갈려요</button>
-            <button className="btn primary" disabled={choice<0||busy} onClick={()=>submit(true)}>확신해요</button>
+          style={{textAlign:'left',justifyContent:'flex-start',padding:'12px 14px',lineHeight:1.55}}
+          onClick={()=>pick(i)}>{k+1}. {q.o[i]}{choice===i&&<span aria-hidden="true">✓</span>}</button>)}
+        {done?<><button className="btn primary" disabled={choice<0||busy} onClick={()=>submit()}>다시 채점하기</button>
+          <button className="btn ghost" disabled={busy} onClick={()=>choose(idx)}>해설로 돌아가기</button></>:
+          <><p className="small bold" id="sure-help" aria-live="polite">{choice<0?'먼저 답을 고르세요.':(choice+1)+'번 선택 · 아래에서 하나를 누르면 답을 저장하고 '+(count===3?'결과를 보여 드려요.':'다음 문제로 넘어가요.')}</p>
+          <div className="learn-tabs" role="group" aria-label="내 답에 얼마나 확신하나요?" aria-describedby="sure-help">
+            <button className="btn" disabled={choice<0||busy} onClick={()=>submit(false)} aria-label={String(idx+1)+'번 헷갈려요 · 제출'}>헷갈려요 · 제출</button>
+            <button className="btn" disabled={choice<0||busy} onClick={()=>submit(true)} aria-label={String(idx+1)+'번 확신해요 · 제출'}>확신해요 · 제출</button>
           </div></>}
       </>}
     </section>
-    {done&&<button className="btn ghost" disabled={busy} onClick={async()=>{
-      if(confirm('첫 답과 재도전 기록을 지우고 네 문제를 다시 풀까요?')&&await send('reset')){choose(0);open(null);history.replaceState(null,'',location.pathname);}
-    }}>처음부터 새로 점검</button>}
+    {verifying&&<details className="learn-help"><summary>점검 기록 관리</summary>
+      <ConfirmErase label="점검 기록 지우고 다시 시작" description="처음 고른 답과 다시 푼 기록이 모두 사라져요. 강의 진도는 유지돼요. 지운 답은 되돌릴 수 없어요." busy={busy} onApprove={async()=>{
+        if(await send('reset')){choose(0);open(null);history.replaceState(null,'',location.pathname);}
+      }}/></details>}
   </>;
 }

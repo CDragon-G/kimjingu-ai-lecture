@@ -23,7 +23,10 @@ export default function ReviewToday() {
 
   useEffect(() => {
     loadCatalog().then(setCat).catch((e: Error) => setErr(e.message));
-    setStore(loadStore());
+    const refresh = () => setStore(loadStore());
+    refresh();
+    window.addEventListener('kjg-synced', refresh);
+    return () => window.removeEventListener('kjg-synced', refresh);
   }, []);
 
   if (err) return <div className="card small">{err}</div>;
@@ -136,9 +139,9 @@ export default function ReviewToday() {
         </div>
         {phase === 'conf' && (
           <div className="stack" style={{ gap: 8 }}>
-            <span className="small bold">얼마나 확신하나요?</span>
+            <span className="small bold">얼마나 확신하나요? 누르면 답이 저장돼요.</span>
             <div className="row wrap">
-              {[['sure', '확신해요'], ['unsure', '긴가민가해요']].map(([k, label]) => (
+              {[['unsure', '헷갈려요 · 제출'], ['sure', '확신해요 · 제출']].map(([k, label]) => (
                 <button
                   key={k}
                   className={'btn ' + (k === 'sure' ? 'primary' : '')}
@@ -157,7 +160,7 @@ export default function ReviewToday() {
         {phase === 'fb' && (
           <div className="stack" style={{ gap: 10 }}>
             <div className="notice small" style={ok ? undefined : { background: 'var(--red-soft)', color: 'var(--red)' }}>
-              <b>{ok ? (sure ? '맞았어요.' : '맞았어요. 확신이 없었으니 내일 한 번 더 물어볼게요.') : sure ? '확신했는데 틀렸어요. 이런 개념은 해설을 읽고 나면 오히려 오래 기억돼요.' : '틀렸어요. 내일 다시 나와요.'}</b>
+              <b>{ok ? (sure ? '맞았어요.' : '맞았어요. 확신이 없었으니 내일 한 번 더 물어볼게요.') : sure ? '확신했지만 틀렸어요. 아래 해설에서 고른 답과 정답의 차이를 확인하세요.' : '틀렸어요. 내일 다시 나와요.'}</b>
               <div style={{ marginTop: 4 }}>{q.e}</div>
             </div>
             {q.wq && (
@@ -204,20 +207,20 @@ export default function ReviewToday() {
       </div>
       {started.length > 0 && (
         <div className="card stack">
-          <span className="bold">강의별 숙달</span>
+          <span className="bold">강의별로 익힌 문제</span>
           {started.map((l) => {
             const st = lectureStats(store, l);
             return (
               <div key={l.id} className="stack" style={{ gap: 6 }}>
                 <div className="row-between small">
                   <Link href={'/lectures/play?id=' + l.id}>{l.subject} {l.num}강 · {l.title}</Link>
-                  <span className="muted">숙달 {st.mastered}/{st.qTotal}</span>
+                  <span className="muted">익힌 문제 {st.mastered}/{st.qTotal}</span>
                 </div>
                 <div className="bar"><span style={{ width: (st.mastered / Math.max(1, st.qTotal)) * 100 + '%' }} /></div>
               </div>
             );
           })}
-          <span className="xs muted">숙달은 다른 날에 다시 확신하고 맞힌 문제예요. 이 기기에 저장된 기록으로 계산하고, 로그인하면 계정과 맞춰요.</span>
+          <span className="xs muted">다른 날 다시 풀 때도 확신하고 맞히면 익힌 문제로 표시해요. 이 기기에 저장된 기록으로 계산하고, 로그인하면 계정과 맞춰요.</span>
         </div>
       )}
     </div>

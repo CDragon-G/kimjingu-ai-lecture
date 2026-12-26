@@ -41,6 +41,7 @@ export default function NativeBridge() {
         const h = await App.addListener('backButton', () => {
           const fsExit = (window as unknown as { __lectureFsExit?: () => void }).__lectureFsExit;
           if (fsExit) { fsExit(); return; }
+          if (!window.dispatchEvent(new Event('kjg-study-leave', { cancelable: true }))) return;
           const p = window.location.pathname;
           if (p === '/' || p === '/study/' || p === '/study') {
             App.minimizeApp().catch(() => App.exitApp());

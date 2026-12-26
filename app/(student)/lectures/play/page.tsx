@@ -84,7 +84,7 @@ export default function Player() {
         <div className="eyebrow">{lec ? lec.exam + ' · ' + lec.subject + ' · ' + lec.num + '강 · ' + lec.reviewLabel : '시범 강의'}</div>
         <div className="row wrap" style={{ gap: 6 }}>
           <Link href="/lectures" className="btn sm ghost">← 강의 목록</Link>
-          <Link href="/review" className="btn sm">오늘 복습</Link>
+          <Link href="/review" className="btn sm">강의 복습</Link>
           {src && !closed && <a href={src} target="_blank" rel="noreferrer" className="btn sm web-only">새 창으로 크게 보기</a>}
         </div>
       </div>
