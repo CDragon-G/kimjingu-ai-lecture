@@ -1,0 +1,92 @@
+{
+  "steps": [
+    "12:44:45 연결됨 pid=2294 url=https://localhost/study/",
+    "12:44:52 02-study 완료 (link)",
+    "12:44:58 03-lectures 완료 (link)",
+    "12:45:05 04-play-dev01 완료 (link)",
+    "12:45:11 05-review 완료 (link)",
+    "12:45:17 06-login 완료 (link)",
+    "12:45:23 07-account 완료 (href)",
+    "12:45:36 09-reload-lectures 완료",
+    "12:46:03 홈에서 뒤로 키 점검 끝",
+    "12:46:03 끝"
+  ],
+  "log": [],
+  "start": {
+    "bottomNav": "⌂홈 | ▶강의 | ❏암기카드 | ◎강의 복습 | ◍내 계정",
+    "href": "https://localhost/study/",
+    "isApp": true,
+    "ua": "Mozilla/5.0 (Linux; Android 14; Android SDK built for x86_64 Build/UE1A.230829.036.A1; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36",
+    "w": 412,
+    "h": 818,
+    "dpr": 2.625,
+    "safeTop": "0px",
+    "text": "학습 내용으로 건너뛰기 우연 계획된 우연 AI 강의 계획된 우연 · 학습 홈 오늘의 학습 로그인하면 어느 기기에서나 이어져요 어떻게 공부할까요? 청소년상담사 3급 · 발달심리 1~4강 확신도 점검 답을 고른 뒤 확신 정도를 표시해요. 맞을 줄 알았는데 틀린 문제부터 강의에서 다시 확인해"
+  },
+  "02-study": {
+    "nav": "link",
+    "href": "https://localhost/study/",
+    "overflowX": 0,
+    "text": "학습 내용으로 건너뛰기 우연 계획된 우연 AI 강의 계획된 우연 · 학습 홈 오늘의 학습 로그인하면 어느 기기에서나 이어져요 어떻게 공부할까요? 청소년상담사 3급 · 발달심리 1~4강 확신도 점검 답을 고른 뒤 확신 정도를 표시해요. 맞을 줄 알았는데 틀린 문제부터 강의에서 다시 확인해요. 4문제 풀고 약점 찾기 ▶ 확신도 점검 사용법 영상 보기 · 36초"
+  },
+  "03-lectures": {
+    "nav": "link",
+    "href": "https://localhost/lectures/",
+    "overflowX": 0,
+    "text": "학습 내용으로 건너뛰기 우연 계획된 우연 AI 강의 청소년상담사 3급 · 과목별 요점 정리 AI 강의 발달심리 1~4강은 AI 음성으로 듣는 시범 강의예요. 검수 전인 내용은 강의별로 표시해요. 확신도 점검 · 4문제 임용 암기카드 찾기 발달심리 (필수) 5편 1단원 · 발달의 기초 ▶ 01강 · 발달의 원리: 시험에 나오는 7가지 6분 · AI 음성 · "
+  },
+  "04-play-dev01": {
+    "nav": "link",
+    "href": "https://localhost/lectures/play/?id=dev01",
+    "overflowX": 0,
+    "text": "학습 내용으로 건너뛰기 우연 계획된 우연 AI 강의 청소년상담사 3급 · 발달심리 · 01강 · 검수 전 초안 ← 강의 목록 강의 복습 ! 강의 오류 신고 ⌂ 홈 ▶ 강의 ❏ 암기카드 ◎ 강의 복습 ◍ 내 계정"
+  },
+  "05-review": {
+    "nav": "link",
+    "href": "https://localhost/review/",
+    "overflowX": 0,
+    "text": "학습 내용으로 건너뛰기 우연 계획된 우연 AI 강의 청소년상담사 3급 강의 복습 강의에서 푼 문제와 카드 중 오늘 다시 볼 내용을 모았어요. 오늘 복습 오늘 할 복습은 다 했어요 새 강의를 들으면 확인 문제가 여기 쌓여요. 강의별로 익힌 문제 발달심리 01강 · 발달의 원리: 시험에 나오는 7가지 익힌 문제 0/9 다른 날 다시 풀 때도 확신하고 맞히면 익"
+  },
+  "06-login": {
+    "nav": "link",
+    "href": "https://localhost/login/",
+    "overflowX": 0,
+    "text": "우연 계획된 우연 AI 강의 청소년상담사 3급 · 요점 정리 로그인 · 가입 이메일로 로그인 인증번호를 보내 드려요. 처음이면 계정이 만들어지고, 다른 기기에서도 진도와 복습 기록이 이어져요. 이용약관과 개인정보 처리방침을 읽었고 동의해요. (필수) 인증번호 받기 로그인하지 않아도 무료 체험 강의는 들을 수 있어요. 그때 기록은 이 기기에만 남고, 나중에 "
+  },
+  "07-account": {
+    "nav": "href",
+    "href": "https://localhost/account/",
+    "overflowX": 0,
+    "text": "학습 내용으로 건너뛰기 우연 계획된 우연 AI 강의 내 계정 학습 기록 로그인하면 어느 기기에서나 이어서 공부할 수 있어요 지금까지 이 기기에서 한 진도·복습·노트는 로그인하면 계정으로 옮겨져요. 로그인 · 가입 학습 기록 복사 이 기기 기록 지우기 ⌂ 홈 ▶ 강의 ❏ 암기카드 ◎ 강의 복습 ◍ 내 계정"
+  },
+  "09-reload-lectures": {
+    "href": "https://localhost/lectures/",
+    "text": "학습 내용으로 건너뛰기 우연 계획된 우연 AI 강의 청소년상담사 3급 · 과목별 요점 정리 AI 강의 발달심리 1~4강은 AI 음성으로 듣는 시범 강의예요. 검수 전인 내용은 강의별로 표시해요. 확신도 점검 · 4문제 임용 암기카드 찾기 발달심리 (필수) 5편 1단원 · 발달의 기초 ▶"
+  },
+  "iframe": {
+    "src": "/lec/dev01.html",
+    "h": 3003,
+    "inner": "청소년상담사 3급 › 발달심리 › 01강 · 약 5~6분 발달의 원리: 시험에 나오는 7가지 칠판 판서 강의 + 장면별 확인 문제 + 간격 복습 검수 전 초안 · 기본서 반영 전 진도 0 / 8 장면 숙달한 개념 0 / 9 오늘 복습 다 했어요 연속 학습 1일째 🔥 1 / 8 · AI"
+  },
+  "fsClick": "clicked",
+  "fsOn": {
+    "pos": "fixed",
+    "fw": 412,
+    "fh": 818,
+    "htmlFs": true,
+    "pw": 818,
+    "ph": 412,
+    "bw": 665,
+    "rot": "matrix(0, 1, -1, 0, 0, 0)"
+  },
+  "fsAfterBack": {
+    "href": "https://localhost/lectures/play/?id=dev01",
+    "pos": "static",
+    "htmlFs": false
+  },
+  "afterBack": "https://localhost/lectures/",
+  "beforeHomeBack": "https://localhost/study/",
+  "pidAfterHomeBack": "2294",
+  "focusAfterHomeBack": "mCurrentFocus=Window{89dca87 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}",
+  "pidAtEnd": "2294"
+}

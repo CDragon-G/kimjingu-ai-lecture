@@ -1,0 +1,40 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 138565 Realtime: 138565
+
+** MEMINFO in pid 2294 [com.plannedhappenstance.app] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    24693    24636        0        0    27916    35108    27589     2749
+  Dalvik Heap     4616     4464        0        0    12424     7621     3811     3810
+ Dalvik Other     2387     2312        0        0     3080                           
+        Stack     1616     1616        0        0     1624                           
+       Ashmem     4729       28        0        0     9980                           
+    Other dev      351      332       16        0      668                           
+     .so mmap     2893      296      220        0    39460                           
+    .jar mmap     3183        0       92        0    38180                           
+    .apk mmap    30716      364     6304        0    72628                           
+    .dex mmap       54        4        0        0      988                           
+    .oat mmap       36        0        0        0     1864                           
+    .art mmap     6263     5824        0        0    27072                           
+   Other mmap     1197        8      204        0     3452                           
+      Unknown    22801    22796        0        0    23348                           
+        TOTAL   105535    62680     6836        0   262684    42729    31400     6559
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    10288                          39496
+         Native Heap:    24636                          27916
+                Code:     7280                         153264
+               Stack:     1616                           1624
+            Graphics:        0                              0
+       Private Other:    25696
+              System:    36019
+             Unknown:                                   40384
+ 
+           TOTAL PSS:   105535            TOTAL RSS:   262684      TOTAL SWAP (KB):        0
+ 
+ Objects
+               Views:       10         ViewRootImpl:        1
+         AppContexts:        6           Activities:        1

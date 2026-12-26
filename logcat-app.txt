@@ -1,0 +1,99 @@
+12-26 12:44:21.006 I/AppsFilter(  507): interaction: PackageSetting{d2d6bba com.plannedhappenstance.app/10141} -> PackageSetting{3676021 org.chromium.webview_shell/10101} BLOCKED
+12-26 12:44:21.016 I/cr_WVCFactoryProvider( 2294): Loaded version=113.0.5672.136 minSdkVersion=1 isBundle=false multiprocess=true packageId=2
+12-26 12:44:21.057 I/cr_LibraryLoader( 2294): Successfully loaded native library
+12-26 12:44:21.058 I/cr_CachingUmaRecorder( 2294): Flushed 8 samples from 8 histograms.
+12-26 12:44:21.059 I/cr_VariationsUtils( 2294): Failed reading seed file "/data/user/0/com.plannedhappenstance.app/app_webview/variations_seed_new"
+12-26 12:44:21.059 I/cr_VariationsUtils( 2294): Failed reading seed file "/data/user/0/com.plannedhappenstance.app/app_webview/variations_seed"
+12-26 12:44:21.061 I/cr_VariationsUtils( 2294): Requesting new seed from IVariationsSeedServer
+12-26 12:44:21.077 I/ActivityManager(  507): Start proc 2335:com.android.webview:webview_service/u0a102 for service {com.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-26 12:44:21.146 I/ActivityManager(  507): Start proc 2339:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.plannedhappenstance.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-26 12:44:21.156 I/cr_WebViewApkApp( 2339): Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-26 12:44:21.157 I/cr_ChildProcessService( 2339): Creating new ChildProcessService pid=2339
+12-26 12:44:21.173 W/chromium( 2294): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-26 12:44:21.280 I/cr_WebViewApkApp( 2335): Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:webview_service
+12-26 12:44:21.342 I/ActivityManager(  507): Start proc 2388:com.android.webview:webview_apk/u0a102 for service {com.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-26 12:44:21.406 I/cr_WebViewApkApp( 2388): Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:webview_apk
+12-26 12:44:21.426 I/cr_LibraryLoader( 2388): Successfully loaded native library
+12-26 12:44:21.473 W/cr_media( 2294): BLUETOOTH_CONNECT permission is missing.
+12-26 12:44:21.478 W/cr_media( 2294): registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-26 12:44:21.496 I/cr_LibraryLoader( 2339): Successfully loaded native library
+12-26 12:44:21.496 I/cr_CachingUmaRecorder( 2339): Flushed 2 samples from 2 histograms.
+12-26 12:44:21.617 I/cr_VariationsUtils( 2335): Scheduling seed download job
+12-26 12:44:21.628 I/cr_VariationsUtils( 2335): Downloading new seed
+12-26 12:44:21.773 I/cr_VariationsSeedFetch( 2335): Fetched first run seed in 140 ms
+12-26 12:44:22.882 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 시작 /
+12-26 12:44:22.886 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/2gqqs4dt82yl2.js - Line 1 - Msg: [앱] 첫 화면에서 이동 /study/
+12-26 12:44:22.937 I/Capacitor/Console( 2294): File:  - Line 350 - Msg: [object Object]
+12-26 12:44:22.944 I/Capacitor/Console( 2294): File:  - Line 334 - Msg: undefined
+12-26 12:44:23.003 E/chromium( 2339): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-26 12:44:23.004 E/chromium( 2339): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-26 12:44:23.007 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /study/
+12-26 12:44:23.008 I/Capacitor/Console( 2294): File:  - Line 350 - Msg: [object Object]
+12-26 12:44:23.017 E/chromium( 2339): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-26 12:44:23.018 E/chromium( 2339): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-26 12:44:23.034 I/Capacitor/Console( 2294): File:  - Line 350 - Msg: [object Object]
+12-26 12:44:23.059 W/chromium( 2294): [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-26 12:44:23.229 I/Capacitor/Console( 2294): File:  - Line 334 - Msg: undefined
+12-26 12:44:30.398 I/keystore2(  155): system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-26 12:44:52.291 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /lectures/
+12-26 12:44:52.294 I/Capacitor/Console( 2294): File:  - Line 350 - Msg: [object Object]
+12-26 12:44:52.305 I/Capacitor/Console( 2294): File:  - Line 334 - Msg: undefined
+12-26 12:44:58.522 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /lectures/play/
+12-26 12:44:58.528 I/Capacitor/Console( 2294): File:  - Line 350 - Msg: [object Object]
+12-26 12:44:58.552 W/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/3xqkqqn90049a.js - Line 1 - Msg: Allow attribute will take precedence over 'allowfullscreen'.
+12-26 12:44:58.575 I/Capacitor/Console( 2294): File:  - Line 334 - Msg: undefined
+12-26 12:45:05.058 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /review/
+12-26 12:45:05.059 I/Capacitor/Console( 2294): File:  - Line 350 - Msg: [object Object]
+12-26 12:45:05.117 I/Capacitor/Console( 2294): File:  - Line 334 - Msg: undefined
+12-26 12:45:11.287 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /login/
+12-26 12:45:11.288 I/Capacitor/Console( 2294): File:  - Line 350 - Msg: [object Object]
+12-26 12:45:11.322 I/Capacitor/Console( 2294): File:  - Line 334 - Msg: undefined
+12-26 12:45:17.592 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /account/
+12-26 12:45:17.593 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 시작 /account/
+12-26 12:45:17.713 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 시작 /
+12-26 12:45:17.715 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/2gqqs4dt82yl2.js - Line 1 - Msg: [앱] 첫 화면에서 이동 /account/
+12-26 12:45:17.737 I/Capacitor/Console( 2294): File:  - Line 350 - Msg: [object Object]
+12-26 12:45:17.748 I/Capacitor/Console( 2294): File:  - Line 334 - Msg: undefined
+12-26 12:45:17.815 I/Capacitor/Console( 2294): File:  - Line 350 - Msg: [object Object]
+12-26 12:45:17.819 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /account/
+12-26 12:45:17.883 I/Capacitor/Console( 2294): File:  - Line 350 - Msg: [object Object]
+12-26 12:45:17.929 I/Capacitor/Console( 2294): File:  - Line 334 - Msg: undefined
+12-26 12:45:23.841 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /lectures/
+12-26 12:45:23.847 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 시작 /lectures/
+12-26 12:45:23.949 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 시작 /
+12-26 12:45:23.951 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/2gqqs4dt82yl2.js - Line 1 - Msg: [앱] 첫 화면에서 이동 /lectures/
+12-26 12:45:23.968 I/Capacitor/Console( 2294): File:  - Line 350 - Msg: [object Object]
+12-26 12:45:23.979 I/Capacitor/Console( 2294): File:  - Line 334 - Msg: undefined
+12-26 12:45:24.003 I/Capacitor/Console( 2294): File:  - Line 350 - Msg: [object Object]
+12-26 12:45:24.069 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /lectures/
+12-26 12:45:24.208 I/Capacitor/Console( 2294): File:  - Line 350 - Msg: [object Object]
+12-26 12:45:24.219 I/Capacitor/Console( 2294): File:  - Line 334 - Msg: undefined
+12-26 12:45:36.128 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /lectures/play/
+12-26 12:45:36.130 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 시작 /lectures/play/
+12-26 12:45:36.240 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 시작 /
+12-26 12:45:36.242 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/2gqqs4dt82yl2.js - Line 1 - Msg: [앱] 첫 화면에서 이동 /lectures/play/?id=dev01
+12-26 12:45:36.256 I/Capacitor/Console( 2294): File:  - Line 350 - Msg: [object Object]
+12-26 12:45:36.262 I/Capacitor/Console( 2294): File:  - Line 334 - Msg: undefined
+12-26 12:45:36.288 I/Capacitor/Console( 2294): File:  - Line 350 - Msg: [object Object]
+12-26 12:45:36.343 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /lectures/play/
+12-26 12:45:36.401 I/Capacitor/Console( 2294): File:  - Line 350 - Msg: [object Object]
+12-26 12:45:36.418 I/Capacitor/Console( 2294): File:  - Line 334 - Msg: undefined
+12-26 12:45:37.187 W/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/3xqkqqn90049a.js - Line 1 - Msg: Allow attribute will take precedence over 'allowfullscreen'.
+12-26 12:45:49.054 I/Capacitor/Console( 2294): File:  - Line 334 - Msg: {"canGoBack":false}
+12-26 12:45:52.086 I/Capacitor/Console( 2294): File:  - Line 334 - Msg: {"canGoBack":false}
+12-26 12:45:52.192 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /lectures/
+12-26 12:45:52.195 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 시작 /lectures/
+12-26 12:45:52.309 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 시작 /
+12-26 12:45:52.311 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/2gqqs4dt82yl2.js - Line 1 - Msg: [앱] 첫 화면에서 이동 /lectures/
+12-26 12:45:52.333 I/Capacitor/Console( 2294): File:  - Line 350 - Msg: [object Object]
+12-26 12:45:52.345 I/Capacitor/Console( 2294): File:  - Line 334 - Msg: undefined
+12-26 12:45:52.372 I/Capacitor/Console( 2294): File:  - Line 350 - Msg: [object Object]
+12-26 12:45:52.451 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /lectures/
+12-26 12:45:52.541 I/Capacitor/Console( 2294): File:  - Line 350 - Msg: [object Object]
+12-26 12:45:52.567 I/Capacitor/Console( 2294): File:  - Line 334 - Msg: undefined
+12-26 12:45:55.612 I/Capacitor/Console( 2294): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /study/
+12-26 12:45:55.619 I/Capacitor/Console( 2294): File:  - Line 350 - Msg: [object Object]
+12-26 12:45:55.646 I/Capacitor/Console( 2294): File:  - Line 334 - Msg: undefined
+12-26 12:45:59.620 I/Capacitor/Console( 2294): File:  - Line 334 - Msg: {"canGoBack":false}
+12-26 12:45:59.620 I/Capacitor/Console( 2294): File:  - Line 350 - Msg: [object Object]
+12-26 12:45:59.630 I/Capacitor/Console( 2294): File:  - Line 334 - Msg: undefined
