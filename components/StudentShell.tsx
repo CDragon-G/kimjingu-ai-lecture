@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from 'react';
 import { studentNav, studentBottom, currentStudentHref, type NavItem } from '@/lib/nav';
 import { useAccount } from '@/components/AccountProvider';
 import AccountChip from '@/components/AccountChip';
-import StudySpeaker from '@/components/StudySpeaker';
 import { isNativeApp } from '@/lib/backend';
 import styles from './StudentShell.module.css';
 
@@ -14,7 +13,6 @@ const uninterrupted = new Set(['/lectures/play', '/study/confidence', '/cards/im
 
 export default function StudentShell({ children }: { children: React.ReactNode }) {
   const pathname = (usePathname() || '/').replace(/\/$/, '') || '/';
-  const learning = /^\/(study|lectures|cards|review)(\/|$)/.test(pathname);
   const { on, profile, ready, session, syncing, sync } = useAccount();
   const syncMessage = !on || !ready || !session ? '' : syncing ? '강의 기록을 계정과 맞추고 있어요.' :
     sync?.ok === true ? '강의 기록을 계정에 저장했어요.' :
@@ -92,7 +90,6 @@ export default function StudentShell({ children }: { children: React.ReactNode }
             <span className="brand-mark" aria-hidden="true" style={{ width: 30, height: 30, fontSize: 11 }}>우연</span>
             <span className="bold topbar-name">계획된 우연 AI 강의</span>
           </Link>
-          {learning && inApp && <StudySpeaker />}
           <div className="row topbar-actions" style={{ gap: 6 }}>
             <Link href="/review" aria-current={pathname==='/review'?'page':undefined} className="btn sm ghost">강의 복습</Link>
             <AccountChip compact />

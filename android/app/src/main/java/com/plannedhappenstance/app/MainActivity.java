@@ -12,7 +12,6 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        if (android.os.Build.VERSION.SDK_INT >= 31) registerPlugin(StudySpeakerPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
 
