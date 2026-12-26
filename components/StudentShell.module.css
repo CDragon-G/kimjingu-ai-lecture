@@ -5,6 +5,49 @@
   padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
 }
 .sidebar > * { flex-shrink: 0; }
+.shell header:has(.speaker) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 5px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+}
+.shell header:has(.speaker) > a { min-width: 30px; }
+.speaker {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 100%;
+  margin-left: auto;
+  padding: 7px 11px;
+  border: 1px solid var(--brand);
+  border-radius: 14px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.speaker svg { flex: none; }
+.speaker[data-on="true"] { background: var(--brand); color: white; }
+.speakerStatus:not(:empty) {
+  flex-basis: 100%;
+  color: var(--ink);
+  font-size: .875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  padding: 2px 4px 6px;
+}
+.speakerStatus:empty { position: absolute; }
 .sidebar nav a, .shell > div > header a { min-height: 44px; }
 .live {
   position: absolute;

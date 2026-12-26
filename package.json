@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "build:web-export": "STATIC_EXPORT=1 next build",
+    "build:web-export": "STATIC_EXPORT=1 next build && node ci/route-assets.mjs out",
     "app:sync": "npm run build:web-export && cap sync",
     "app:android": "npm run app:sync && cap open android",
     "app:ios": "npm run app:sync && cap open ios"
