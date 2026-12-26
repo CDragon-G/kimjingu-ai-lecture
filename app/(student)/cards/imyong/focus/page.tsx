@@ -130,7 +130,7 @@ function Drill({member}:{member:string}){
             <input className="input" style={{fontSize:16}} autoComplete="off" autoCorrect="off" spellCheck={false} maxLength={70} value={values[j]||''}
               disabled={busy} onChange={e=>{const v=values.slice();v[j]=e.currentTarget.value;fill(v);}}/></label>:
             <div className="notice gray small" key={j}>{j+1}번 · {word(id,j)}</div>)}
-          <button className="btn primary" disabled={busy} type="submit">{dirty?'채점하고 결과 저장':'빈칸으로 채점하고 답 보기'}</button>
+          <button className="btn primary" disabled={busy} type="submit" aria-label={(id+1)+'번 카드, '+(dirty?'채점하고 결과 저장':'빈칸으로 채점하고 답 보기')}>{dirty?'채점하고 결과 저장':'빈칸으로 채점하고 답 보기'}</button>
           <p className="xs muted">등록된 용어와 순서가 다르면 틀린 답으로 표시될 수 있어요. 입력한 글 자체는 저장하지 않아요.</p>
         </form>}
         {(task||failed===null)&&<button className="btn ghost" disabled={busy} onClick={()=>{
@@ -155,10 +155,10 @@ function Drill({member}:{member:string}){
       <div className="row-between wrap"><h2 ref={heading} tabIndex={-1} className="section-title">자주 틀린 용어 {active.length}개</h2><span className="chip">무료</span></div>
       {active.length===0&&<p className="small">{state.history.length?'아직 모아 볼 용어가 없어요. 같은 카드에서 같은 용어를 두 번 이상 틀리면 여기에 표시돼요.':'아래에서 카드 한 장을 골라 답을 써 보세요. 같은 용어를 두 번 이상 틀리면 여기에 모아 드려요.'}</p>}
       <details className="learn-help"><summary>어떤 용어가 모이나요?</summary>
-        <p>같은 카드에서 최근 다섯 번 중 두 번 이상 틀린 용어를 모아요. 가장 최근 두 번을 모두 맞히면 목록에서 빠져요. 집중 복습에서 다시 푼 답은 이 횟수에 넣지 않아요.</p>
+        <p>같은 카드에서 최근 5번 중 2번 이상 틀리고, 마지막 2번 중에도 한 번 이상 틀린 용어를 모아요. 집중 복습에서 다시 푼 답은 이 횟수에 넣지 않아요.</p>
       </details>
       {locked?gate:<>
-        <p className="small">{round?'채점한 결과는 저장했어요. 진행 중인 묶음을 이어서 풀 수 있어요.':paid?'현재 이용권으로 집중 복습할 수 있어요.':'첫 묶음은 계정당 한 번 무료예요. 카드 최대 3장과 재도전이 포함돼요. 다음 묶음부터는 이용권이 필요해요. 신규 구독은 준비 중입니다.'}</p>
+        <p className="small">{round?'진행 중인 묶음을 이어서 풀 수 있어요. 채점한 결과만 저장돼요.':paid?'현재 이용권으로 집중 복습할 수 있어요.':'자주 틀린 용어를 모은 첫 묶음은 계정당 1회 무료예요. 최대 3장과 재도전을 포함해요. 다음 묶음부터는 이용권이 필요해요. 신규 구독은 준비 중이에요.'}</p>
         {(round||active.some(t=>t.ready))?<button className="btn primary" disabled={busy} onClick={async()=>{
           if(await send('start')){switchTo(null);setPause(false);}
         }}>{round?'묶음 이어서 풀기':paid?'집중 복습 시작':'첫 묶음 무료로 풀기'}</button>:active.length>0&&<b>오늘 복습을 마쳤어요.</b>}
@@ -179,6 +179,7 @@ function Drill({member}:{member:string}){
         style={{textAlign:'left',padding:'14px',justifyContent:'flex-start',lineHeight:1.6}}>{i+1}. {prompt}</button>)}
     </section>
     <section className="card stack"><b>내 이용권</b><CardStatusText value={data}/>
+      {!paid&&<p className="small">{used?'첫 묶음 무료 기회를 사용했어요.':round?'이미 시작한 첫 묶음은 재도전까지 무료예요.':'첫 묶음은 이용권 없이 계정당 1회 무료예요. 최대 3장이고 재도전도 포함돼요.'} 두 번째부터는 이용권이 필요해요. 신규 구독은 준비 중이며 자동 결제되지 않아요.</p>}
       <details className="learn-help"><summary>학습 기록 관리</summary>
       <p className="small">카드별 채점 기록과 복습 결과, 진행 중인 묶음이 사라져요. 무료 묶음은 시작한 후 기록을 지워도 다시 받을 수 없어요.</p>
       <ConfirmErase label="카드 학습 기록 모두 지우기" description="카드 학습 기록과 진행 중인 묶음이 사라져요. 시작한 무료 묶음은 사용한 것으로 처리돼요. 이 작업은 되돌릴 수 없어요." busy={busy} onApprove={async()=>{

@@ -378,7 +378,9 @@ body::before {
 .learn-flow .learn-score > button { justify-content:space-between; flex-wrap:wrap; text-align:left; gap:4px 10px; }
 .learn-flow .learn-score > button > span:last-child { font-size:13px; }
 .learn-flow .learn-score > button[aria-pressed="true"] { background:var(--brand-soft); border-color:var(--brand); }
-.learn-flow .learn-score > button[aria-pressed="true"] > span:first-child::before { content:'✓ '; }
+.learn-flow .learn-score > button[aria-pressed="true"] { box-shadow: inset 4px 0 var(--brand); }
+.learn-flow .term-mark { margin-left:auto; flex-shrink:0; color:var(--brand); font-size:15px; }
+.learn-flow .learn-tabs[aria-describedby="sure-help"] .btn { min-height:48px; }
 .learn-flow .learn-blank { display:block; font-weight:700; }
 .learn-flow .learn-blank > input { display:block; margin-top:5px; }
 @media (max-width:860px) {

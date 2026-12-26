@@ -19,7 +19,7 @@ export default function StudyHome() {
           <article className="card stack">
             <span className="eyebrow">청소년상담사 3급 · 발달심리 1~4강</span>
             <h3>확신도 점검</h3>
-            <p>답을 얼마나 확신했는지 표시해 보세요. 맞다고 믿었지만 틀린 문제부터 강의로 돌아가 볼 수 있어요.</p>
+            <p>답을 고른 뒤 확신 정도를 표시해요. 맞을 줄 알았는데 틀린 문제부터 강의에서 다시 확인해요.</p>
             <div className="stack learn-actions">
               <Link className="btn primary" href="/study/confidence/">4문제 풀고 약점 찾기</Link>
               <GuideVideo topic="lecture" />

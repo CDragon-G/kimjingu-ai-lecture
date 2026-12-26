@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { studentNav, studentBottom, currentStudentHref, type NavItem } from '@/lib/nav';
 import { useAccount } from '@/components/AccountProvider';
 import AccountChip from '@/components/AccountChip';
@@ -13,11 +13,25 @@ const uninterrupted = new Set(['/lectures/play', '/study/confidence', '/cards/im
 
 export default function StudentShell({ children }: { children: React.ReactNode }) {
   const pathname = (usePathname() || '/').replace(/\/$/, '') || '/';
-  const { on, profile } = useAccount();
+  const { on, profile, ready, session, syncing, sync } = useAccount();
+  const syncMessage = !on || !ready || !session ? '' : syncing ? '강의 기록을 계정과 맞추고 있어요.' :
+    sync?.ok === true ? '강의 기록을 계정에 저장했어요.' :
+    sync?.ok === false ? '강의 기록을 저장하지 못했어요. 내 계정에서 다시 시도해 주세요.' : '';
+  const bottomRef = useRef<HTMLElement>(null);
   const showAdmin = !on || profile?.role === 'admin' || profile?.role === 'reviewer';
   const [ver, setVer] = useState(0);
   const [inApp, setInApp] = useState(false);
   useEffect(() => { setInApp(isNativeApp()); }, []);
+  // 글자 확대나 화면 회전으로 하단 메뉴가 높아져도 마지막 버튼을 가리지 않아요.
+  useEffect(() => {
+    const bar = bottomRef.current;
+    if (!bar || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => {
+      bar.parentElement?.style.setProperty('--student-bottom-height', bar.offsetHeight + 'px');
+    });
+    observer.observe(bar);
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => {
     if (uninterrupted.has(pathname)) return;
     const onSynced = () => setVer((v) => v + 1);
@@ -37,7 +51,7 @@ export default function StudentShell({ children }: { children: React.ReactNode }
         aria-current={active ? (pathname === item.href ? 'page' : 'location') : undefined}
         className={[baseClass, active && 'active', item.webOnly && 'web-only'].filter(Boolean).join(' ')}>
         <span className="nav-icon" aria-hidden="true">{item.icon}</span>
-        {item.label}
+        <span>{item.label}</span>
       </Link>
     );
   };
@@ -45,6 +59,7 @@ export default function StudentShell({ children }: { children: React.ReactNode }
   return (
     <div className={'s-shell ' + styles.shell}>
       <a className={styles.skip} href="#student-content">학습 내용으로 건너뛰기</a>
+      <span className={styles.live} role="status" aria-live="polite" aria-atomic="true">{syncMessage}</span>
       <aside className={'s-side ' + styles.sidebar}>
         <Link href="/study" className="brand">
           <span className="brand-mark" aria-hidden="true">우연</span>
@@ -83,7 +98,7 @@ export default function StudentShell({ children }: { children: React.ReactNode }
         </header>
         <main className="s-main fade-in" id="student-content" tabIndex={-1} key={pathname + ':' + ver}>{children}</main>
       </div>
-      <nav className={'s-bottom ' + styles.bottom} aria-label="하단 메뉴">
+      <nav ref={bottomRef} className={'s-bottom ' + styles.bottom} aria-label="하단 메뉴">
         {bottom.map((it) => menuLink(it, bottomHref, ''))}
       </nav>
     </div>

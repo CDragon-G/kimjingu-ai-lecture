@@ -26,6 +26,7 @@ export function StudentActivity({path, title, children}:{path:string;title:strin
 export function useProgress<T extends {revision:number}>(method:'confidence_check'|'imyong_cards',member:string) {
   const [data,setData]=useState<T|null>(null);
   const [busy,setBusy]=useState(false);
+  const [notice,setNotice]=useState('');
   const pending=useRef(false);
   const [error,setError]=useState('');
   const errorRef=useRef<HTMLDivElement>(null);
@@ -39,6 +40,9 @@ export function useProgress<T extends {revision:number}>(method:'confidence_chec
       if(loadSession()?.user.id!==member)throw new Error('identity');
       if(r?.error==='empty'){setError('지금 풀 묶음이 없어요. 새로고침하면 최신 일정을 볼 수 있어요.');return false;}
       if(!r||r.error||typeof r.revision!=='number')throw new Error(r?.error);
+      setNotice(action==='read'?'':action==='erase'||action==='reset'?'학습 기록을 지웠어요.':
+        method==='confidence_check'?'답을 계정에 저장했어요.':
+        action==='start'?'복습 묶음을 열었어요.':action==='next'?'복습 진행 상황을 저장했어요.':'채점 결과를 저장했어요. 입력한 글은 저장하지 않아요.');
       setData(r);
       return true;
     }catch(e){
@@ -51,7 +55,7 @@ export function useProgress<T extends {revision:number}>(method:'confidence_chec
   },[method,member]);
   useEffect(()=>{void run('read');},[run]);
   const status=error?<div className="notice amber stack" role="alert" tabIndex={-1} ref={errorRef}>{error}<button className="btn" onClick={()=>window.location.reload()}>최신 기록 불러오기</button></div>:
-    <p className="xs muted" role="status">{!data?'학습 기록을 불러오는 중…':busy?'학습 결과를 저장하는 중…':method==='imyong_cards'?'채점한 결과만 다른 기기에서도 볼 수 있어요.':'제출한 답은 계정에 저장돼요.'}</p>;
+    <p className="xs muted" role="status" aria-live="polite" aria-atomic="true">{!data?'학습 기록을 불러오는 중…':busy?'학습 기록을 업데이트하는 중…':notice||(method==='imyong_cards'?'채점한 결과만 다른 기기에서도 볼 수 있어요.':'제출한 답은 계정에 저장돼요.')}</p>;
   return {data,status,busy:busy||!!error,send:(action:string,args?:Record<string,unknown>)=>run(action,{p_revision:data?.revision,...args})};
 }
 
