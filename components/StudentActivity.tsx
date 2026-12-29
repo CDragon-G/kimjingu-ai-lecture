@@ -1,5 +1,7 @@
 'use client';
 import {useCallback, useEffect, useRef, useState, type ReactNode} from 'react';
+import { StudyIcon } from '@/components/StudyArt';
+import ui from '@/components/Practice.module.css';
 import Link from 'next/link';
 import {useAccount} from '@/components/AccountProvider';
 import {useLectureIdentityBoundary} from '@/components/ImyongCardsLink';
@@ -10,14 +12,14 @@ export function StudentActivity({path, title, children}:{path:string;title:strin
   useLectureIdentityBoundary();
   const member=session?.user.id;
   return <div className="stack learn-flow" style={{maxWidth:720,margin:'0 auto',width:'100%',lineHeight:1.65,overflowWrap:'anywhere'}}>
-    <div className="row-between wrap">
-      <Link className="small bold learn-entry" href={path.startsWith('/cards/')?'/cards/imyong/':'/study/'}>← {path.startsWith('/cards/')?'임용 카드':'오늘의 학습'}</Link>
-      {member&&<Link className="small learn-entry" href="/account/">내 강의 계정</Link>}
+    <div className={ui.practiceHeader}>
+      <Link href={path.startsWith('/cards/')?'/cards/imyong/':'/study/'} aria-label={path.startsWith('/cards/')?'임용 카드로 돌아가기':'오늘의 학습으로 돌아가기'}><span aria-hidden="true">‹</span></Link>
+      <h1>{title}</h1>
+      {member&&<Link href="/account/" aria-label="내 강의 계정"><StudyIcon name="user" size={31}/></Link>}
     </div>
-    <h1 className="page-title">{title}</h1>
     {!ready?<p role="status">계정 확인 중…</p>:!on?<p>지금은 강의 계정에 연결할 수 없어요.</p>:!member?
-      <section className="card stack"><h2 className="section-title">기존 강의 계정으로 이어서 공부하세요.</h2>
-        <p className="small">{path.startsWith('/cards/')?'한 장씩 답을 쓰는 건 계속 무료예요. 자주 틀린 용어를 모은 첫 묶음은 계정당 한 번 무료예요.':'네 문제의 답과 확신 정도를 저장하고, 가장 먼저 복습할 강의 장면을 알려 드려요.'} 별도 가입 없이 이용할 수 있어요.</p>
+      <section className="card stack"><h2 className="section-title">기존 강의 계정으로 이어서 공부해요.</h2>
+        <p className="small">{path.startsWith('/cards/')?'한 장씩 답을 쓰는 건 계속 무료예요. 자주 틀린 용어를 모은 첫 묶음은 계정당 한 번 무료예요.':'네 문제를 풀면 먼저 복습할 강의 장면을 알려 드려요.'} 별도 가입 없이 이용할 수 있어요.</p>
         <Link className="btn primary" href={'/login/?next='+encodeURIComponent(path)}>강의 계정으로 로그인</Link>
       </section>:children(member)}
   </div>;
@@ -60,8 +62,8 @@ export function useProgress<T extends {revision:number}>(method:'confidence_chec
 }
 
 
-// Keep the initial heading visible and move keyboard focus on step changes.
-export function useStepFocus(key:string){
+// Reset only on a new step, never while choosing or typing an answer.
+export function useStepFocus(key:string, detail=false){
   const ref=useRef<HTMLHeadingElement>(null);
   const seen=useRef(false);
   useEffect(()=>{
@@ -69,9 +71,12 @@ export function useStepFocus(key:string){
     if(!el)return;
     if(seen.current){
       el.focus({preventScroll:true});
-      el.scrollIntoView({block:'nearest'});
+      if(window.matchMedia('(max-width: 860px)').matches){
+        if(detail) el.scrollIntoView({block:'center',behavior:'instant'});
+        else window.scrollTo({top:0,behavior:'instant'});
+      }else el.scrollIntoView({block:'nearest'});
     }
     seen.current=true;
-  },[key]);
+  },[key,detail]);
   return ref;
 }

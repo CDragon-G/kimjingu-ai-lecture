@@ -1,5 +1,7 @@
 'use client';
 import Link from 'next/link';
+import { StudyIcon } from '@/components/StudyArt';
+import ui from '@/components/Practice.module.css';
 import { useEffect, useState } from 'react';
 import { type Store, loadStore } from '@/lib/srs';
 import { useAccount } from '@/components/AccountProvider';
@@ -34,14 +36,6 @@ const exams: Record<string, { subject: string; units: { name: string; lectures: 
   ],
 };
 
-const stateChip: Record<Lec['state'], { label: string; cls: string }> = {
-  done: { label: '완강', cls: 'green' },
-  play: { label: '시범 강의', cls: '' },
-  open: { label: '볼 수 있음', cls: 'gray' },
-  review: { label: '선생님 검수 중', cls: 'amber' },
-  soon: { label: '준비 중', cls: 'gray' },
-};
-
 export default function Lectures() {
   const exam = '청소년상담사 3급';
   const [store, setStore] = useState<Store | null>(null);
@@ -67,47 +61,36 @@ export default function Lectures() {
     if (qs.length) parts.push('익힌 문제 ' + m + '/' + qs.length + '개');
     return parts.join(' · ');
   };
+  const courses = exams[exam];
+  const playable = courses.flatMap(s=>s.units.flatMap(u=>u.lectures)).filter(l=>l.id).map(view);
+  const pending = courses.flatMap(s=>s.units.flatMap(u=>u.lectures.filter(l=>!l.id).map(l=>({subject:s.subject,title:l.title}))));
   return (
-    <div className="stack-lg learn-flow">
-      <div>
-        <div className="eyebrow">청소년상담사 3급 · 과목별 요점 정리</div>
-        <h1 className="page-title">AI 강의</h1>
-      </div>
-      <div className="notice stack">
-        <p>발달심리 1~4강은 AI 음성으로 듣는 시범 강의예요. 검수 전인 내용은 강의별로 표시해요.</p>
-        <div className="row wrap">
-          <Link className="btn soft" href="/study/confidence/">확신도 점검 · 4문제</Link>
-          <Link className="btn" href="/cards/imyong/">임용 암기카드 찾기</Link>
-        </div>
-      </div>
-      {exams[exam].map((s) => (
-        <div key={s.subject} className="card stack">
-          <div className="row-between wrap">
-            <h2 className="section-title">{s.subject}</h2>
-            <span className="xs muted">{s.units.reduce((a, u) => a + u.lectures.length, 0)}편</span>
-          </div>
-          {s.units.map((u) => (
-            <div key={u.name} className="stack" style={{ gap: 0 }}>
-              <div className="small bold muted" style={{ paddingBottom: 6 }}>{u.name}</div>
-              {u.lectures.map(view).map((l) => {
-                const playable = l.state === 'play' || l.state === 'done';
-                const inner = (
-                  <div className="row" style={{ padding: '12px 2px', borderTop: '1px solid var(--line-2)', flexWrap:'wrap' }}>
-                    <span style={{ width: 36, height: 36, borderRadius: 10, background: playable ? 'var(--brand)' : 'var(--line-2)', color: playable ? '#fff' : 'var(--ink-3)', display: 'grid', placeItems: 'center', fontSize: 13, fontWeight: 700, flexShrink: 0 }}>{playable ? '▶' : l.no}</span>
-                    <span style={{ flex: "1 1 160px", minWidth: 0 }}>
-                      <span className="bold" style={{ fontSize: 14.5 }}>{l.no}강 · {l.title}</span>
-                      <div className="xs muted">{l.min}분 · AI 음성 · {l.state === 'play' ? (flags?.[l.id || ''] ? (flags[l.id || ''].review === 'approved' ? '선생님 검수 완료' : '검수 전 초안') : '시범 초안 · 검수 전') : l.state === 'soon' ? '준비 중' : l.state === 'review' ? '선생님 검수가 끝나면 열려요' : '저자 검수 완료'}{progress(l) && <b style={{ color: 'var(--brand)' }}> · {progress(l)}</b>}</div>
-                    </span>
-                    {l.free && playable && <span className="chip blue">무료</span>}
-                    {(!playable || !l.free) && <span className={'chip ' + stateChip[l.state].cls}>{stateChip[l.state].label}</span>}
-                  </div>
-                );
-                return playable ? <Link key={l.no} href={'/lectures/play?id=' + (l.id || 'dev01')}>{inner}</Link> : <div key={l.no}>{inner}</div>;
-              })}
-            </div>
-          ))}
-        </div>
-      ))}
+    <div className={'stack-lg learn-flow '+ui.center}>
+      <header className={ui.heading}>
+        <StudyIcon name="video" size={50} />
+        <div><h1 className="page-title">AI 강의</h1><p>{exam} · 발달심리</p></div>
+      </header>
+      <section className="stack">
+        <div className={ui.unit}><h2 className="section-title">발달의 기초</h2><span className="small muted">AI 음성 · 시범 강의</span></div>
+        {playable.map(l=>{
+          const available = l.state==='play' || l.state==='done';
+          const [short,sub] = l.title.split(': ');
+          const approval = flags?.[l.id!]?.review==='approved' ? '검수 완료' : '검수 전 초안';
+          const note = available ? [l.min+'분',l.free?'무료':'',approval,progress(l)].filter(Boolean).join(' · ') : '선생님 검수 중';
+          const body=<>
+            <StudyIcon name={available?'video':'book'} size={38}/>
+            <span><b>{Number(l.no)}강 · {short}</b>{sub&&<small>{sub}</small>}<small>{note}</small></span>
+            {available&&<span className={ui.right} aria-hidden="true">›</span>}
+          </>;
+          return available?<Link className={ui.lesson} key={l.id} href={'/lectures/play/?id='+l.id}>{body}</Link>:
+            <div className={ui.lesson} key={l.id}>{body}</div>;
+        })}
+      </section>
+      <Link className="btn soft" href="/study/confidence/"><StudyIcon name="quiz"/>4문제 풀고 약점 찾기</Link>
+      {pending.length>0&&<details className={ui.fold}><summary>준비 중인 강의 {pending.length}편</summary>
+        <div className={ui.upcoming}>{pending.map(l=><div key={l.subject+l.title}><b>{l.subject}</b><p>{l.title}</p></div>)}</div>
+      </details>}
+      <Link className="btn ghost" href="/cards/imyong/">임용 암기카드 보기</Link>
     </div>
   );
 }

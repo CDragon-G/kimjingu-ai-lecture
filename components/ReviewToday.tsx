@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { Mascot } from '@/components/StudyArt';
 import { useEffect, useState } from 'react';
 import {
   type DueItem, type Lecture, type Result, type Store,
@@ -69,7 +70,7 @@ export default function ReviewToday() {
       const left = dueItems(store, cat).length;
       return (
         <div className="card stack">
-          <span style={{ fontSize: 30 }}>✓</span>
+          <Mascot className="ph-fox-summary" mood={score.n && score.ok === score.n ? 'complete' : 'encourage'} />
           <span style={{ fontSize: 20, fontWeight: 800 }}>오늘 복습을 마쳤어요 · {score.n}개 중 {score.ok}개 맞힘</span>
           <span className="small muted">
             틀렸거나 확신이 없던 것은 내일 다시 나와요. 확신하고 맞힌 것은 간격을 넓혀 사흘 뒤, 일주일 뒤에 다시 물어봐요.
@@ -160,6 +161,7 @@ export default function ReviewToday() {
         {phase === 'fb' && (
           <div className="stack" style={{ gap: 10 }}>
             <div className="notice small" style={ok ? undefined : { background: 'var(--red-soft)', color: 'var(--red)' }}>
+              <Mascot className="ph-fox-inline" mood={ok ? 'correct' : 'encourage'} reactionKey={pos} />
               <b>{ok ? (sure ? '맞았어요.' : '맞았어요. 확신이 없었으니 내일 한 번 더 물어볼게요.') : sure ? '확신했지만 틀렸어요. 아래 해설에서 고른 답과 정답의 차이를 확인하세요.' : '틀렸어요. 내일 다시 나와요.'}</b>
               <div style={{ marginTop: 4 }}>{q.e}</div>
             </div>
@@ -200,7 +202,7 @@ export default function ReviewToday() {
         ) : (
           <>
             <span style={{ fontSize: 20, fontWeight: 800 }}>아직 복습할 것이 없어요</span>
-            <span className="small muted">강의를 들으며 장면마다 나오는 확인 문제를 풀면, 하루 뒤부터 간격을 두고 여기서 다시 물어봐요.</span>
+            <span className="small muted">강의에서 문제를 풀면 내일부터 복습할 수 있어요.</span>
             <Link href="/lectures" className="btn primary" style={{ alignSelf: 'flex-start' }}>강의 들으러 가기</Link>
           </>
         )}

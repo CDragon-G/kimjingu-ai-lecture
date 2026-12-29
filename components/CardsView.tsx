@@ -1,5 +1,7 @@
 'use client';
 import Link from 'next/link';
+import { StudyIcon } from '@/components/StudyArt';
+import ui from '@/components/Practice.module.css';
 import { useState } from 'react';
 import GuideVideo from '@/components/GuideVideo';
 import ImyongCardsLink from '@/components/ImyongCardsLink';
@@ -38,37 +40,31 @@ export default function CardsView({ initialSet = 'cheong' }: { initialSet?: 'che
     ['어떻게 바꿀까요?', '논박을 통해 신념이 논리적인지, 근거가 있는지 따져요.', '질문과 행동 실험으로 생각이 사실과 맞는지 함께 확인해요.'],
     ['상담자는 어떤 역할을 할까요?', '적극적으로 가르치고 연습을 안내해요.', '내담자와 가설을 세우고 확인해요. 이를 협력적 경험주의라고 해요.'],
   ];
-  return <div className="stack-lg learn-flow">
+  return <div className={'stack-lg learn-flow '+ui.center}>
     <header className="stack">
-      <h1 className="page-title">{exam?'임용 암기카드':'암기카드'}</h1>
-      <nav className="learn-tabs" aria-label="공부할 시험">
-        <Link href="/cards/" aria-current={!exam?'page':undefined} className={'btn '+(!exam?'primary':'')}>청소년상담사 3급</Link>
-        <Link href="/cards/imyong/" aria-current={exam?'page':undefined} className={'btn '+(exam?'primary':'')}>전문상담교사 임용</Link>
+      <div className={ui.heading}>
+        <StudyIcon name="cards" size={50}/>
+        <h1 className="page-title">{exam?'임용 암기카드':'암기카드'}</h1>
+      </div>
+      <nav className={ui.segment} aria-label="공부할 시험">
+        <Link href="/cards/" aria-current={!exam?'page':undefined}>청소년상담사 3급</Link>
+        <Link href="/cards/imyong/" aria-current={exam?'page':undefined}>전문상담교사 임용</Link>
       </nav>
     </header>
-    {exam&&<>
-      <ImyongCardsLink />
-      <GuideVideo topic="imyong"/>
-      <div className="learn-tabs" role="group" aria-label="카드 연습 방식">
-        <button className={'btn '+(!compare?'soft':'')} aria-pressed={!compare} onClick={()=>setCompare(false)}>카드 미리보기</button>
-        <button className={'btn '+(compare?'soft':'')} aria-pressed={compare} onClick={()=>setCompare(true)}>헷갈리는 개념 비교</button>
-      </div>
-    </>}
-    {!compare?<section className="stack" style={{maxWidth:720}}>
-      <h2 className="section-title">{exam?'예시 카드':'발달의 원리 · 카드 미리보기'}</h2>
-      <p className="learn-note">{exam?'뒤집어 보는 예시 카드는 기록에 남지 않아요. 놓친 용어를 모으려면 위에서 ‘한 장씩 답 입력하기’를 시작하세요.':'뒤집어 보며 뜻을 익히세요. 여기서는 기록이 남지 않아요. 강의를 듣고 푼 문제와 카드는 강의 복습에서 확인하세요.'}</p>
+    {!compare?<section className={ui.fan}>
       <div className="row-between wrap" aria-live="polite"><b className="small">{c.tag}</b><span className="small">{idx+1} / {cards.length}장</span></div>
       <div className="bar" aria-hidden="true"><span style={{width:((idx+1)/cards.length)*100+'%'}}/></div>
-      <button className={'flash'+(back?' back':'')} aria-pressed={back} onClick={()=>flip(!back)}>
-        <span className="eyebrow">{back?'답':'질문'}</span>
+      <button className={ui.flip+' flash'+(back?' back':'')} aria-pressed={back} onClick={()=>flip(!back)}>
+        <span className="eyebrow">{back?'정답':'질문'}</span>
         <span style={{fontSize:19,fontWeight:650,lineHeight:1.55}} aria-live="polite">{back?c.a:c.q}</span>
         <span className="learn-text-link bold">{back?'질문 다시 보기':'뒤집어서 답 보기'}</span>
       </button>
       <div className="grid-2" style={{gridTemplateColumns:'1fr 1fr'}}>
         <button className="btn" disabled={idx===0} onClick={()=>turn(idx-1)}>← 이전 카드</button>
-        <button className="btn primary" onClick={()=>turn((idx+1)%cards.length)}>{idx===cards.length-1?'처음부터 보기':'다음 카드 →'}</button>
+        <button className={back?'btn primary':'btn'} onClick={()=>turn((idx+1)%cards.length)}>{idx===cards.length-1?'처음부터 보기':'다음 카드 →'}</button>
       </div>
-      <Link className="btn soft" href={exam?'/cards/imyong/focus/':'/review/'}>{exam?'한 장씩 쓰고 놓친 용어 확인하기':'강의 복습 보기'}</Link>
+      <p className={ui.tip}>미리보기 · 기록이 남지 않아요.</p>
+      {!exam&&<Link className="btn ghost" href="/review/">강의 복습 보기</Link>}
     </section>:<section className="card stack">
       <h2 className="section-title">엘리스와 벡은 무엇이 다를까요?</h2>
       <p className="learn-note">엘리스의 합리정서행동치료(REBT)와 벡의 인지치료를 비교해 보세요.</p>
@@ -84,5 +80,12 @@ export default function CardsView({ initialSet = 'cheong' }: { initialSet?: 'che
       <div className="learn-tabs">{['엘리스','벡'].map(x=><button key={x} className={'btn '+(pick===x?'soft':'')} onClick={()=>setPick(x)} aria-pressed={pick===x}>{x}</button>)}</div>
       <p aria-live="polite">{pick&&(pick==='벡'?'맞아요. 벡의 협력적 경험주의예요.':'다시 골라 보세요. 엘리스는 신념을 직접 논박하는 방법을 강조했어요.')}</p>
     </section>}
+    {exam&&<ImyongCardsLink />}
+    {exam&&<div className="stack">
+      <button className="btn soft" aria-pressed={compare} onClick={()=>setCompare(!compare)}>
+        {compare?'예시 카드로 돌아가기':'헷갈리는 개념 비교 · 엘리스와 벡'}
+      </button>
+      <GuideVideo topic="imyong" />
+    </div>}
   </div>;
 }

@@ -1,0 +1,6 @@
+.fox {
+  flex: none;
+  width: clamp(54px, 16vw, 76px);
+  aspect-ratio: 1;
+  pointer-events: none;
+}

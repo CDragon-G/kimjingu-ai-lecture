@@ -1,55 +1,61 @@
+'use client';
+
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import StudyToday from '@/components/StudyToday';
+import StudyToday, { type Goal } from '@/components/StudyToday';
 import AccountStatusChip from '@/components/AccountStatusChip';
 import GuideVideo from '@/components/GuideVideo';
+import { StudyIcon } from '@/components/StudyArt';
+import styles from '@/components/StudyToday.module.css';
+
+const preference = 'study-home-goal:v1';
+let lastGoal: Goal = 'lecture';
+const goals = [
+  { key: 'lecture', title: '청소년상담사', subtitle: '3급' },
+  { key: 'imyong', title: '전문상담교사', subtitle: '임용' },
+] as const;
 
 export default function StudyHome() {
+  // 이 기기에서 고른 학습 화면만 기억합니다. 진도와 이용권은 기존 저장소에서 읽습니다.
+  const [goal, setGoal] = useState<Goal | null>(null);
+  useEffect(() => {
+    try { lastGoal = localStorage.getItem(preference) === 'imyong' ? 'imyong' : 'lecture'; } catch { /* 화면 선택을 메모리에 유지 */ }
+    setGoal(lastGoal);
+  }, []);
+
+  function switchGoal(next: Goal) {
+    lastGoal = next;
+    setGoal(next);
+    try { localStorage.setItem(preference, next); } catch { /* 이 화면에서는 계속 전환할 수 있어요. */ }
+    window.dispatchEvent(new Event('study-goal-change'));
+  }
+
   return (
-    <div className="stack-lg learn-flow">
-      <div className="row-between wrap">
-        <div>
-          <div className="eyebrow">계획된 우연 · 학습 홈</div>
-          <h1 className="page-title">오늘의 학습</h1>
-        </div>
-        <AccountStatusChip />
+    <div className={'learn-flow ' + styles.home}>
+      <h1>오늘의 학습</h1>
+      <div role="group" aria-label="준비하는 시험" className={styles.switcher}>
+        {goals.map(({ key, title, subtitle }) => (
+          <button key={key} type="button" aria-pressed={goal === key} onClick={() => switchGoal(key)}>
+            <span>{title}</span> <span>{subtitle}</span>
+          </button>
+        ))}
       </div>
-      <section className="stack" aria-labelledby="paths-heading">
-        <h2 id="paths-heading" className="section-title">어떻게 공부할까요?</h2>
-        <div className="grid-2 learn-paths">
-          <article className="card stack">
-            <span className="eyebrow">청소년상담사 3급 · 발달심리 1~4강</span>
-            <h3>확신도 점검</h3>
-            <p>답을 고른 뒤 확신 정도를 표시해요. 맞을 줄 알았는데 틀린 문제부터 강의에서 다시 확인해요.</p>
-            <div className="stack learn-actions">
-              <Link className="btn primary" href="/study/confidence/">4문제 풀고 약점 찾기</Link>
-              <GuideVideo topic="lecture" />
+      <StudyToday goal={goal} />
+      {goal && <div className={styles.utilities} key={goal}>
+        <GuideVideo topic={goal} />
+        <details className={styles.more}>
+          <summary>{goal === 'lecture' ? '학습 도구와 계정' : '무료 복습과 계정'}</summary>
+          {goal === 'lecture' ? (
+            <div className={'app-hide ' + styles.otherLinks}>
+              <Link href="/ask/"><StudyIcon name="chat" size={32} />교재 내용 AI에게 묻기</Link>
+              <Link href="/counsel/"><StudyIcon name="book" size={32} />2차 면접 연습</Link>
             </div>
-          </article>
-          <article className="card stack">
-            <span className="eyebrow">전문상담교사 임용 · 상담이론 12장</span>
-            <h3>임용 암기카드</h3>
-            <p>한 장씩 답을 써 보세요. 자주 틀리는 용어만 모아서 다시 풀 수 있어요. 첫 묶음은 계정당 한 번 무료예요.</p>
-            <div className="stack learn-actions">
-              <Link className="btn primary" href="/cards/imyong/focus/">답 입력과 집중 복습</Link>
-              <Link className="btn ghost" href="/cards/imyong/">예시 카드와 사용법 보기</Link>
-            </div>
-          </article>
-        </div>
-      </section>
-      <section className="stack">
-        <div className="row-between wrap">
-          <h2 className="section-title">청소년상담사 강의</h2>
-          <Link className="btn ghost small" href="/lectures/">전체 강의 보기 →</Link>
-        </div>
-        <StudyToday />
-      </section>
-      <div className="card stack app-hide">
-        <h2 className="section-title">다른 학습 도구</h2>
-        <div className="row wrap">
-          <Link href="/ask/" className="btn">교재 내용 AI에게 묻기</Link>
-          <Link href="/counsel/" className="btn">2차 면접 연습</Link>
-        </div>
-      </div>
+          ) : (
+            <p>한 장씩 연습하는 건 계속 무료예요. 자주 틀린 용어를 모은 첫 묶음은 계정당 한 번 무료이고, 다음 묶음부터는 이용권이 필요해요.</p>
+          )}
+          <AccountStatusChip />
+        </details>
+      </div>}
     </div>
   );
 }

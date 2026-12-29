@@ -4,15 +4,28 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { studentNav, studentBottom, currentStudentHref, type NavItem } from '@/lib/nav';
 import { useAccount } from '@/components/AccountProvider';
+import { StudyIcon, type StudySymbol } from '@/components/StudyArt';
 import AccountChip from '@/components/AccountChip';
 import { isNativeApp } from '@/lib/backend';
 import styles from './StudentShell.module.css';
 
 // 재생·답안 입력은 자체 저장 흐름이 있어 강의 동기화 때 컴포넌트를 다시 만들지 않아요.
+const menuArt: Record<string, StudySymbol> = {
+  '/study':'home', '/lectures':'video', '/cards':'cards', '/review':'review', '/account':'user',
+  '/cards/imyong':'cards', '/cards/imyong/focus':'quiz', '/ask':'chat', '/plans':'star',
+  '/essay':'book', '/counsel':'chat',
+};
 const uninterrupted = new Set(['/lectures/play', '/study/confidence', '/cards/imyong/focus', '/review']);
 
 export default function StudentShell({ children }: { children: React.ReactNode }) {
   const pathname = (usePathname() || '/').replace(/\/$/, '') || '/';
+  const practice = pathname==='/study/confidence' || pathname==='/cards/imyong/focus';
+  // 긴 강의에서 돌아올 때 이전 스크롤 위치가 시험 선택 탭을 가리지 않게 해요.
+  useEffect(() => {
+    if ((pathname === '/study' || practice) && window.matchMedia('(max-width: 860px)').matches) {
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+  }, [pathname, practice]);
   const { on, profile, ready, session, syncing, sync } = useAccount();
   const syncMessage = !on || !ready || !session ? '' : syncing ? '강의 기록을 계정과 맞추고 있어요.' :
     sync?.ok === true ? '강의 기록을 계정에 저장했어요.' :
@@ -20,6 +33,15 @@ export default function StudentShell({ children }: { children: React.ReactNode }
   const bottomRef = useRef<HTMLElement>(null);
   const showAdmin = !on || profile?.role === 'admin' || profile?.role === 'reviewer';
   const [ver, setVer] = useState(0);
+  const [examCards, setExamCards] = useState(false);
+  useEffect(() => {
+    function updateCourse() {
+      try { setExamCards(localStorage.getItem('study-home-goal:v1') === 'imyong'); } catch {}
+    }
+    updateCourse();
+    window.addEventListener('study-goal-change', updateCourse);
+    return () => window.removeEventListener('study-goal-change', updateCourse);
+  }, [pathname]);
   const [inApp, setInApp] = useState(false);
   useEffect(() => { setInApp(isNativeApp()); }, []);
   // 글자 확대나 화면 회전으로 하단 메뉴가 높아져도 마지막 버튼을 가리지 않아요.
@@ -46,11 +68,14 @@ export default function StudentShell({ children }: { children: React.ReactNode }
   const bottomHref = currentStudentHref(pathname, bottom);
   const menuLink = (item: NavItem, activeHref: string, baseClass: string) => {
     const active = item.href === activeHref;
+    // 카드 안에서 시험을 바꿨다면 하단 탭도 현재 카드를 가리켜요.
+    const cardTab = baseClass === '' && item.href === '/cards';
+    const href = cardTab && active ? pathname : cardTab && examCards ? '/cards/imyong' : item.href;
     return (
-      <Link key={item.href} href={item.href}
-        aria-current={active ? (pathname === item.href ? 'page' : 'location') : undefined}
+      <Link key={item.href} href={href}
+        aria-current={active ? (pathname === href ? 'page' : 'location') : undefined}
         className={[baseClass, active && 'active', item.webOnly && 'web-only'].filter(Boolean).join(' ')}>
-        <span className="nav-icon" aria-hidden="true">{item.icon}</span>
+        <StudyIcon name={menuArt[item.href] || 'book'} size={baseClass ? 29 : 34} />
         <span>{item.label}</span>
       </Link>
     );
@@ -62,11 +87,8 @@ export default function StudentShell({ children }: { children: React.ReactNode }
       <span className={styles.live} role="status" aria-live="polite" aria-atomic="true">{syncMessage}</span>
       <aside className={'s-side ' + styles.sidebar}>
         <Link href="/study" className="brand">
-          <span className="brand-mark" aria-hidden="true">우연</span>
-          <span>
-            <span className="brand-name">계획된 우연 AI 강의</span>
-            <span className="brand-sub" style={{ display: 'block' }}>청소년상담사 3급 · 전문상담교사 임용</span>
-          </span>
+          <StudyIcon name="star" size={38} />
+          <span className={styles.logo}>계획된 우연 <em>AI 강의</em></span>
         </Link>
         <nav aria-label="학습 메뉴">
           {sections.map(({ group, items }) => items.length > 0 && (
@@ -85,18 +107,18 @@ export default function StudentShell({ children }: { children: React.ReactNode }
         )}
       </aside>
       <div>
-        <header className="s-topbar">
+        <header className={"s-topbar "+styles.top+(practice?" "+styles.hidePracticeHeader:"")}>
           <Link href="/study" className="row topbar-brand">
-            <span className="brand-mark" aria-hidden="true" style={{ width: 30, height: 30, fontSize: 11 }}>우연</span>
-            <span className="bold topbar-name">계획된 우연 AI 강의</span>
+            <StudyIcon name="star" size={34} />
+            <span className={styles.logo}>계획된 우연 <em>AI 강의</em></span>
           </Link>
-          <div className="row topbar-actions" style={{ gap: 6 }}>
+          <div className={"row topbar-actions "+styles.actions} style={{ gap: 6 }}>
             <Link href="/review" aria-current={pathname==='/review'?'page':undefined} className="btn sm ghost">강의 복습</Link>
             <AccountChip compact />
             {showAdmin && <Link href="/admin" className="btn sm soft">관리자</Link>}
           </div>
         </header>
-        <main className="s-main fade-in" id="student-content" tabIndex={-1} key={pathname + ':' + ver}>{children}</main>
+        <main className={"s-main fade-in "+styles.main} id="student-content" tabIndex={-1} key={pathname + ':' + ver}>{children}</main>
       </div>
       <nav ref={bottomRef} className={'s-bottom ' + styles.bottom} aria-label="하단 메뉴">
         {bottom.map((it) => menuLink(it, bottomHref, ''))}

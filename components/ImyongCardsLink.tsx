@@ -1,5 +1,7 @@
 'use client';
 import Link from 'next/link';
+import { StudyIcon } from '@/components/StudyArt';
+import ui from '@/components/Practice.module.css';
 import { useAccount } from '@/components/AccountProvider';
 import { useEffect, useState } from 'react';
 import { loadSession, rpc } from '@/lib/backend';
@@ -50,16 +52,18 @@ export default function ImyongCardsLink(){
   },[on,id]);
   if(!ready)return null;
   const status=record?.id===id?record?.status:null;
-  return <section className="card" style={{border:'1px solid #d8d3fa',background:'#f6f5ff',padding:18,borderRadius:18}}>
-    <div className="row-between" style={{flexWrap:'wrap',gap:15}}>
-      <div><div className="eyebrow">전문상담교사 임용 · 4개 단원 12장</div>
-        <h2 style={{fontSize:22,margin:'6px 0'}}>개인별 집중 복습</h2>
-        <p className="small">먼저 한 장씩 답을 써 보세요. 자주 틀린 용어를 모아 다시 풀 수 있어요.</p>
-        {!on?<span className="muted small">강의 계정 연결이 필요합니다.</span>:!id?<p className="small">기존 강의 계정으로 로그인하세요. 한 장씩 답을 쓰는 건 무료이고, 첫 복습 묶음은 계정당 한 번 무료예요. 최대 3장과 재도전이 포함돼요.</p>:
-          status?<CardStatusText value={status}/>:<span className="small">{record?.id===id?'이용권을 확인할 수 없어요.':'내 이용권 확인 중…'}</span>}
-        {on&&!status?.paid&&<div className="xs muted">두 번째 묶음부터 이용권이 필요해요. 신규 구독은 준비 중이에요.</div>}
-      </div>
-      {on&&<Link className="btn primary" href={id?to:'/login/?next='+encodeURIComponent(to)}>{!id?'강의 계정으로 로그인':status?.trial==='started'?'이어서 복습하기':'한 장씩 답 입력하기 · 복습 목록'} →</Link>}
+  return <section className={ui.focusCard}>
+    <div>
+      <h2>직접 쓰고 채점하기</h2>
+      <p>상담이론 12장 · 개별 연습은 계속 무료예요.</p>
     </div>
+    {on?<Link className="btn primary" href={id?to:'/login/?next='+encodeURIComponent(to)}>
+      {!id?'강의 계정으로 로그인':status?.trial==='started'?'복습 이어서 풀기':'한 장씩 답 쓰기'}
+    </Link>:<p>강의 계정 연결이 필요해요.</p>}
+    <details className="learn-help">
+      <summary>자주 틀린 용어 복습 · 이용 조건</summary>
+      {id&&(status?<CardStatusText value={status}/>:<p role="status">{record?.id===id?'이용권을 확인할 수 없어요.':'이용권 확인 중…'}</p>)}
+      <p>한 장씩 채점하면 반복해서 놓친 용어가 모여요. 첫 복습 묶음은 계정당 한 번 무료로 최대 3장과 재도전을 포함해요. 두 번째부터 이용권이 필요해요. 신규 구독은 준비 중이에요.</p>
+    </details>
   </section>;
 }
