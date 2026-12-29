@@ -2,9 +2,6 @@
 .heading {display:flex;gap:12px;align-items:center; min-width:0;}
 .heading h1 {letter-spacing:-.055em; line-height:1.22;}
 .heading p {color:var(--ink-3);font-size:.91rem;margin-top:4px}
-.segment {display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;border-radius:17px;background:#e8efee;}
-.segment a,.segment button {color:#445967;font-size:.92rem;display:flex;text-align:center;align-items:center;justify-content:center;min-height:46px; padding:6px 4px;font-weight:700;line-height:1.45;border-radius:13px;background:transparent;border:1px solid transparent;}
-.segment [aria-current], .segment [aria-pressed=true] {border-color:#d4e6de;background:white;color:#006557;box-shadow:0 2px 3px #1c484318;}
 .fan {display:grid; gap:15px; max-width:720px; margin-inline:auto;width:100%;}
 .fan .flip {position:relative;display:flex;align-items:center;text-align:center;padding:24px 18px;min-height:245px; gap:18px;background:linear-gradient(145deg,#fff,#f3f0ff);border:2px solid #d9d3f8;box-shadow:0 5px 0 #dbd6f3;}
 .fan .flip[aria-pressed=true]{background:linear-gradient(155deg,#fff,#def8ee);border-color:#9ce1ce;box-shadow:0 5px 0 #b7e5d4;}
@@ -29,7 +26,7 @@ a.lesson:hover {border-color:#61af9e;}
 .right {color:#397c73;font-size:1.3rem;}
 .upcoming{display:grid;gap:12px;padding:10px 0 4px;color:var(--ink-2); font-size:.9rem;}
 .upcoming p {margin:2px 0 6px;}
-@media(max-width:380px){.lesson{padding:12px;gap:9px;}.segment>*{font-size:.86rem;}.heading{gap:7px}.focusCard{padding:15px;}}
+@media(max-width:380px){.lesson{padding:12px;gap:9px;}.heading{gap:7px}.focusCard{padding:15px;}}
 
 .practiceHeader {display:grid; grid-template-columns:44px minmax(0,1fr) 44px; align-items:center; gap:6px;}
 .practiceHeader h1 {text-align:center; font-size:1.21rem;line-height:1.23;letter-spacing:-.035em;font-weight:850;}

@@ -15,7 +15,6 @@ export default function Review() {
         <summary>다른 복습 찾기</summary>
         <div className="stack">
           <Link className="btn soft" href="/study/confidence/">발달심리 4문제 풀기</Link>
-          <Link className="btn" href="/cards/imyong/focus/">임용 · 자주 틀린 용어 보기</Link>
         </div>
       </details>
     </div>

@@ -5,12 +5,12 @@ import { useEffect, useState, type ComponentProps } from 'react';
 import { useAccount } from '@/components/AccountProvider';
 import { useLectureIdentityBoundary, type CardStatus } from '@/components/ImyongCardsLink';
 import { Mascot, StudyIcon } from '@/components/StudyArt';
-import { loadSession, rpc } from '@/lib/backend';
+import { isNativeApp, loadSession, rpc } from '@/lib/backend';
 import { lectureFlags, lectureOpen } from '@/lib/lectureFlags';
 import { type Lecture, type Store, dueItems, lectureStats, loadCatalog, loadStore, nextDue, streak, whenText } from '@/lib/srs';
 import styles from './StudyToday.module.css';
 
-export type Goal = 'lecture' | 'imyong';
+import type { Goal } from './ExamChoice';
 type Today = { catalog: Lecture[]; store: Store };
 type Step = { caption: string; title: string; note?: string; action: string; href: string; progress?: number; mood?: ComponentProps<typeof Mascot>['mood'] };
 type Shortcut = { icon: ComponentProps<typeof StudyIcon>['name']; href: string; label: string; hint?: string };
@@ -131,14 +131,16 @@ function LectureToday() {
     caption: '강의 학습 완료',
     title: '확신도 점검',
     note: '발달심리 4문제로 약점을 찾아요.',
-    action: '점검 열기',
+    action: '4문제 풀기',
     href: quizPath,
     mood: 'complete',
   };
 
   const items: Shortcut[] = [];
-  if (step.href !== quizPath) items.push({ icon: 'quiz', href: quizPath, label: '확신도 점검', hint: '4문제로 약점 찾기' });
-  if (step.href !== '/review/') items.push({ icon: 'review', href: '/review/', label: reviewLabel, hint: reviewHint });
+  if (step.href !== quizPath) items.push({ icon: 'quiz', href: quizPath, label: '4문제로 약점 찾기' });
+  if (step.href !== '/review/' && (due || later || !isNativeApp())) {
+    items.push({ icon: 'review', href: '/review/', label: reviewLabel, hint: reviewHint });
+  }
   if (step.href !== play && items.length < 2) items.push({
     icon: 'play', href: play, label: next ? '다음 강의' : '다시 듣기', hint: number + ' · ' + lec.title.split(':')[0],
   });
@@ -146,10 +148,10 @@ function LectureToday() {
   return <>
     <Hero step={step} />
     <Shortcuts items={items} />
-    <div className={styles.catalog}>
-      <Link href="/lectures/"><StudyIcon name="video" size={36} />전체 강의 보기<span aria-hidden="true">›</span></Link>
+    {(!isNativeApp() || days > 1) && <div className={styles.catalog}>
+      {!isNativeApp()&&<Link href="/lectures/"><StudyIcon name="video" size={36} />전체 강의 보기<span aria-hidden="true">›</span></Link>}
       {days > 1 && <span>연속 {days}일 학습</span>}
-    </div>
+    </div>}
   </>;
 }
 
@@ -176,7 +178,7 @@ function ExamToday() {
     caption: '상담이론 · 12장',
     title: continuing ? '집중 복습 중' : '임용 암기카드',
     note: continuing ? '첫 묶음을 마저 풀어요.' : status?.paid ? '자주 틀린 용어를 복습해요.' : '한 장씩 답 쓰기는 계속 무료예요.',
-    action: continuing ? '이어서 복습하기' : status?.paid ? '집중 복습 열기' : '카드 한 장 써 보기',
+    action: continuing ? '이어서 복습하기' : status?.paid ? '집중 복습 열기' : '카드 연습 열기',
     href: cardsPath,
     mood: continuing ? 'progress' : 'idle',
   };
@@ -186,7 +188,7 @@ function ExamToday() {
   </>;
 }
 
-export default function StudyToday({ goal }: { goal: Goal | null }) {
+export default function StudyToday({ goal }: { goal: Goal }) {
   useLectureIdentityBoundary();
-  return !goal ? <Hero /> : goal === 'imyong' ? <ExamToday /> : <LectureToday />;
+  return goal === 'imyong' ? <ExamToday /> : <LectureToday />;
 }

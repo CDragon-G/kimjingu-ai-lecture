@@ -90,7 +90,6 @@ export default function Lectures() {
       {pending.length>0&&<details className={ui.fold}><summary>준비 중인 강의 {pending.length}편</summary>
         <div className={ui.upcoming}>{pending.map(l=><div key={l.subject+l.title}><b>{l.subject}</b><p>{l.title}</p></div>)}</div>
       </details>}
-      <Link className="btn ghost" href="/cards/imyong/">임용 암기카드 보기</Link>
     </div>
   );
 }

@@ -46,10 +46,6 @@ export default function CardsView({ initialSet = 'cheong' }: { initialSet?: 'che
         <StudyIcon name="cards" size={50}/>
         <h1 className="page-title">{exam?'임용 암기카드':'암기카드'}</h1>
       </div>
-      <nav className={ui.segment} aria-label="공부할 시험">
-        <Link href="/cards/" aria-current={!exam?'page':undefined}>청소년상담사 3급</Link>
-        <Link href="/cards/imyong/" aria-current={exam?'page':undefined}>전문상담교사 임용</Link>
-      </nav>
     </header>
     {!compare?<section className={ui.fan}>
       <div className="row-between wrap" aria-live="polite"><b className="small">{c.tag}</b><span className="small">{idx+1} / {cards.length}장</span></div>

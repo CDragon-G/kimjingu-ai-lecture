@@ -2,7 +2,8 @@
   "git": {
     "deploymentEnabled": {
       "ci-app-screens": false,
-      "ci-app-screens-ios": false
+      "ci-app-screens-ios": false,
+      "release-app-1.3.0": false
     }
   }
 }

@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
+import { ExamSettings, useExam } from '@/components/ExamChoice';
 import { useAccount } from '@/components/AccountProvider';
 import { isNativeApp, rpc } from '@/lib/backend';
 import { clearLocalLearning, isSyncKey } from '@/lib/sync';
@@ -38,6 +39,7 @@ function exportLocal() {
 
 export default function Account() {
   const { on, ready, session, profile, sync, syncing, syncAgain, logout } = useAccount();
+  const {goal}=useExam();
   const [confirm, setConfirm] = useState('');
   const [delOpen, setDelOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -65,6 +67,7 @@ export default function Account() {
           <div className="eyebrow">내 계정</div>
           <h1 className="page-title">학습 기록</h1>
         </div>
+        <ExamSettings/>
         <div className="card stack">
           <span className="bold">{on ? '로그인하면 어느 기기에서나 이어서 공부할 수 있어요' : '학습 기록은 이 기기에 저장돼요'}</span>
           <span className="small muted">
@@ -100,13 +103,14 @@ export default function Account() {
         <h1 className="page-title">{session.user.email}</h1>
       </div>
 
+      <ExamSettings/>
       <div className="card stack">
         <div className="row-between"><span className="bold">이용권</span><Link href="/plans" className="btn sm web-only">이용권 보기</Link></div>
         <span className="small">
           {profile ? PLAN_NAME[profile.plan] || profile.plan : '불러오는 중…'}
           {until ? ' · ' + until + '까지' : ''}
         </span>
-        <Link className="small bold" href="/cards/imyong/">임용 카드 이용권과 무료 복습 확인 →</Link>
+        {(goal==='imyong'||profile?.plan==='imyong-cards')&&<Link className="small bold" href="/cards/imyong/">임용 카드 이용권과 무료 복습 확인 →</Link>}
       </div>
 
       <div className="card stack">

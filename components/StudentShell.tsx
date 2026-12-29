@@ -6,6 +6,7 @@ import { studentNav, studentBottom, currentStudentHref, type NavItem } from '@/l
 import { useAccount } from '@/components/AccountProvider';
 import { StudyIcon, type StudySymbol } from '@/components/StudyArt';
 import AccountChip from '@/components/AccountChip';
+import { ExamContext, FirstExam, usePreference } from './ExamChoice';
 import { isNativeApp } from '@/lib/backend';
 import styles from './StudentShell.module.css';
 
@@ -20,12 +21,19 @@ const uninterrupted = new Set(['/lectures/play', '/study/confidence', '/cards/im
 export default function StudentShell({ children }: { children: React.ReactNode }) {
   const pathname = (usePathname() || '/').replace(/\/$/, '') || '/';
   const practice = pathname==='/study/confidence' || pathname==='/cards/imyong/focus';
-  // 긴 강의에서 돌아올 때 이전 스크롤 위치가 시험 선택 탭을 가리지 않게 해요.
+  const preference=usePreference();
+  const picking=pathname==='/study'&&!preference.goal;
+  const examCards=preference.goal==='imyong'||(!preference.goal&&pathname.startsWith('/cards/imyong'));
+  const justPicked=useRef(false);
   useEffect(() => {
     if ((pathname === '/study' || practice) && window.matchMedia('(max-width: 860px)').matches) {
       window.scrollTo({top:0,behavior:'instant'});
     }
-  }, [pathname, practice]);
+    if(justPicked.current && !picking){
+      justPicked.current=false;
+      document.getElementById('student-content')?.focus({preventScroll:true});
+    }
+  }, [pathname, practice, picking]);
   const { on, profile, ready, session, syncing, sync } = useAccount();
   const syncMessage = !on || !ready || !session ? '' : syncing ? '강의 기록을 계정과 맞추고 있어요.' :
     sync?.ok === true ? '강의 기록을 계정에 저장했어요.' :
@@ -33,15 +41,6 @@ export default function StudentShell({ children }: { children: React.ReactNode }
   const bottomRef = useRef<HTMLElement>(null);
   const showAdmin = !on || profile?.role === 'admin' || profile?.role === 'reviewer';
   const [ver, setVer] = useState(0);
-  const [examCards, setExamCards] = useState(false);
-  useEffect(() => {
-    function updateCourse() {
-      try { setExamCards(localStorage.getItem('study-home-goal:v1') === 'imyong'); } catch {}
-    }
-    updateCourse();
-    window.addEventListener('study-goal-change', updateCourse);
-    return () => window.removeEventListener('study-goal-change', updateCourse);
-  }, [pathname]);
   const [inApp, setInApp] = useState(false);
   useEffect(() => { setInApp(isNativeApp()); }, []);
   // 글자 확대나 화면 회전으로 하단 메뉴가 높아져도 마지막 버튼을 가리지 않아요.
@@ -53,7 +52,7 @@ export default function StudentShell({ children }: { children: React.ReactNode }
     });
     observer.observe(bar);
     return () => observer.disconnect();
-  }, []);
+  }, [picking]);
   useEffect(() => {
     if (uninterrupted.has(pathname)) return;
     const onSynced = () => setVer((v) => v + 1);
@@ -61,16 +60,26 @@ export default function StudentShell({ children }: { children: React.ReactNode }
     return () => window.removeEventListener('kjg-synced', onSynced);
   }, [pathname]);
 
+  if(picking){
+    if(!preference.ready)return <main className={styles.wait} aria-label="학습 준비 중" aria-busy="true"/>;
+    return <FirstExam onPick={goal=>{justPicked.current=true;preference.choose(goal)}}/>;
+  }
+
   const shown = (item: NavItem) => inApp ? !item.webOnly : !item.appOnly;
-  const sections = studentNav.map(({ group, items }) => ({ group, items: items.filter(shown) }));
-  const bottom = studentBottom.filter(shown);
+  const [lecture,imyong,account]=studentNav;
+  const course=examCards ? {...imyong,items:[lecture.items[0],...imyong.items]} : lecture;
+  const sections=[course,account].map(({group,items})=>({group,items:items.filter(shown)}));
+  const bottom:NavItem[]=examCards ? [
+    {href:'/study',label:'홈',icon:'⌂'},
+    {href:'/cards/imyong',label:'예시 카드',icon:'❐'},
+    {href:'/cards/imyong/focus',label:'카드 쓰기',icon:'◎'},
+    {href:'/account',label:'내 계정',icon:'◍'},
+  ] : studentBottom.filter(shown);
   const sideHref = currentStudentHref(pathname, sections.flatMap((s) => s.items));
   const bottomHref = currentStudentHref(pathname, bottom);
   const menuLink = (item: NavItem, activeHref: string, baseClass: string) => {
     const active = item.href === activeHref;
-    // 카드 안에서 시험을 바꿨다면 하단 탭도 현재 카드를 가리켜요.
-    const cardTab = baseClass === '' && item.href === '/cards';
-    const href = cardTab && active ? pathname : cardTab && examCards ? '/cards/imyong' : item.href;
+    const href=item.href;
     return (
       <Link key={item.href} href={href}
         aria-current={active ? (pathname === href ? 'page' : 'location') : undefined}
@@ -82,13 +91,14 @@ export default function StudentShell({ children }: { children: React.ReactNode }
   };
 
   return (
+    <ExamContext.Provider value={preference}>
     <div className={'s-shell ' + styles.shell}>
       <a className={styles.skip} href="#student-content">학습 내용으로 건너뛰기</a>
       <span className={styles.live} role="status" aria-live="polite" aria-atomic="true">{syncMessage}</span>
       <aside className={'s-side ' + styles.sidebar}>
         <Link href="/study" className="brand">
           <StudyIcon name="star" size={38} />
-          <span className={styles.logo}>계획된 우연 <em>AI 강의</em></span>
+          <span className={styles.logo}>계획된 우연</span>
         </Link>
         <nav aria-label="학습 메뉴">
           {sections.map(({ group, items }) => items.length > 0 && (
@@ -110,19 +120,21 @@ export default function StudentShell({ children }: { children: React.ReactNode }
         <header className={"s-topbar "+styles.top+(practice?" "+styles.hidePracticeHeader:"")}>
           <Link href="/study" className="row topbar-brand">
             <StudyIcon name="star" size={34} />
-            <span className={styles.logo}>계획된 우연 <em>AI 강의</em></span>
+            <span className={styles.logo}>계획된 우연</span>
           </Link>
           <div className={"row topbar-actions "+styles.actions} style={{ gap: 6 }}>
-            <Link href="/review" aria-current={pathname==='/review'?'page':undefined} className="btn sm ghost">강의 복습</Link>
+            {!examCards && <Link href="/review" aria-current={pathname==='/review'?'page':undefined} className="btn sm ghost">강의 복습</Link>}
+            {!session&&<Link href="/account" className="btn sm ghost web-only">내 계정</Link>}
             <AccountChip compact />
             {showAdmin && <Link href="/admin" className="btn sm soft">관리자</Link>}
           </div>
         </header>
         <main className={"s-main fade-in "+styles.main} id="student-content" tabIndex={-1} key={pathname + ':' + ver}>{children}</main>
       </div>
-      <nav ref={bottomRef} className={'s-bottom ' + styles.bottom} aria-label="하단 메뉴">
+      <nav style={{gridTemplateColumns:'repeat('+bottom.length+',minmax(0,1fr))'}} ref={bottomRef} className={'s-bottom ' + styles.bottom} aria-label="하단 메뉴">
         {bottom.map((it) => menuLink(it, bottomHref, ''))}
       </nav>
     </div>
+    </ExamContext.Provider>
   );
 }

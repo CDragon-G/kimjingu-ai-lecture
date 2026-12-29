@@ -54,7 +54,6 @@
     padding-bottom: max(calc(104px + env(safe-area-inset-bottom, 0px)), calc(var(--student-bottom-height, 0px) + 20px));
   }
   .shell .bottom {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
     grid-auto-rows: auto;
     height: auto;
     padding-inline: calc(4px + env(safe-area-inset-left, 0px)) calc(4px + env(safe-area-inset-right, 0px));
@@ -72,8 +71,6 @@
   word-break:keep-all; overflow-wrap:anywhere;
 }
 .logo {font-size:1.07rem; font-weight:900; color:#193b3d; letter-spacing:-.06em; line-height:1.23;}
-.logo em {color:var(--brand); font-weight:750; font-size:.87rem; font-style:normal;}
-.sidebar .logo em {display:block; margin-top:4px;}
 .shell .sidebar {padding-inline:12px;}
 .sidebar nav a {gap:12px; padding:8px 11px; border:1px solid transparent; border-radius:16px; font-weight:600;}
 .sidebar nav a[aria-current] {border-color:#bee9db; color:#006354; font-weight:800;}
@@ -103,8 +100,7 @@
  .shell .bottom a {font-size:clamp(.6875rem,3.1vw,.8125rem);}
 }
 @media(max-width:440px){
- .shell .actions a:first-child {display:none;}
- .top .logo em {display:none;}
+ .shell .actions a[href^="/review"] {display:none;}
  .top .actions a {padding:7px 9px;}
 }
 @media(max-width:355px){
@@ -125,5 +121,6 @@
 }
 @media(max-width:440px) {
   .shell .actions a:last-child:not(:first-child) {display:inline-flex;}
-  :global(.is-app) .shell .top .logo em {display:inline;}
 }
+
+.wait { min-height:100dvh; background:#f6fbf8; }
