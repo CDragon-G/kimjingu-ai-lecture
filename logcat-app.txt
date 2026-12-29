@@ -1,0 +1,128 @@
+12-29 13:50:40.955 I/Launcher.IconCache( 1062): Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{org.chromium.webview_shell/org.chromium.webview_shell.WebViewBrowserActivity}
+12-29 13:50:43.155 I/cr_WVCFactoryProvider( 1935): Loaded version=113.0.5672.136 minSdkVersion=1 isBundle=false multiprocess=true packageId=2
+12-29 13:50:43.173 I/cr_VariationsUtils( 1935): Failed reading seed file "/data/user/0/com.plannedhappenstance.app/app_webview/variations_seed_new"
+12-29 13:50:43.178 I/cr_VariationsUtils( 1935): Failed reading seed file "/data/user/0/com.plannedhappenstance.app/app_webview/variations_seed"
+12-29 13:50:43.179 I/cr_VariationsUtils( 1935): Requesting new seed from IVariationsSeedServer
+12-29 13:50:43.187 I/cr_LibraryLoader( 1935): Successfully loaded native library
+12-29 13:50:43.188 I/cr_CachingUmaRecorder( 1935): Flushed 8 samples from 8 histograms.
+12-29 13:50:43.195 I/AppsFilter(  509): interaction: PackageSetting{e663d57 com.plannedhappenstance.app/10141} -> PackageSetting{ae445ef org.chromium.webview_shell/10100} BLOCKED
+12-29 13:50:43.448 I/ActivityManager(  509): Start proc 2148:com.android.webview:webview_service/u0a103 for service {com.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-29 13:50:43.643 I/ActivityManager(  509): Start proc 2170:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.plannedhappenstance.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-29 13:50:43.694 W/chromium( 1935): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-29 13:50:43.880 I/cr_WebViewApkApp( 2170): Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-29 13:50:43.906 I/cr_WebViewApkApp( 2148): Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:webview_service
+12-29 13:50:43.943 I/cr_ChildProcessService( 2170): Creating new ChildProcessService pid=2170
+12-29 13:50:44.085 I/ActivityManager(  509): Killing 2205:com.android.intentresolver/u0a60 (adj 0): change com.android.intentresolver
+12-29 13:50:44.483 I/ActivityManager(  509): Killing 2265:com.android.nfc/1027 (adj 0): change com.android.nfc
+12-29 13:50:44.588 I/ActivityManager(  509): Start proc 2323:com.android.webview:webview_apk/u0a103 for service {com.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-29 13:50:44.692 W/cr_media( 1935): BLUETOOTH_CONNECT permission is missing.
+12-29 13:50:44.699 W/cr_media( 1935): registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-29 13:50:44.779 I/cr_LibraryLoader( 2170): Successfully loaded native library
+12-29 13:50:44.779 I/cr_CachingUmaRecorder( 2170): Flushed 2 samples from 2 histograms.
+12-29 13:50:45.120 I/cr_WebViewApkApp( 2323): Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:webview_apk
+12-29 13:50:45.301 W/JobServiceContext(  509): Sending onNetworkChanged for a job that isn't started. JobStatus{5cf6473 #u0a103/110 com.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService u=0 s=10103 NET READY}
+12-29 13:50:45.317 I/cr_LibraryLoader( 2323): Successfully loaded native library
+12-29 13:50:45.362 W/JobService( 2323): onNetworkChanged() not implemented in org.chromium.android_webview.nonembedded.AwComponentUpdateService. Must override in a subclass.
+12-29 13:50:46.131 I/cr_VariationsUtils( 2148): Scheduling seed download job
+12-29 13:50:46.139 I/cr_VariationsUtils( 2148): Downloading new seed
+12-29 13:50:46.437 I/cr_VariationsSeedFetch( 2148): Fetched first run seed in 298 ms
+12-29 13:50:46.742 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 시작 /
+12-29 13:50:46.745 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/2gqqs4dt82yl2.js - Line 1 - Msg: [앱] 첫 화면에서 이동 /study/
+12-29 13:50:46.777 I/Capacitor/Console( 1935): File:  - Line 350 - Msg: [object Object]
+12-29 13:50:46.806 I/Capacitor/Console( 1935): File:  - Line 334 - Msg: undefined
+12-29 13:50:46.872 I/Capacitor/Console( 1935): File:  - Line 350 - Msg: [object Object]
+12-29 13:50:46.941 E/chromium( 2170): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-29 13:50:46.941 E/chromium( 2170): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-29 13:50:46.943 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /study/
+12-29 13:50:46.959 E/chromium( 2170): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-29 13:50:46.959 E/chromium( 2170): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-29 13:50:46.980 E/chromium( 2170): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-29 13:50:46.981 E/chromium( 2170): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-29 13:50:46.991 I/Capacitor/Console( 1935): File:  - Line 350 - Msg: [object Object]
+12-29 13:50:47.024 W/chromium( 1935): [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-29 13:50:47.123 I/Capacitor/Console( 1935): File:  - Line 334 - Msg: undefined
+12-29 13:50:51.396 I/keystore2(  157): system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-29 13:50:52.734 W/Capacitor/Console( 1935): File: https://localhost/study/ - Line 0 - Msg: The resource https://localhost/_next/static/chunks/3kj60-bfg1b8d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+12-29 13:50:52.734 W/Capacitor/Console( 1935): File: https://localhost/study/ - Line 0 - Msg: The resource https://localhost/_next/static/chunks/405r7ejq1nnor.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+12-29 13:51:10.330 W/Capacitor/Console( 1935): File: https://localhost/study/ - Line 0 - Msg: The resource https://localhost/_next/static/chunks/3kj60-bfg1b8d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+12-29 13:51:10.330 W/Capacitor/Console( 1935): File: https://localhost/study/ - Line 0 - Msg: The resource https://localhost/_next/static/chunks/405r7ejq1nnor.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+12-29 13:51:13.766 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /lectures/
+12-29 13:51:13.768 I/Capacitor/Console( 1935): File:  - Line 350 - Msg: [object Object]
+12-29 13:51:13.787 I/Capacitor/Console( 1935): File:  - Line 334 - Msg: undefined
+12-29 13:51:16.805 W/Capacitor/Console( 1935): File: https://localhost/lectures/ - Line 0 - Msg: The resource https://localhost/_next/static/chunks/3kj60-bfg1b8d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+12-29 13:51:16.806 W/Capacitor/Console( 1935): File: https://localhost/lectures/ - Line 0 - Msg: The resource https://localhost/_next/static/chunks/405r7ejq1nnor.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+12-29 13:51:20.023 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /lectures/play/
+12-29 13:51:20.025 I/Capacitor/Console( 1935): File:  - Line 350 - Msg: [object Object]
+12-29 13:51:20.054 W/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/3xqkqqn90049a.js - Line 1 - Msg: Allow attribute will take precedence over 'allowfullscreen'.
+12-29 13:51:20.089 I/Capacitor/Console( 1935): File:  - Line 334 - Msg: undefined
+12-29 13:51:25.359 W/Capacitor/Console( 1935): File: https://localhost/lectures/play/?id=dev01 - Line 0 - Msg: The resource https://localhost/_next/static/chunks/3kj60-bfg1b8d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+12-29 13:51:25.360 W/Capacitor/Console( 1935): File: https://localhost/lectures/play/?id=dev01 - Line 0 - Msg: The resource https://localhost/_next/static/chunks/405r7ejq1nnor.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+12-29 13:51:26.598 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /review/
+12-29 13:51:26.601 I/Capacitor/Console( 1935): File:  - Line 350 - Msg: [object Object]
+12-29 13:51:26.649 I/Capacitor/Console( 1935): File:  - Line 334 - Msg: undefined
+12-29 13:51:29.689 W/Capacitor/Console( 1935): File: https://localhost/review/ - Line 0 - Msg: The resource https://localhost/_next/static/chunks/3kj60-bfg1b8d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+12-29 13:51:29.691 W/Capacitor/Console( 1935): File: https://localhost/review/ - Line 0 - Msg: The resource https://localhost/_next/static/chunks/405r7ejq1nnor.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+12-29 13:51:32.841 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /login/
+12-29 13:51:32.842 I/Capacitor/Console( 1935): File:  - Line 350 - Msg: [object Object]
+12-29 13:51:32.869 I/Capacitor/Console( 1935): File:  - Line 334 - Msg: undefined
+12-29 13:51:35.924 W/Capacitor/Console( 1935): File: https://localhost/login/ - Line 0 - Msg: The resource https://localhost/_next/static/chunks/3kj60-bfg1b8d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+12-29 13:51:35.925 W/Capacitor/Console( 1935): File: https://localhost/login/ - Line 0 - Msg: The resource https://localhost/_next/static/chunks/405r7ejq1nnor.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+12-29 13:51:39.117 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /account/
+12-29 13:51:39.122 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 시작 /account/
+12-29 13:51:39.273 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 시작 /
+12-29 13:51:39.278 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/2gqqs4dt82yl2.js - Line 1 - Msg: [앱] 첫 화면에서 이동 /account/
+12-29 13:51:39.297 I/Capacitor/Console( 1935): File:  - Line 350 - Msg: [object Object]
+12-29 13:51:39.311 I/Capacitor/Console( 1935): File:  - Line 334 - Msg: undefined
+12-29 13:51:39.338 I/Capacitor/Console( 1935): File:  - Line 350 - Msg: [object Object]
+12-29 13:51:39.427 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /account/
+12-29 13:51:39.506 I/Capacitor/Console( 1935): File:  - Line 350 - Msg: [object Object]
+12-29 13:51:39.545 I/Capacitor/Console( 1935): File:  - Line 334 - Msg: undefined
+12-29 13:51:42.653 W/Capacitor/Console( 1935): File: https://localhost/account/ - Line 0 - Msg: The resource https://localhost/_next/static/chunks/3kj60-bfg1b8d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+12-29 13:51:42.654 W/Capacitor/Console( 1935): File: https://localhost/account/ - Line 0 - Msg: The resource https://localhost/_next/static/chunks/28v9g6okl8l-p.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+12-29 13:51:42.654 W/Capacitor/Console( 1935): File: https://localhost/account/ - Line 0 - Msg: The resource https://localhost/_next/static/chunks/405r7ejq1nnor.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+12-29 13:51:45.355 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /lectures/
+12-29 13:51:45.358 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 시작 /lectures/
+12-29 13:51:45.485 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 시작 /
+12-29 13:51:45.489 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/2gqqs4dt82yl2.js - Line 1 - Msg: [앱] 첫 화면에서 이동 /lectures/
+12-29 13:51:45.514 I/Capacitor/Console( 1935): File:  - Line 350 - Msg: [object Object]
+12-29 13:51:45.535 I/Capacitor/Console( 1935): File:  - Line 334 - Msg: undefined
+12-29 13:51:45.624 I/Capacitor/Console( 1935): File:  - Line 350 - Msg: [object Object]
+12-29 13:51:45.629 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /lectures/
+12-29 13:51:45.675 I/Capacitor/Console( 1935): File:  - Line 350 - Msg: [object Object]
+12-29 13:51:45.686 I/Capacitor/Console( 1935): File:  - Line 334 - Msg: undefined
+12-29 13:51:49.154 W/Capacitor/Console( 1935): File: https://localhost/lectures/ - Line 0 - Msg: The resource https://localhost/_next/static/chunks/3kj60-bfg1b8d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+12-29 13:51:49.155 W/Capacitor/Console( 1935): File: https://localhost/lectures/ - Line 0 - Msg: The resource https://localhost/_next/static/chunks/405r7ejq1nnor.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+12-29 13:51:57.652 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /lectures/play/
+12-29 13:51:57.657 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 시작 /lectures/play/
+12-29 13:51:57.779 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 시작 /
+12-29 13:51:57.782 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/2gqqs4dt82yl2.js - Line 1 - Msg: [앱] 첫 화면에서 이동 /lectures/play/?id=dev01
+12-29 13:51:57.819 I/Capacitor/Console( 1935): File:  - Line 350 - Msg: [object Object]
+12-29 13:51:57.833 I/Capacitor/Console( 1935): File:  - Line 334 - Msg: undefined
+12-29 13:51:57.889 I/Capacitor/Console( 1935): File:  - Line 350 - Msg: [object Object]
+12-29 13:51:57.917 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /lectures/play/
+12-29 13:51:57.995 I/Capacitor/Console( 1935): File:  - Line 350 - Msg: [object Object]
+12-29 13:51:58.032 I/Capacitor/Console( 1935): File:  - Line 334 - Msg: undefined
+12-29 13:51:58.523 W/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/3xqkqqn90049a.js - Line 1 - Msg: Allow attribute will take precedence over 'allowfullscreen'.
+12-29 13:52:01.751 W/Capacitor/Console( 1935): File: https://localhost/lectures/play/?id=dev01 - Line 0 - Msg: The resource https://localhost/_next/static/chunks/3kj60-bfg1b8d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+12-29 13:52:01.752 W/Capacitor/Console( 1935): File: https://localhost/lectures/play/?id=dev01 - Line 0 - Msg: The resource https://localhost/_next/static/chunks/28v9g6okl8l-p.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+12-29 13:52:01.754 W/Capacitor/Console( 1935): File: https://localhost/lectures/play/?id=dev01 - Line 0 - Msg: The resource https://localhost/_next/static/chunks/405r7ejq1nnor.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+12-29 13:52:10.801 I/Capacitor/Console( 1935): File:  - Line 334 - Msg: {"canGoBack":false}
+12-29 13:52:13.876 I/Capacitor/Console( 1935): File:  - Line 334 - Msg: {"canGoBack":false}
+12-29 13:52:13.994 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /lectures/
+12-29 13:52:13.998 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 시작 /lectures/
+12-29 13:52:14.124 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 시작 /
+12-29 13:52:14.131 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/2gqqs4dt82yl2.js - Line 1 - Msg: [앱] 첫 화면에서 이동 /lectures/
+12-29 13:52:14.156 I/Capacitor/Console( 1935): File:  - Line 350 - Msg: [object Object]
+12-29 13:52:14.168 I/Capacitor/Console( 1935): File:  - Line 334 - Msg: undefined
+12-29 13:52:14.200 I/Capacitor/Console( 1935): File:  - Line 350 - Msg: [object Object]
+12-29 13:52:14.276 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /lectures/
+12-29 13:52:14.326 I/Capacitor/Console( 1935): File:  - Line 350 - Msg: [object Object]
+12-29 13:52:14.336 I/Capacitor/Console( 1935): File:  - Line 334 - Msg: undefined
+12-29 13:52:17.426 I/Capacitor/Console( 1935): File: https://localhost/_next/static/chunks/27wriv233zquy.js - Line 1 - Msg: [앱] 화면 /study/
+12-29 13:52:17.427 I/Capacitor/Console( 1935): File:  - Line 350 - Msg: [object Object]
+12-29 13:52:17.440 I/Capacitor/Console( 1935): File:  - Line 334 - Msg: undefined
+12-29 13:52:20.451 W/Capacitor/Console( 1935): File: https://localhost/study/ - Line 0 - Msg: The resource https://localhost/_next/static/chunks/3kj60-bfg1b8d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+12-29 13:52:20.453 W/Capacitor/Console( 1935): File: https://localhost/study/ - Line 0 - Msg: The resource https://localhost/_next/static/chunks/405r7ejq1nnor.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+12-29 13:52:21.437 I/Capacitor/Console( 1935): File:  - Line 334 - Msg: {"canGoBack":false}
+12-29 13:52:21.439 I/Capacitor/Console( 1935): File:  - Line 350 - Msg: [object Object]
+12-29 13:52:21.458 I/Capacitor/Console( 1935): File:  - Line 334 - Msg: undefined
