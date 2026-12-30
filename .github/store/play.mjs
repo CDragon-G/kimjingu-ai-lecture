@@ -48,6 +48,8 @@ export function decide(alpha,prod,mode) {
 async function snapshot(api,mode) {
   const alpha = await api('/tracks/alpha/releases');
   const prod = await api('/tracks/production/releases');
+  ensure(alpha && prod && typeof alpha==='object' && typeof prod==='object' &&
+    !Array.isArray(alpha) && !Array.isArray(prod) && !alpha.nextPageToken && !prod.nextPageToken);
   return decide(alpha.releases ?? [],prod.releases ?? [],mode);
 }
 function matches(b,n) {
@@ -118,6 +120,16 @@ export async function run(api,mode,verifyMedia=media,readAab=artifact) {
 }
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
+    if (process.argv[2]==='--preflight') {
+      ensure(!process.env.PLAY_ACCESS);
+      const bytes=artifact();
+      ensure(sha(bytes)===files.bundles[9].sha256);
+      console.log('Verified signed release artifact.');
+      await media();
+      console.log('Verified 30 public media files.');
+      process.exit(0);
+    }
+    ensure(process.env.PLAY_ACCESS);
     const result=await run(call,process.env.PLAY_MODE);
     appendFileSync(process.env.GITHUB_OUTPUT,'state='+result+'\n');
     console.log('Play · '+result);

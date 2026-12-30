@@ -4,6 +4,10 @@ on:
     - cron: '23 */3 * * *'
   workflow_dispatch:
     inputs:
+      play_only:
+        type: boolean
+        description: 'Google Play 연결 점검만 실행 (출시 없이 보관본·미디어와 연결 상태 검사)'
+        default: false
       observe:
         type: boolean
         description: '조회만 실행'
@@ -15,7 +19,7 @@ concurrency:
 
 jobs:
   apple:
-    if: github.repository == 'CDragon-G/kimjingu-ai-lecture' && github.ref == 'refs/heads/main' && vars.APPLE_WATCH_MODE != 'off'
+    if: inputs.play_only != true && github.repository == 'CDragon-G/kimjingu-ai-lecture' && github.ref == 'refs/heads/main' && vars.APPLE_WATCH_MODE != 'off'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -34,6 +38,26 @@ jobs:
           ASC_ISSUER: ${{ secrets.APPSTORE_ISSUER_ID }}
           ASC_PRIVATE: ${{ secrets.APPSTORE_API_KEY_P8 }}
           APPLE_MODE: ${{ inputs.observe && 'observe' || vars.APPLE_WATCH_MODE }}
+
+  play_preflight:
+    if: inputs.play_only && github.repository == 'CDragon-G/kimjingu-ai-lecture' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          sparse-checkout: .github/store
+          persist-credentials: false
+      - name: Verify signed artifact and public assets without publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/store/play.mjs --preflight
+      - name: Report connection separately
+        if: vars.PLAY_WORKLOAD_IDENTITY_PROVIDER == '' || vars.PLAY_SERVICE_ACCOUNT == '' || vars.PLAY_WATCH_MODE == 'off'
+        run: echo 'Play API connection is not active. No store query was made.' >> "$GITHUB_STEP_SUMMARY"
 
   play:
     if: github.repository == 'CDragon-G/kimjingu-ai-lecture' && github.ref == 'refs/heads/main' && vars.PLAY_WATCH_MODE != 'off' && vars.PLAY_WORKLOAD_IDENTITY_PROVIDER != '' && vars.PLAY_SERVICE_ACCOUNT != ''
@@ -63,7 +87,7 @@ jobs:
         run: node .github/store/play.mjs
         env:
           PLAY_ACCESS: ${{ steps.google.outputs.access_token }}
-          PLAY_MODE: ${{ inputs.observe && 'observe' || vars.PLAY_WATCH_MODE }}
+          PLAY_MODE: ${{ (inputs.play_only || inputs.observe) && 'observe' || vars.PLAY_WATCH_MODE }}
           GH_TOKEN: ${{ github.token }}
 
   completed:
