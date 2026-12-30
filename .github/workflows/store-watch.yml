@@ -1,0 +1,82 @@
+name: Store review watch
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      observe:
+        type: boolean
+        description: '조회만 실행'
+        default: true
+permissions: {}
+concurrency:
+  group: store-watch-130
+  cancel-in-progress: false
+
+jobs:
+  apple:
+    if: github.repository == 'CDragon-G/kimjingu-ai-lecture' && github.ref == 'refs/heads/main' && vars.APPLE_WATCH_MODE != 'off'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      state: ${{ steps.check.outputs.state }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          sparse-checkout: .github/store
+          persist-credentials: false
+      - id: check
+        run: node .github/store/apple.mjs
+        env:
+          ASC_KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+          ASC_ISSUER: ${{ secrets.APPSTORE_ISSUER_ID }}
+          ASC_PRIVATE: ${{ secrets.APPSTORE_API_KEY_P8 }}
+          APPLE_MODE: ${{ inputs.observe && 'observe' || vars.APPLE_WATCH_MODE }}
+
+  play:
+    if: github.repository == 'CDragon-G/kimjingu-ai-lecture' && github.ref == 'refs/heads/main' && vars.PLAY_WATCH_MODE != 'off' && vars.PLAY_WORKLOAD_IDENTITY_PROVIDER != '' && vars.PLAY_SERVICE_ACCOUNT != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    outputs:
+      state: ${{ steps.check.outputs.state }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          sparse-checkout: .github/store
+          persist-credentials: false
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
+        id: google
+        with:
+          workload_identity_provider: ${{ vars.PLAY_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.PLAY_SERVICE_ACCOUNT }}
+          create_credentials_file: false
+          export_environment_variables: false
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
+      - id: check
+        run: node .github/store/play.mjs
+        env:
+          PLAY_ACCESS: ${{ steps.google.outputs.access_token }}
+          PLAY_MODE: ${{ inputs.observe && 'observe' || vars.PLAY_WATCH_MODE }}
+          GH_TOKEN: ${{ github.token }}
+
+  completed:
+    needs: [apple, play]
+    if: needs.apple.outputs.state == 'public' && needs.play.outputs.state == 'public' && !inputs.observe
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Finish only this schedule
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo '정식 출시 1.3.0  ·  [iOS](https://apps.apple.com/kr/app/id6849808753)  ·  [Android](https://play.google.com/store/apps/details?id=com.plannedhappenstance.app)' >> "$GITHUB_STEP_SUMMARY"
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/store-watch.yml/disable"
